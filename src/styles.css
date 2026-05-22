@@ -2099,6 +2099,123 @@ body[data-viewport="desktop"] .tl-year-ruler { display: flex; }
   font-family: var(--font-body);
 }
 
+/* ── Historical Epoch Spine accordion ────────────────────────── */
+.epoch-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.epoch-item {
+  border-bottom: 1px solid var(--border-subtle);
+}
+.epoch-item:last-child { border-bottom: none; }
+
+.epoch-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.14s;
+}
+.epoch-header:hover { background: rgba(255,255,255,0.03); }
+.epoch-item.epoch-open .epoch-header { background: rgba(212,162,83,0.06); }
+[data-theme="light"] .epoch-header:hover  { background: rgba(0,0,0,0.025); }
+[data-theme="light"] .epoch-item.epoch-open .epoch-header { background: rgba(42,122,138,0.06); }
+
+.epoch-header-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.epoch-years {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.epoch-title {
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-primary, #e8e0d4);
+  line-height: 1.35;
+}
+[data-theme="light"] .epoch-title { color: #1a1e24; }
+
+.epoch-chevron {
+  font-size: 16px;
+  color: var(--accent);
+  flex-shrink: 0;
+  line-height: 1;
+  transition: transform 0.2s ease;
+  transform: rotate(0deg);
+}
+.epoch-item.epoch-open .epoch-chevron { transform: rotate(90deg); }
+
+.epoch-body {
+  padding: 0 14px 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.epoch-summary {
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 12px 0 14px;
+}
+
+.epoch-subsections {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.epoch-sub {
+  background: rgba(255,255,255,0.025);
+  border-radius: 6px;
+  padding: 10px 12px;
+  border-left: 2px solid var(--border-emphasis);
+}
+[data-theme="light"] .epoch-sub {
+  background: rgba(0,0,0,0.025);
+  border-left-color: rgba(42,122,138,0.25);
+}
+
+.epoch-sub-label {
+  font-family: var(--font-ui);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+
+.epoch-sub-text {
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
 /* Events list inside drawer */
 .drawer-events-list .evt-row {
   display: flex; align-items: flex-start; gap: 10px; padding: 8px 0;

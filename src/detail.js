@@ -14,6 +14,7 @@ import { typeColors, denomColors, getCluster, getMostSimilar, setSelectedCI } fr
 import { churchPatrons, getConfirmedGuildsForChurch } from './data/patronage.js';
 import { churchPatronData } from './data/patrons.js';
 import { churchSymbolMeanings } from './data/symbolMeanings.js';
+import { churchEpochs } from './data/epochs.js';
 import { unpinTT } from './tooltip.js';
 
 // ── Drawer element references ─────────────────────────────────
@@ -285,6 +286,47 @@ export function openCD(ci, ei = 0) {
   });
   html += '</div>';
 
+  // Historical Epoch Spine
+  const epochs = churchEpochs[ch.id];
+  if (epochs?.length) {
+    html += `<div class="drawer-section">
+      <div class="drawer-section-title">Historical Epoch Spine</div>
+      <div class="epoch-accordion">`;
+    epochs.forEach((ep, idx) => {
+      html += `<div class="epoch-item" data-epoch-idx="${idx}">
+        <button class="epoch-header" aria-expanded="false" aria-controls="epoch-body-${ch.id}-${idx}">
+          <div class="epoch-header-main">
+            <span class="epoch-years">${ep.years}</span>
+            <span class="epoch-title">${ep.title}</span>
+          </div>
+          <span class="epoch-chevron" aria-hidden="true">›</span>
+        </button>
+        <div class="epoch-body" id="epoch-body-${ch.id}-${idx}" hidden>
+          <p class="epoch-summary">${ep.summary}</p>
+          <div class="epoch-subsections">
+            <div class="epoch-sub">
+              <div class="epoch-sub-label">What Changed</div>
+              <div class="epoch-sub-text">${ep.expanded.whatChanged}</div>
+            </div>
+            <div class="epoch-sub">
+              <div class="epoch-sub-label">Why It Happened</div>
+              <div class="epoch-sub-text">${ep.expanded.whyItHappened}</div>
+            </div>
+            <div class="epoch-sub">
+              <div class="epoch-sub-label">Gdańsk Context</div>
+              <div class="epoch-sub-text">${ep.expanded.gdanskContext}</div>
+            </div>
+            <div class="epoch-sub">
+              <div class="epoch-sub-label">Why This Mattered</div>
+              <div class="epoch-sub-text">${ep.expanded.whyThisMattered}</div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    });
+    html += `</div></div>`;
+  }
+
   // Facts
   if (ch.facts?.length) {
     html += `<div class="drawer-section">
@@ -401,6 +443,26 @@ export function openCD(ci, ei = 0) {
   html += '</div></div>';
 
   _body().innerHTML = html;
+
+  // Bind epoch accordion toggles
+  _body().querySelectorAll('.epoch-header').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item   = btn.closest('.epoch-item');
+      const body   = item.querySelector('.epoch-body');
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+      // Close any sibling that's open
+      btn.closest('.epoch-accordion').querySelectorAll('.epoch-header').forEach(b => {
+        if (b !== btn) {
+          b.setAttribute('aria-expanded', 'false');
+          b.closest('.epoch-item').querySelector('.epoch-body').hidden = true;
+          b.closest('.epoch-item').classList.remove('epoch-open');
+        }
+      });
+      btn.setAttribute('aria-expanded', String(!isOpen));
+      body.hidden = isOpen;
+      item.classList.toggle('epoch-open', !isOpen);
+    });
+  });
 
   // Bind similar-card clicks
   _body().querySelectorAll('.similar-card').forEach(el => {
