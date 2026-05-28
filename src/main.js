@@ -440,11 +440,7 @@ function _setCtxHeight() {
   if (!ctxPanel || !handle || !tlOuter) return;
   if (!document.body.classList.contains('mode-combined')) return;
 
-  const saved = localStorage.getItem(SPLIT_KEY);
-  if (saved) {
-    ctxPanel.style.setProperty('--ctx-h', saved + 'px');
-    return;
-  }
+  const saved = parseInt(localStorage.getItem(SPLIT_KEY), 10) || 0;
 
   // Measure after layout so rows have their final heights.
   requestAnimationFrame(() => {
@@ -455,8 +451,19 @@ function _setCtxHeight() {
     // Reserve at least 30% of the outer height (min 150px) for the church section
     const minChurchH = Math.max(150, Math.round(outerH * 0.30));
     const maxH       = Math.max(100, outerH - labelH - minChurchH);
-    const h          = Math.max(60, Math.min(contentH || 220, maxH));
-    ctxPanel.style.setProperty('--ctx-h', h + 'px');
+    const naturalH   = Math.max(60, Math.min(contentH || 220, maxH));
+
+    // Use the saved drag value only if it is large enough to show every row
+    // the natural measurement would show. A smaller saved value is stale
+    // (e.g. context tracks added since the user last dragged) and would hide
+    // the bottom row — discard it so all lines including Grain Export render.
+    // Tolerance of 2px absorbs sub-pixel rounding from getBoundingClientRect.
+    if (saved >= naturalH - 2) {
+      ctxPanel.style.setProperty('--ctx-h', Math.min(saved, maxH) + 'px');
+    } else {
+      if (saved) localStorage.removeItem(SPLIT_KEY);
+      ctxPanel.style.setProperty('--ctx-h', naturalH + 'px');
+    }
   });
 }
 
