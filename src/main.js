@@ -379,9 +379,11 @@ function _initViewMode() {
   const toggles = document.querySelectorAll('.pill-toggle');
   if (!toggles.length) return;
 
-  // Always open in 'churches' mode — never restore a previously saved mode.
-  // This keeps the first impression clean; user can switch to combined manually.
-  const defaultMode = 'churches';
+  // Always open in 'combined' mode — never restore a previously saved mode.
+  // Shows the Global Context tracks (wars, rulers, religious, grain, etc.)
+  // alongside the church lanes from the first paint; user can switch to
+  // Churches Only manually.
+  const defaultMode = 'combined';
 
   _applyViewMode(defaultMode);
 
