@@ -1,10 +1,10 @@
 # Gdańsk / Sacred Atlas
 
-The history of Gdańsk through 18 churches and one regional abbey, 1150–2005.
+The history of Gdańsk through 18 churches and one regional abbey, from 1150 to today.
 
 Live site: https://gdansk-sacred-atlas-pv.freeokapi64.chatgpt.site/
 
-This branch holds the rebuilt site, saved from the live deployment on 21 December 2026.
+This branch began as a copy of the live deployment of 21 December 2026 and now includes later fixes.
 The earlier version, with its additional data and documentation, is on `main`.
 
 ## Files

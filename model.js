@@ -1,5 +1,7 @@
 import {churches} from './src/data/churches.js'
-export const sites=churches.map(c=>({...c,regional:c.id==='pelplin',events:[...c.events].sort((a,b)=>a.year-b.year),first:Math.min(...c.denomBars.map(b=>b.start),c.cornerstoneYear||Infinity)})).sort((a,b)=>a.first-b.first)
+export const START=1150,END=2026
+// An affiliation with no end date continues to the present.
+export const sites=churches.map(c=>({...c,denomBars:c.denomBars.map(b=>({...b,end:b.end??END,until:b.end??'today'})),regional:c.id==='pelplin',events:[...c.events].sort((a,b)=>a.year-b.year),first:Math.min(...c.denomBars.map(b=>b.start),c.cornerstoneYear||Infinity)})).sort((a,b)=>a.first-b.first)
 export const byId=new Map(sites.map(c=>[c.id,c]))
 export function use(c,y){
  const spans=c.denomBars.filter(b=>b.start<=y&&y<=b.end)

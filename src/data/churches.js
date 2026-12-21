@@ -113,7 +113,7 @@ export const churches = [
       },
       {
         "start": 1955,
-        "end": 2005,
+        "end": null,
         "type": "catholic"
       }
     ]
@@ -202,7 +202,7 @@ export const churches = [
       },
       {
         "start": 1947,
-        "end": 2000,
+        "end": null,
         "type": "catholic"
       }
     ]
@@ -316,7 +316,7 @@ export const churches = [
       },
       {
         "start": 1578,
-        "end": 2000,
+        "end": null,
         "type": "catholic"
       }
     ]
@@ -499,7 +499,7 @@ export const churches = [
       },
       {
         "start": 1958,
-        "end": 2000,
+        "end": null,
         "type": "armenian"
       }
     ]
@@ -614,7 +614,7 @@ export const churches = [
       },
       {
         "start": 1945,
-        "end": 2000,
+        "end": null,
         "type": "catholic"
       }
     ]
@@ -717,7 +717,7 @@ export const churches = [
       },
       {
         "start": 1970,
-        "end": 2000,
+        "end": null,
         "type": "catholic"
       }
     ]
@@ -804,11 +804,27 @@ export const churches = [
         "status": "sourced"
       },
       {
+        "year": 1991,
+        "type": "notable",
+        "label": "The archdiocese receives the church",
+        "detail": "The state handed the church to the Archdiocese of Gdańsk. It had not been rebuilt since 1945 and stood as a symbolic monument.",
+        "reference": "https://dzieje.pl/dziedzictwo-kulturowe/zakonczono-prace-konserwatorskie-przy-elewacjach-kosciola-sw-jana-w-gdansku",
+        "status": "sourced"
+      },
+      {
         "year": 1995,
         "type": "notable",
         "label": "A cultural centre takes shape",
         "detail": "The Baltic Sea Cultural Centre and the Archdiocese agreed to establish the centre. The Archdiocese retained ownership.",
         "reference": "https://nck.org.pl/pl/centrum-sw-jana",
+        "status": "sourced"
+      },
+      {
+        "year": 1998,
+        "type": "denomination",
+        "label": "Catholic worship and the arts",
+        "detail": "The archdiocese’s ministry for artists has been based here since 1998. Sunday Mass continues alongside concerts and exhibitions.",
+        "reference": "https://www.gdansk.pl/wiadomosci/Kosciol-sw-Jana-w-Gdansku-transmisja-mszy-sw,a,221641",
         "status": "sourced"
       }
     ],
@@ -822,6 +838,11 @@ export const churches = [
         "start": 1550,
         "end": 1945,
         "type": "lutheran"
+      },
+      {
+        "start": 1998,
+        "end": null,
+        "type": "catholic"
       }
     ]
   },
@@ -931,7 +952,7 @@ export const churches = [
       },
       {
         "start": 1960,
-        "end": 2005,
+        "end": null,
         "type": "catholic",
         "rite": "Byzantine Ukrainian"
       }
@@ -1031,7 +1052,7 @@ export const churches = [
       },
       {
         "start": 1959,
-        "end": 2000,
+        "end": null,
         "type": "catholic"
       }
     ]
@@ -1133,7 +1154,7 @@ export const churches = [
       },
       {
         "start": 1946,
-        "end": 2000,
+        "end": null,
         "type": "catholic"
       }
     ]
@@ -1283,7 +1304,7 @@ export const churches = [
       },
       {
         "start": 1947,
-        "end": 2000,
+        "end": null,
         "type": "polish_catholic"
       }
     ]
@@ -1381,7 +1402,7 @@ export const churches = [
     "denomBars": [
       {
         "start": 1464,
-        "end": 2000,
+        "end": null,
         "type": "catholic"
       }
     ]
@@ -1485,7 +1506,7 @@ export const churches = [
     "denomBars": [
       {
         "start": 1186,
-        "end": 2000,
+        "end": null,
         "type": "catholic"
       }
     ]
@@ -1519,7 +1540,7 @@ export const churches = [
     "denomBars": [
       {
         "start": 1857,
-        "end": 2000,
+        "end": null,
         "type": "catholic"
       }
     ]
@@ -1615,7 +1636,7 @@ export const churches = [
     "denomBars": [
       {
         "start": 1678,
-        "end": 2000,
+        "end": null,
         "type": "catholic"
       }
     ]
@@ -1728,7 +1749,7 @@ export const churches = [
       },
       {
         "start": 1948,
-        "end": 2000,
+        "end": null,
         "type": "catholic"
       }
     ]
@@ -1864,7 +1885,7 @@ export const churches = [
     "denomBars": [
       {
         "start": 1909,
-        "end": 2000,
+        "end": null,
         "type": "catholic"
       }
     ]
@@ -1931,7 +1952,7 @@ export const churches = [
       },
       {
         "start": 1945,
-        "end": 2000,
+        "end": null,
         "type": "catholic"
       }
     ]
@@ -2019,7 +2040,7 @@ export const churches = [
         "label": "A Baroque organ for the abbey",
         "detail": "Jan Jerzy Wulff of Orneta built the organ between 1677 and 1679. Daniel Nitrowski of Gdańsk may have worked with him.",
         "status": "sourced",
-        "reference": "https://pelplin.org.pl/index.php?a=150&b=1&c=1"
+        "reference": "http://pelplin.org.pl/index.php?a=150&b=1&c=1"
       },
       {
         "year": 1772,
@@ -2083,7 +2104,7 @@ export const churches = [
     "denomBars": [
       {
         "start": 1276,
-        "end": 2000,
+        "end": null,
         "type": "catholic"
       }
     ]
