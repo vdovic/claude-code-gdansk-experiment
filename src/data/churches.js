@@ -1,722 +1,2091 @@
-// ═══════════ CHURCH DATA ═══════════
-// origin: 'parish' | 'monastic' | 'hospital'
-// status: 'cathedral' | 'basilique' | 'church'
-// guilds: array of guild/patron strings that financed or were associated with the building
-
 export const churches = [
-  { id:'stmary', name:"St. Mary's Basilica", shortName:"St. Mary's",
-    height:78, capacity:25000, cornerstoneYear:1343,
-    lat:54.3498, lon:18.6531, origin:'parish', status:'basilique', order:null,
-    guardianship: { name: 'Archdiocese of Gdańsk', since: 1947 },
-    guilds:['Merchants / Overseas Trade', 'Goldsmiths', 'St. George Brotherhood'],
-    symbol:{emoji:'👑', desc:'Crowned "M" — Gothic letter M topped with a crown, on the parish seal', colors:'Gold crown on blue/red field'},
-    organ:{has:true, year:1985, desc:'Modern organ by Zych (1985). Original Renaissance organ lost 1945. The 1464–1470 astronomical clock contained organ pipes.'},
-    facts:['Largest brick church in the world (105.5m long, 66m wide)','Can accommodate ~25,000 people — larger than many cathedrals','Contains Hans Düringer\'s 14m astronomical clock (1464–1470)','Severely damaged in 1945; rebuilt over 10 years (reconsecrated 1955)','Houses a copy of Hans Memling\'s Last Judgement (original 1467–1471, now in the National Museum in Gdańsk)'],
-    relics:'15th-century stone Pietà; Gothic baptismal font (1553); late-medieval astronomical clock (1464–1470); copy of Memling\'s Last Judgement (original in National Museum)',
-    parishioners1500:'Wealthy Main Town merchants (grain, timber, amber traders), Hanseatic factors, city councillors, patrician families. The richest parish in Gdańsk.',
-    tax1500:'As principal parish, St. Mary\'s generated the highest revenues — estimated 400–500 marks annually from pew rents, chapel endowments, and burial fees. The church council managed substantial real estate.',
-    photoLinks:[
-      {label:'Wikimedia Commons', url:'https://commons.wikimedia.org/wiki/Category:Church_of_St._Mary_in_Gda%C5%84sk'},
-      {label:'Wikipedia', url:'https://en.wikipedia.org/wiki/St._Mary%27s_Church,_Gda%C5%84sk'},
+  {
+    "id": "stmary",
+    "name": "St. Mary's Basilica",
+    "shortName": "St. Mary's",
+    "cornerstoneYear": 1343,
+    "lat": 54.3498,
+    "lon": 18.6531,
+    "origin": "parish",
+    "events": [
+      {
+        "year": 1343,
+        "label": "The foundation stone",
+        "detail": "Work on the present building began in 1343.",
+        "reference": "https://bazylikamariacka.gdansk.pl/bazylika/bazylika-mariacka/",
+        "type": "cornerstone",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1379,
+        "type": "expansion",
+        "label": "The eastern extension",
+        "detail": "Work on the transept and chancel changed the plan of the church.",
+        "reference": "https://bazylikamariacka.gdansk.pl/bazylika/bazylika-mariacka/",
+        "status": "sourced"
+      },
+      {
+        "year": 1456,
+        "type": "notable",
+        "label": "A smaller parish",
+        "detail": "On 28 January, Bishop Jan Gruszczyński divided the parish. St John’s, St Barbara’s and Saints Peter and Paul gained parishes of their own.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=PARAFIE_KO%C5%9ACIO%C5%81A_KATOLICKIEGO_W_GDA%C5%83SKU"
+      },
+      {
+        "year": 1470,
+        "label": "A clock for the church",
+        "detail": "The astronomical clock was made between 1464 and 1470.",
+        "reference": "https://bazylikamariacka.gdansk.pl/bazylika/bazylika-mariacka/",
+        "type": "notable",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1502,
+        "type": "expansion",
+        "label": "The final vault brick",
+        "detail": "Henryk Hetzel placed the last brick in the vault, completing 159 years of work.",
+        "reference": "https://bazylikamariacka.gdansk.pl/bazylika/historia/",
+        "status": "sourced"
+      },
+      {
+        "year": 1529,
+        "type": "denomination",
+        "label": "Two traditions share the church",
+        "detail": "Pankracy Klemme introduced Protestant services while Catholic worship continued.",
+        "reference": "https://bazylikamariacka.gdansk.pl/bazylika/historia/",
+        "status": "sourced"
+      },
+      {
+        "year": 1572,
+        "type": "denomination",
+        "label": "Lutheran worship at the high altar",
+        "detail": "Catholic services ended. The Lutheran congregation began using the high altar.",
+        "reference": "https://bazylikamariacka.gdansk.pl/bazylika/historia/",
+        "status": "sourced"
+      },
+      {
+        "year": 1945,
+        "type": "notable",
+        "label": "Roof and vaults collapse",
+        "detail": "The roof fell in, breaking sections of the vaults. The church also lost its stained glass and gates.",
+        "status": "sourced",
+        "reference": "https://bazylikamariacka.gdansk.pl/bazylika/historia/",
+        "approx": false
+      },
+      {
+        "year": 1947,
+        "type": "expansion",
+        "label": "A new roof takes shape",
+        "detail": "In August the builders began assembling the reinforced concrete roof frame.",
+        "reference": "https://bazylikamariacka.gdansk.pl/prace-prowadzone-w-poprzednich-latach/",
+        "status": "sourced"
+      },
+      {
+        "year": 1955,
+        "type": "denomination",
+        "label": "Catholic services resume",
+        "detail": "On 17 November Jan Cymanowski blessed the restored part of the building and celebrated Mass.",
+        "reference": "https://bazylikamariacka.gdansk.pl/bazylika/historia/",
+        "status": "sourced"
+      },
+      {
+        "year": 1987,
+        "type": "notable",
+        "label": "Co-cathedral status",
+        "detail": "A decree granted the basilica the status of co-cathedral.",
+        "reference": "https://bazylikamariacka.gdansk.pl/bazylika/historia/",
+        "status": "sourced"
+      }
     ],
-    sources:[
-      {title:'Wikipedia: St. Mary\'s Basilica, Gdańsk', url:'https://en.wikipedia.org/wiki/St._Mary%27s_Basilica,_Gda%C5%84sk'},
-      {title:'Basilica Mariacka Official Site', url:'https://www.bazylika.gda.pl'},
-      {title:'Gdańsk Tourism: St. Mary\'s Church', url:'https://www.gdansk4u.pl/en/attractions/st-marys-church'},
-    ],
-    events:[
-      {year:1243, type:'founded',     label:'First wooden parish church',        detail:'Wooden parish church for the Main Town merchant settlement.'},
-      {year:1343, type:'cornerstone', label:'Foundation stone laid',               detail:'Foundation stone laid on 25 March 1343 — beginning a 159-year project that would create the largest brick church in the world.'},
-      {year:1379, type:'expansion',   label:'Construction of present basilica begins', detail:'Construction of the present basilica began in 1379 under wealthy Main Town merchants, replacing the earlier Gothic structure.'},
-      {year:1456, type:'notable',     label:'Head of six parishes confirmed',     detail:'Bishop Gruszczyński confirmed St. Mary\'s as principal parish.'},
-      {year:1502, type:'expansion',   label:'Completed — largest brick church',   detail:'105.5m long, 66m wide, capacity ~25,000. Largest brick church in the world. Tower rises 78m.'},
-      {year:1557, type:'denomination',label:'Lutheran takeover',                  detail:'Oct 31, 1557: communion under both species. Principal Lutheran church.'},
-      {year:1470, type:'notable',     label:'Astronomical clock completed',       detail:'Hans Düringer\'s 14m astronomical clock, built 1464–1470 — the largest in the world at the time.'},
-      {year:1945, type:'destroyed',   label:'Devastated in Soviet assault',       detail:'Roof collapsed, interior gutted by fire. Reconstruction began immediately.'},
-      {year:1947, type:'denomination',label:'Reconsecrated Catholic',             detail:'After 390 years of Lutheran use, returned to Roman Catholic worship.'},
-      {year:1955, type:'expansion',   label:'Vault reconstruction completed',     detail:'Gothic vaults restored. Became Co-Cathedral of the Archdiocese of Gdańsk.'},
-      {year:1955, type:'notable',    label:'Reconsecrated after post-war reconstruction', detail:'Formally reconsecrated in 1955 after post-war reconstruction; the roof had been rebuilt by 1947, and the vaults and full interior were restored by 1955.'},
-    ],
-    denomBars:[{start:1243,end:1557,type:'catholic'},{start:1557,end:1945,type:'lutheran'},{start:1947,end:2000,type:'catholic'}]
+    "denomBars": [
+      {
+        "start": 1343,
+        "end": 1571,
+        "type": "catholic"
+      },
+      {
+        "start": 1529,
+        "end": 1945,
+        "type": "lutheran"
+      },
+      {
+        "start": 1955,
+        "end": 2005,
+        "type": "catholic"
+      }
+    ]
   },
-  { id:'stcatherine', name:"St. Catherine's Church", shortName:"St. Catherine's",
-    height:76, capacity:6000, cornerstoneYear:1326,
-    lat:54.3540, lon:18.6512, origin:'parish', status:'church', order:'Carmelite (OCarm)',
-    guardianship: { name: 'Carmelites (OCarm)', since: 1945 },
-    guilds:['Brewers', 'Butchers', 'Bakers', 'Goldsmiths'],
-    symbol:{emoji:'☸', desc:'Breaking Wheel — spiked wheel of St. Catherine\'s martyrdom, sometimes blended with astronomical motifs', colors:'Golden wheel on dark field'},
-    organ:{has:true, year:1979, desc:'Rebuilt organ (1979). Earlier organs destroyed in 1945. The church tower houses a famous carillon — original from 1739, modern 50-bell concert carillon installed from 1989.'},
-    facts:['Oldest parish church in Gdańsk (founded 1227)','76m tower is the tallest in the Old Town','Houses a famous carillon — original from 1739 (35 bells), modern concert carillon of 50 bells installed from 1989','Johannes Hevelius, the famous astronomer, is buried here — the Carmelites serve as guardians of his tomb','Entrusted to the Carmelite Order (OCarm) in 1945, who led the post-war restoration and serve the parish to this day','Severely damaged by fire in 2006; carillon rescued'],
-    relics:'Tomb of Johannes Hevelius (1611–1687); 1738 carillon of 50 bells; Gothic stone carvings; medieval baptismal font',
-    parishioners1500:'Old Town craftsmen (brewers, bakers, goldsmiths), lesser merchants, artisan masters. More modest than Main Town but skilled trades.',
-    tax1500:'Moderate revenues — estimated 150–200 marks from guild chapel endowments and burial fees.',
-    photoLinks:[
-      {label:'Wikimedia Commons', url:'https://commons.wikimedia.org/wiki/Category:Saint_Catherine_church_in_Gda%C5%84sk'},
-      {label:'Wikipedia', url:'https://en.wikipedia.org/wiki/St._Catherine%27s_Church,_Gda%C5%84sk'},
+  {
+    "id": "stcatherine",
+    "name": "St. Catherine's Church",
+    "shortName": "St. Catherine's",
+    "cornerstoneYear": null,
+    "lat": 54.354,
+    "lon": 18.6512,
+    "origin": "parish",
+    "events": [
+      {
+        "year": 1227,
+        "type": "founded",
+        "label": "A church already stood here",
+        "detail": "The Old Town parish church is recorded by 1227. Its foundation may be earlier.",
+        "reference": "https://pomorskie.travel/punkty-poi/kosciol-pw-sw-katarzyny-w-gdansku/",
+        "status": "sourced"
+      },
+      {
+        "year": 1399,
+        "type": "notable",
+        "label": "A new Gothic church",
+        "detail": "The heritage register dates the three-aisled hall and single-aisled chancel to the second half of the 14th century.",
+        "status": "estimated",
+        "reference": "https://zabytek.pl/pl/obiekty/gdansk-kosciol-par-ob-rektorski-pw-sw-katarzyny",
+        "qualifier": "1350–"
+      },
+      {
+        "year": 1456,
+        "type": "notable",
+        "label": "A new parish in the north-east",
+        "detail": "St Bartholomew’s took responsibility for the north-eastern part of the Old Town, previously served by St Catherine’s.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=PARAFIE_KO%C5%9ACIO%C5%81A_KATOLICKIEGO_W_GDA%C5%83SKU"
+      },
+      {
+        "year": 1555,
+        "label": "Protestant use",
+        "detail": "The regional tourism authority dates the transfer to 1555.",
+        "type": "denomination",
+        "reference": "https://pomorskie.travel/punkty-poi/kosciol-pw-sw-katarzyny-w-gdansku/",
+        "status": "sourced"
+      },
+      {
+        "year": 1634,
+        "type": "notable",
+        "label": "A Baroque spire",
+        "detail": "The tower acquired a Baroque spire that changed its silhouette.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._KATARZYNY_ALEKSANDRYJSKIEJ",
+        "approx": false
+      },
+      {
+        "year": 1947,
+        "type": "notable",
+        "label": "When did the Carmelites take over?",
+        "detail": "Gedanopedia places the arrival of the Polish Carmelites in 1947. Pomorskie Travel gives 1945. Formal custody followed later. The sources differ on what constitutes the transfer.",
+        "status": "disputed",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._KATARZYNY_ALEKSANDRYJSKIEJ",
+        "approx": false,
+        "alternative": "https://pomorskie.travel/punkty-poi/kosciol-pw-sw-katarzyny-w-gdansku/"
+      },
+      {
+        "year": 2006,
+        "label": "Another fire",
+        "detail": "The church caught fire on 22 May.",
+        "reference": "https://pomorskie.travel/punkty-poi/kosciol-pw-sw-katarzyny-w-gdansku/",
+        "type": "destroyed",
+        "approx": false,
+        "status": "sourced"
+      }
     ],
-    sources:[
-      {title:'Wikipedia: St. Catherine\'s Church, Gdańsk', url:'https://en.wikipedia.org/wiki/St._Catherine%27s_Church,_Gda%C5%84sk'},
-      {title:'Johannes Hevelius Biography', url:'https://en.wikipedia.org/wiki/Johannes_Hevelius'},
-      {title:'Gdańsk Carillons & Bells Museum', url:'https://www.gdansk4u.pl/en/attractions/st-catherines-church'},
-    ],
-    events:[
-      {year:1227, type:'founded',     label:'Oldest parish church founded',  detail:'Oldest parish in Gdańsk, serving Old Town. Original Polish ecclesiastical presence.'},
-      {year:1326, type:'cornerstone', label:'Gothic brick rebuilding',        detail:'First brick cornerstone. Tall tower became Old Town landmark.'},
-      {year:1456, type:'notable',     label:'Old Town parish confirmed',      detail:'One of six official parishes.'},
-      {year:1545, type:'denomination',label:'Becomes Lutheran parish',          detail:'The congregation switched to Protestant (Lutheran) worship around 1545, before the formal 1557 privilege, making St. Catherine\'s one of the early Lutheran parishes in Gdańsk.'},
-      {year:1557, type:'denomination',label:'Lutheran takeover',              detail:'Became Lutheran with all other parish churches.'},
-      {year:1634, type:'notable',     label:'Hevelius\'s observatory nearby', detail:'Johannes Hevelius built his observatory on Korzenna Street.'},
-      {year:1945, type:'destroyed',   label:'Severely damaged',               detail:'Tower and roof partially destroyed in 1945 assault.'},
-      {year:1945, type:'denomination',label:'Entrusted to Carmelite Order',   detail:'Following the Soviet assault on Gdańsk in March 1945, the heavily damaged church was administratively transferred to the Carmelite Order (OCarm). The Carmelites took on responsibility for the restoration and have served the parish continuously since.'},
-      {year:1947, type:'denomination',label:'Reconsecrated Catholic (OCarm)', detail:'Under Carmelite care, the church was reconsecrated for Catholic worship in 1947 — the beginning of a decades-long restoration programme culminating in the rebuilt tower and new carillon.'},
-      {year:2006, type:'destroyed',   label:'Fire — roof collapses',          detail:'A devastating fire in 2006 caused the roof to collapse, destroying much of the interior. The famous carillon bells were rescued; restoration took years.'},
-    ],
-    denomBars:[{start:1227,end:1557,type:'catholic'},{start:1557,end:1945,type:'lutheran'},{start:1947,end:2000,type:'catholic'}]
+    "denomBars": [
+      {
+        "start": 1227,
+        "end": 1554,
+        "type": "catholic"
+      },
+      {
+        "start": 1555,
+        "end": 1945,
+        "type": "lutheran"
+      },
+      {
+        "start": 1947,
+        "end": 2000,
+        "type": "catholic"
+      }
+    ]
   },
-  { id:'stnicolaus', name:"St. Nicholas' Basilica (Dominican)", shortName:"St. Nicholas' (OP)",
-    symbol:{emoji:'⚓', desc:'Three Golden Balls & Anchor — St. Nicholas patron of merchants and sailors; paired with anchor for the Baltic sailors', colors:'Three gold balls on blue field with anchor'},
-    height:46, capacity:3000, cornerstoneYear:1348,
-    lat:54.3521, lon:18.6515, origin:'monastic', status:'basilique', order:'Dominican (OP)',
-    guardianship: { name: 'Dominicans (OP)', since: 1227 },
-    guilds:[],
-    organ:{has:true, year:1755, desc:'Baroque organ by Friedrich A. Hildebrandt (1755). One of the few Gdańsk organs to survive WWII largely intact.'},
-    facts:['The only major Gdańsk church to recover Catholic identity within the Reformation era — Catholic apart from a brief Lutheran interlude of 1564–1568 after plague decimated the Dominican convent','The only major city-centre church to escape destruction in 1945 — Gothic interior, Hildebrandt organ, and Baroque altars survived completely intact','Dominican guardianship from 1227 to the present, interrupted only by the four-year Lutheran period after the 1564 plague — nearly 800 years of Dominican presence in total','Elevated to Minor Basilica by Pope Benedict XVI in 2009','Contains the richest surviving Baroque interior of any Gdańsk church'],
-    relics:'Baroque high altar (1647); 14th-century Gothic crucifix; Hildebrandt organ (1755); Dominican-era stone carvings; numerous Baroque side altars and paintings',
-    parishioners1500:'Dominican friars; Old Town faithful attending Dominican preaching services; members of Dominican confraternities. The Dominicans attracted all social classes through their popular sermons.',
-    tax1500:'As a mendicant order, Dominicans were technically exempt from city taxes but contributed through charitable services and education.',
-    photoLinks:[
-      {label:'Wikimedia Commons', url:'https://commons.wikimedia.org/wiki/Category:Saint_Nicholas_church_in_Gda%C5%84sk'},
-      {label:'Wikipedia', url:'https://en.wikipedia.org/wiki/Basilica_of_St._Nicholas,_Gda%C5%84sk'},
+  {
+    "id": "stnicolaus",
+    "name": "St. Nicholas' Basilica (Dominican)",
+    "shortName": "St. Nicholas' (OP)",
+    "cornerstoneYear": 1348,
+    "lat": 54.3521,
+    "lon": 18.6515,
+    "origin": "monastic",
+    "events": [
+      {
+        "year": 1227,
+        "type": "founded",
+        "label": "Dominicans arrive",
+        "detail": "Duke Świętopełk II gave the Dominican friars an existing church.",
+        "reference": "https://zabytek.pl/pl/obiekty/gdansk-kosciol-dominikanow-pw-sw-mikolaja",
+        "status": "sourced"
+      },
+      {
+        "year": 1348,
+        "qualifier": "After ",
+        "type": "notable",
+        "label": "Work on the Gothic church",
+        "detail": "The national heritage register places the start of construction after 1348. The chancel and sacristy followed in the third quarter of the century.",
+        "status": "estimated",
+        "reference": "https://zabytek.pl/pl/obiekty/gdansk-kosciol-dominikanow-pw-sw-mikolaja",
+        "approx": true
+      },
+      {
+        "year": 1525,
+        "type": "notable",
+        "label": "The council orders the friars out",
+        "detail": "In January the city ordered the Dominicans to leave. Plans to convert their monastery into a hospital stalled. The friars returned in 1526 after royal intervention.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=DOMINIKANIE"
+      },
+      {
+        "year": 1564,
+        "type": "notable",
+        "label": "Plague leaves two friars",
+        "detail": "The city took control of the monastery and rented out cells as living quarters, including to military officers.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=DOMINIKANIE"
+      },
+      {
+        "year": 1567,
+        "type": "notable",
+        "label": "The Dominicans return after the plague",
+        "detail": "The king and Catholic church leaders intervened to secure the friars’ return to the monastery.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=DOMINIKANIE"
+      },
+      {
+        "year": 1577,
+        "type": "notable",
+        "label": "Scottish soldiers worship here",
+        "detail": "After the Dominicans were expelled, Scottish mercenaries serving the city attended Calvinist services here during the conflict with Stephen Báthory.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._MIKO%C5%81AJA",
+        "approx": false
+      },
+      {
+        "year": 1578,
+        "type": "notable",
+        "label": "Peace brings the friars back",
+        "detail": "The peace treaty with King Stephen Báthory allowed the Dominicans to return to Gdańsk.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=DOMINIKANIE",
+        "status": "sourced"
+      },
+      {
+        "year": 1928,
+        "type": "notable",
+        "label": "Minor basilica",
+        "detail": "St Nicholas’s received the title of minor basilica on 25 April.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._MIKO%C5%81AJA"
+      },
+      {
+        "year": 1945,
+        "label": "The friars return",
+        "detail": "The church survived the war largely intact and the Dominicans returned.",
+        "reference": "https://zabytek.pl/pl/obiekty/gdansk-kosciol-dominikanow-pw-sw-mikolaja",
+        "type": "notable",
+        "approx": false,
+        "status": "sourced"
+      }
     ],
-    sources:[
-      {title:'Wikipedia: St. Nicholas\' Basilica, Gdańsk', url:'https://en.wikipedia.org/wiki/St._Nicholas%27_Basilica,_Gda%C5%84sk'},
-      {title:'Basilica of St. Nicholas Official', url:'https://www.bazylika-sw-mikolaja.gda.pl'},
-      {title:'Dominican Order in Gdańsk — History', url:'https://www.gdansk4u.pl/en/attractions/st-nicholas-basilica'},
-    ],
-    events:[
-      {year:1227, type:'founded',     label:'Dominican friary established',     detail:'One of first monastic foundations, predating Teutonic takeover.'},
-      {year:1348, type:'cornerstone', label:'Gothic brick rebuilding',           detail:'First brick cornerstone. Centre of Dominican preaching.'},
-      {year:1525, type:'tumult',      label:'1525 Tumult \u2014 monastery attacked',   detail:'Dominican friary attacked during religious unrest; community survived through strong civic ties. Dominicans held the church through the wave of Reformation tumults of 1525–1526.'},
-      {year:1557, type:'notable',     label:'Remains Catholic — unique',         detail:'Alone among Gdańsk\'s major churches, St. Nicholas\' remained Catholic at the 1557 Religious Freedom Privilege — the Dominicans held their ground when every parish church and most monastic communities passed to Lutheranism.'},
-      {year:1564, type:'denomination',label:'Plague kills prior; Dominicans leave; church taken by Lutherans', detail:'A plague epidemic in 1564 killed the prior of the Gdańsk Dominican convent; the surviving friars left St. Nicholas\', and the church passed into Lutheran use for the next four years. This was the only period during the Reformation in which the Dominican guardianship was interrupted. The community resumed possession around 1568, with full restoration of regular monastic life completed by 1578.'},
-      {year:1578, type:'notable',     label:'Dominican monks fully restored',    detail:'After the 1564–1568 Lutheran interlude and the subsequent decade of partial rebuilding, the Dominican monks formally restored full pastoral duties at St. Nicholas\' in 1578, returning the church to regular monastic life.'},
-      {year:1945, type:'notable',     label:'Survives 1945 largely intact',      detail:'The only major Gdańsk church to emerge from the Soviet assault of March 1945 virtually undamaged. The Gothic interior and Hildebrandt organ survived intact; Dominican friars resumed pastoral duties in April 1945.'},
-      {year:2009, type:'denomination',label:'Elevated to Minor Basilica',        detail:'Pope Benedict XVI designated St. Nicholas\' a Minor Basilica in 2009, recognising the church\'s extraordinary history as the only major Gdańsk church to have recovered Catholic identity throughout the Reformation era — Catholic since its 1227 foundation apart from a four-year Lutheran interlude (1564–1568) after plague decimated the Dominican convent.'},
-    ],
-    denomBars:[{start:1227,end:1564,type:'catholic'},{start:1564,end:1568,type:'lutheran'},{start:1568,end:2000,type:'catholic'}]
+    "denomBars": [
+      {
+        "start": 1227,
+        "end": 1524,
+        "type": "catholic"
+      },
+      {
+        "start": 1526,
+        "end": 1563,
+        "type": "catholic"
+      },
+      {
+        "start": 1567,
+        "end": 1576,
+        "type": "catholic"
+      },
+      {
+        "start": 1577,
+        "end": 1577,
+        "type": "calvinist"
+      },
+      {
+        "start": 1578,
+        "end": 2000,
+        "type": "catholic"
+      }
+    ]
   },
-  { id:'stpeterpaul', name:'Ss. Peter & Paul', shortName:'Ss. Peter & Paul',
-    symbol:{emoji:'⚔', desc:'Crossed Keys & Sword — golden and silver keys (Peter) with vertical sword (Paul), surrounded by Bakers\' Guild symbols', colors:'Gold/silver keys, steel sword on red field'},
-    height:41, capacity:4000, cornerstoneYear:1393,
-    lat:54.3452, lon:18.6505, origin:'parish', status:'church', order:'Armenian Catholic',
-    guardianship: { name: 'Armenian Catholics', since: 1958 },
-    guilds:['Bakers','Ship Carpenters','Weavers'],
-    organ:{has:false, year:null, desc:'1890 organ destroyed in 1945. No organ currently installed; the parish uses electronic instruments.'},
-    facts:['Served 5 denominations across 6 centuries — Catholic, Lutheran, Calvinist, German-Catholic, Armenian Catholic','Since 1958 a sanctuary for the Armenian Catholic community displaced from Stanisławów (now Ivano-Frankivsk), who brought with them the Miraculous Image of Our Lady of Grace to save it from Soviet destruction','Fortress-like western façade unique among Gdańsk churches, compared to Teutonic castle architecture','Tomb of Anthonis van Obbergen, architect of Kronborg Castle (Shakespeare\'s Elsinore)','Tiedemann Giese, priest here ~1504, was Copernicus\'s closest friend who urged him to publish','50-year reconstruction (1958–2006) against active communist obstruction'],
-    relics:'Miraculous Image of Our Lady of Grace (smuggled from Soviet-annexed Stanisławów, 1946); 15th-c. Gothic baptismal font; baroque pulpit (1696, hidden from Soviets 1944); Uphagen tomb (1774); khachkar Armenian cross-stone (2009)',
-    parishioners1500:'Ship carpenters, weavers, butchers — the craftsmen of the Lastadia shipyard district. Skilled manual workers, not wealthy merchants.',
-    photoLinks:[
-      {label:'Wikimedia Commons', url:'https://commons.wikimedia.org/wiki/Category:Saints_Peter_and_Paul_church_in_Gda%C5%84sk'},
-      {label:'Wikipedia (PL)', url:'https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Piotra_i_Paw%C5%82a_w_Gda%C5%84sku'},
+  {
+    "id": "stpeterpaul",
+    "name": "Ss. Peter & Paul",
+    "shortName": "Ss. Peter & Paul",
+    "cornerstoneYear": 1393,
+    "lat": 54.3452,
+    "lon": 18.6505,
+    "origin": "parish",
+    "events": [
+      {
+        "year": 1385,
+        "label": "A chapel on the site",
+        "detail": "A chapel or larger place of worship existed by this date.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._PIOTRA_I_PAW%C5%81A",
+        "type": "notable",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1393,
+        "label": "A three-aisled church",
+        "detail": "Construction may have begun around this date.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._PIOTRA_I_PAW%C5%81A",
+        "type": "founded",
+        "approx": true,
+        "status": "estimated"
+      },
+      {
+        "year": 1424,
+        "label": "Fire in the Old Suburb",
+        "detail": "The church burned on 29 June. A chronicler reported that the walls survived.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._PIOTRA_I_PAW%C5%81A",
+        "type": "destroyed",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1436,
+        "type": "notable",
+        "label": "A school beside the church",
+        "detail": "A parish school is documented here in 1436. The record does not establish its opening date.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=SZKOLNICTWO"
+      },
+      {
+        "year": 1456,
+        "type": "notable",
+        "label": "An independent parish",
+        "detail": "On 28 January, Stare Przedmieście became a separate parish centred on Saints Peter and Paul. It had belonged to St Mary’s.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=PARAFIE_KO%C5%9ACIO%C5%81A_KATOLICKIEGO_W_GDA%C5%83SKU"
+      },
+      {
+        "year": 1486,
+        "label": "A western tower",
+        "detail": "The distinctive tower was built in 1486–1487.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._PIOTRA_I_PAW%C5%81A",
+        "type": "expansion",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1514,
+        "label": "Vaulting the aisles",
+        "detail": "Between 1514 and 1516 builders finished star vaults in the nave and crystal vaults in the side aisles.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._PIOTRA_I_PAW%C5%81A",
+        "type": "expansion",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1557,
+        "label": "Communion in both kinds",
+        "detail": "The congregation received both bread and wine on 31 October.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._PIOTRA_I_PAW%C5%81A",
+        "type": "denomination",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1580,
+        "label": "Tower fire",
+        "detail": "Fire destroyed the rebuilt tower on 8 December.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._PIOTRA_I_PAW%C5%81A",
+        "type": "destroyed",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1590,
+        "label": "A Reformed congregation",
+        "detail": "Calvinists took over the church.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._PIOTRA_I_PAW%C5%81A",
+        "type": "denomination",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1622,
+        "label": "A centre for Reformed worship",
+        "detail": "This became the principal Calvinist church in the city.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._PIOTRA_I_PAW%C5%81A",
+        "type": "denomination",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1734,
+        "label": "Siege damage",
+        "detail": "A projectile destroyed the altar during the siege.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._PIOTRA_I_PAW%C5%81A",
+        "type": "destroyed",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1807,
+        "label": "A field hospital",
+        "detail": "The church was serving as a hospital when it was bombarded.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._PIOTRA_I_PAW%C5%81A",
+        "type": "destroyed",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1813,
+        "label": "Storage and siege",
+        "detail": "The building stored hay and straw until 1813 and suffered further bombardment.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._PIOTRA_I_PAW%C5%81A",
+        "type": "destroyed",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1945,
+        "label": "Fire and collapse",
+        "detail": "Fire devastated the church. The north aisle and sacristy survived.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._PIOTRA_I_PAW%C5%81A",
+        "type": "destroyed",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1958,
+        "type": "denomination",
+        "label": "An Armenian Catholic community",
+        "detail": "Civil authorities transferred the ruins to the diocesan authorities in March. In June the site was entrusted to Armenian-rite worshippers.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._PIOTRA_I_PAW%C5%81A",
+        "status": "sourced"
+      },
+      {
+        "year": 2006,
+        "label": "An altar for the bakers",
+        "detail": "An altar dedicated to St Clement Hofbauer was blessed on 13 July.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._PIOTRA_I_PAW%C5%81A",
+        "type": "expansion",
+        "approx": false,
+        "status": "sourced"
+      }
     ],
-    sources:[
-      {title:'Wikipedia: Ss. Peter & Paul Church, Gdańsk', url:'https://en.wikipedia.org/wiki/Ss._Peter_%26_Paul%27s_Church,_Gda%C5%84sk'},
-      {title:'Copernicus & Tiedemann Giese Connection', url:'https://en.wikipedia.org/wiki/Tiedemann_Giese'},
-      {title:'Gdańsk Tourism: Ss. Peter & Paul', url:'https://www.gdansk4u.pl/en/attractions/ss-peter-paul-church'},
-    ],
-    tax1500:'As a branch church becoming independent, revenues were modest — estimated 80–120 marks from guild chapel endowments. The craftsmen were prosperous but not patrician.',
-    events:[
-      {year:1385, type:'notable',     label:'Chapel of St. Peter documented',      detail:'"New behind Saint Peter" in Old Suburb street listings.'},
-      {year:1393, type:'founded',     label:'Hall church construction begins',      detail:'Brick hall church for shipbuilding craftsmen, branch of St. Mary\'s.'},
-      {year:1393, type:'cornerstone', label:'First brick cornerstone',              detail:'Cornerstone ~1393 in Old Suburb.'},
-      {year:1424, type:'destroyed',   label:'Catastrophic fire on feast day',       detail:'June 29, 1424: interior gutted. Rebuilding from ~1440.'},
-      {year:1436, type:'notable',     label:'Petrischule founded',                  detail:'Parish school, now Copernicus Lyceum — 580+ years continuous.'},
-      {year:1456, type:'denomination',label:'Independent parish (de jure)',         detail:'Bishop Gruszczyński decree, Jan 28, 1456.'},
-      {year:1486, type:'expansion',   label:'Fortress-like western tower',          detail:'Massive tower + flanking chapels. Fortress architecture.'},
-      {year:1514, type:'expansion',   label:'Stellar & crystal vaults',             detail:'Star vaults (nave), crystal vaults (aisles), 1514–16.'},
-      {year:1557, type:'denomination',label:'Lutheran takeover',                    detail:'Oct 31, 1557.'},
-      {year:1580, type:'destroyed',   label:'Tower fire — "Tuba Dei" lost',         detail:'Dec 8, 1580: tower and bell destroyed.'},
-      {year:1590, type:'denomination',label:'Calvinist seizure',                    detail:'Images removed, Dutch Reformed elite took control.'},
-      {year:1622, type:'denomination',label:'Principal Calvinist temple',           detail:'Held this status for 3+ centuries.'},
-      {year:1734, type:'destroyed',   label:'Russian shell strikes interior',       detail:'May 7, 1734 during siege.'},
-      {year:1807, type:'destroyed',   label:'Shelled, then warehouse',              detail:'French siege, then hay warehouse 1807–17.'},
-      {year:1813, type:'destroyed',   label:'Russian siege — severe damage',        detail:'Year-long siege. Military co-use until 1845.'},
-      {year:1945, type:'destroyed',   label:'Gutted by Soviet assault',             detail:'Bombed, then deliberately set on fire. Roofless shell.'},
-      {year:1958, type:'denomination',label:'Transferred to Catholic Church',       detail:'Father Filipiak began decades of reconstruction against communist obstruction.'},
-      {year:2006, type:'expansion',   label:'Reconsecrated after 50-yr rebuild',   detail:'Sept 9, 2006. In 2007 became Marian sanctuary.'},
-    ],
-    denomBars:[{start:1393,end:1557,type:'catholic'},{start:1557,end:1590,type:'lutheran'},{start:1590,end:1945,type:'calvinist'},{start:1958,end:2000,type:'armenian'}]
+    "denomBars": [
+      {
+        "start": 1393,
+        "end": 1557,
+        "type": "catholic"
+      },
+      {
+        "start": 1557,
+        "end": 1590,
+        "type": "lutheran"
+      },
+      {
+        "start": 1590,
+        "end": 1945,
+        "type": "calvinist"
+      },
+      {
+        "start": 1958,
+        "end": 2000,
+        "type": "armenian"
+      }
+    ]
   },
-  { id:'sttrinity', name:'Holy Trinity (Franciscan Conventual)', shortName:'Holy Trinity (OFMConv)',
-    symbol:{emoji:'△', desc:'Holy Trinity triangle — three interlocked circles or triangle with eye of God, Franciscan tau cross', colors:'Gold triangle on brown Franciscan field'},
-    height:36, capacity:5000, cornerstoneYear:1420,
-    lat:54.3460, lon:18.6475, origin:'monastic', status:'church', order:'Franciscan Conventual (OFMConv)',
-    guardianship: { name: 'Franciscan Conventuals (OFMConv)', since: 1945 },
-    guilds:["St. Anne's Guild", "Dutch Stall (merchant brotherhood, 1492)"],
-    organ:{has:true, year:1990, desc:'Modern organ installed during post-1945 restoration. Original Gothic-era instruments lost during Napoleonic military use and WWII.'},
-    facts:['Former monastery became Gdańsk\'s Academic Gymnasium (1556–1817), the city\'s premier school','The Franciscan Conventuals (OFMConv) returned to their historic Gothic monastery complex immediately after 1945, reclaiming the church for worship after four centuries of Protestant use','Currently served by the Franciscan Conventuals (OFMConv — the "Black Franciscans"), distinct from the original medieval OFM Observants who founded the church','The monastery wing now houses the National Museum\'s Department of Old Art','Medieval timber roof survived 1945 — one of the great preservation miracles','The largest Franciscan church building in Poland and the second-largest church in Gdańsk'],
-    relics:'Late Gothic altarpiece of the Holy Trinity; medieval stone carvings in the cloister; 15th-century timber roof structure (original); National Museum collection of medieval Pomeranian art',
-    parishioners1500:'Franciscan friars; Old Suburb poor and working classes (the Franciscans served the poorest). Also attracted wealthy patrons through burial rights and memorial masses.',
-    tax1500:'Franciscans as mendicants were tax-exempt. The monastery received substantial bequests from wealthy citizens seeking burial in the prestigious Franciscan grounds.',
-    photoLinks:[
-      {label:'Wikimedia Commons', url:'https://commons.wikimedia.org/wiki/Category:Holy_Trinity_church_in_Gda%C5%84sk'},
-      {label:'Wikipedia (PL)', url:'https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_%C5%9Awi%C4%99tej_Tr%C3%B3jcy_w_Gda%C5%84sku'},
+  {
+    "id": "sttrinity",
+    "name": "Holy Trinity (Franciscan Conventual)",
+    "shortName": "Holy Trinity (OFMConv)",
+    "cornerstoneYear": null,
+    "lat": 54.346,
+    "lon": 18.6475,
+    "origin": "monastic",
+    "events": [
+      {
+        "year": 1419,
+        "label": "Permission for a friary",
+        "detail": "Pope Martin V authorised a Franciscan foundation on land granted by the city council.",
+        "reference": "https://muzeumgdansk.pl/wydarzenia/szczegoly/news/franciszkanski-kosciol-sw-trojcy/",
+        "type": "founded",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1431,
+        "type": "notable",
+        "label": "The first single-aisled church",
+        "detail": "The Franciscans built a church with a single nave between 1422 and 1431.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_I_KLASZTOR_FRANCISZKAN%C3%93W_%C5%9AW._TR%C3%93JCY",
+        "qualifier": "1422–"
+      },
+      {
+        "year": 1481,
+        "type": "expansion",
+        "label": "An enlarged church",
+        "detail": "The earlier building became the choir as construction expanded.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_I_KLASZTOR_FRANCISZKAN%C3%93W_%C5%9AW._TR%C3%93JCY",
+        "approx": false
+      },
+      {
+        "year": 1514,
+        "type": "expansion",
+        "label": "A new silhouette",
+        "detail": "The church reached its present form in 1514.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_I_KLASZTOR_FRANCISZKAN%C3%93W_%C5%9AW._TR%C3%93JCY",
+        "approx": false
+      },
+      {
+        "year": 1525,
+        "type": "tumult",
+        "label": "The friary is looted",
+        "detail": "The complex was looted during the Reformation.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_I_KLASZTOR_FRANCISZKAN%C3%93W_%C5%9AW._TR%C3%93JCY",
+        "approx": false
+      },
+      {
+        "year": 1526,
+        "type": "notable",
+        "label": "The church is rededicated",
+        "detail": "After the looting of 1525, the church was rededicated on 26 April 1526.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_I_KLASZTOR_FRANCISZKAN%C3%93W_%C5%9AW._TR%C3%93JCY"
+      },
+      {
+        "year": 1555,
+        "type": "notable",
+        "label": "The city council takes over",
+        "detail": "The Franciscans handed the monastery to the city council on 30 September.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_I_KLASZTOR_FRANCISZKAN%C3%93W_%C5%9AW._TR%C3%93JCY",
+        "approx": false
+      },
+      {
+        "year": 1651,
+        "type": "notable",
+        "label": "A Lutheran parish is formed",
+        "detail": "The rectors of the nearby school also served as pastors of Holy Trinity. The Lutheran parish was established in 1651.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_I_KLASZTOR_FRANCISZKAN%C3%93W_%C5%9AW._TR%C3%93JCY"
+      },
+      {
+        "year": 1807,
+        "type": "destroyed",
+        "label": "A wartime hospital",
+        "detail": "The church became a hospital in 1807. Bombardment damaged the complex in 1813.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_I_KLASZTOR_FRANCISZKAN%C3%93W_%C5%9AW._TR%C3%93JCY",
+        "approx": false
+      },
+      {
+        "year": 1945,
+        "type": "notable",
+        "label": "Franciscans return",
+        "detail": "The Franciscans regained the complex except for the former monastery.",
+        "reference": "https://muzeumgdansk.pl/wydarzenia/szczegoly/news/franciszkanski-kosciol-sw-trojcy/",
+        "status": "sourced"
+      }
     ],
-    sources:[
-      {title:'Wikipedia: Holy Trinity Church, Gdańsk', url:'https://en.wikipedia.org/wiki/Holy_Trinity_Church,_Gda%C5%84sk'},
-      {title:'National Museum Gdańsk — Old Art Department', url:'https://www.mng.gda.pl'},
-      {title:'Franciscan Monastery History', url:'https://www.gdansk4u.pl/en/attractions/holy-trinity-church'},
-    ],
-    events:[
-      {year:1419, type:'founded',     label:'Franciscan monastery founded',    detail:'Major monastery in Old Suburb despite Franciscan poverty vows.'},
-      {year:1420, type:'cornerstone', label:'First brick cornerstone',         detail:'Construction continued ~95 years.'},
-      {year:1481, type:'expansion',   label:'Chapel of St. Anne added',        detail:'Guild-funded.'},
-      {year:1514, type:'expansion',   label:'Construction completed',          detail:'Large late Gothic brick with stepped gables.'},
-      {year:1524, type:'denomination',label:'Franciscans expelled at Reformation', detail:'The Franciscan monks were expelled from the monastery in 1524 during the Reformation wave that swept Gdańsk, a year before the broader 1525 Tumult.'},
-      {year:1525, type:'tumult',      label:'1525 Tumult \u2014 Franciscans expelled', detail:'Friars expelled during religious unrest; church structure remained intact. Monastery later repurposed as Academic Gymnasium.'},
-      {year:1556, type:'notable',     label:'Academic Gymnasium established',  detail:'Former monastery became premier school (1556–1817).'},
-      {year:1557, type:'denomination',label:'Lutheran parish',                 detail:'Church Lutheran; monastery = Academic Gymnasium.'},
-      {year:1807, type:'destroyed',   label:'Used as hospital; damaged in 1813', detail:'The church was commandeered as a hospital during the Napoleonic siege of 1807, and sustained further damage during the Russian siege of 1813.'},
-      {year:1945, type:'notable',     label:'Nave survives 1945 intact',       detail:'Medieval timber roof and Gothic vaults survived — a miracle.'},
-      {year:1945, type:'denomination',label:'Franciscan Conventuals (OFMConv) take over', detail:'After the Soviet assault of 1945 and the expulsion of the German population, the church was transferred to Catholic use and entrusted to the Franciscan Conventuals (OFMConv) — the "Black Franciscans," a distinct branch from the original medieval OFM Observants who founded the monastery. The adjacent cloister and monastery buildings became the National Museum\'s Department of Old Art.'},
-    ],
-    denomBars:[{start:1419,end:1557,type:'catholic'},{start:1557,end:1945,type:'lutheran'},{start:1945,end:2000,type:'catholic'}]
+    "denomBars": [
+      {
+        "start": 1419,
+        "end": 1557,
+        "type": "catholic"
+      },
+      {
+        "start": 1557,
+        "end": 1945,
+        "type": "lutheran"
+      },
+      {
+        "start": 1945,
+        "end": 2000,
+        "type": "catholic"
+      }
+    ]
   },
-  { id:'stbrigid', name:"St. Bridget's (Birgittine)", shortName:"St. Bridget's (OSsS)",
-    symbol:{emoji:'✙', desc:'Cross with Five Red Dots — white cross with red dots at intersections for the five wounds of Christ', colors:'White cross, five red dots on grey field'},
-    height:28, capacity:2500, cornerstoneYear:1396,
-    lat:54.3546, lon:18.6523, origin:'monastic', status:'church', order:'Birgittine (OSsS)',
-    guardianship: { name: 'Archdiocese of Gdańsk', since: 1970 },
-    guilds:[],
-    organ:{has:true, year:2000, desc:'Modern organ installed during post-WWII reconstruction. Original instruments lost.'},
-    facts:['Double monastery — monks and nuns under an abbess, unique Birgittine arrangement','Became the historic centre of the Solidarity freedom movement in the 1980s under Father Henryk Jankowski — a gathering place for workers, intellectuals, and dissidents','Lech Wałęsa and Solidarity leaders worshipped here during the 1980 Gdańsk shipyard strikes that launched the trade union movement','One of only ~70 Birgittine foundations ever established worldwide','Monumental amber altar (11m high, 6m wide) — work began 2001, dedicated 2017, still being completed'],
-    relics:'Monumental amber altar (begun 2001, dedicated 2017); modern Solidarity-era memorial art; rebuilt Gothic structure preserving original plan',
-    parishioners1500:'Birgittine nuns and monks; local faithful from the northern Old Town. The Birgittine order attracted educated, pious women from merchant families.',
-    tax1500:'Religious order exempt from city taxes. The convent supported itself through textile work and donations from pious benefactors.',
-    photoLinks:[
-      {label:'Wikimedia Commons', url:'https://commons.wikimedia.org/wiki/Category:Saint_Bridget_church_in_Gda%C5%84sk'},
-      {label:'Wikipedia (PL)', url:'https://pl.wikipedia.org/wiki/Bazylika_%C5%9Bw._Brygidy_w_Gda%C5%84sku'},
+  {
+    "id": "stbrigid",
+    "name": "St. Bridget's (Birgittine)",
+    "shortName": "St. Bridget's (OSsS)",
+    "cornerstoneYear": 1396,
+    "lat": 54.3546,
+    "lon": 18.6523,
+    "origin": "monastic",
+    "events": [
+      {
+        "year": 1350,
+        "type": "notable",
+        "label": "A chapel for penitents",
+        "detail": "A chapel dedicated to Mary Magdalene stood east of St Catherine’s. It was later incorporated into the convent church.",
+        "status": "estimated",
+        "reference": "https://www.brygida.gdansk.pl/index.php?modul=strony&strona=13",
+        "approx": true
+      },
+      {
+        "year": 1374,
+        "label": "A journey from Rome",
+        "detail": "The procession carrying Bridget’s remains paused in Gdańsk en route to Vadstena.",
+        "reference": "https://www.brygida.gdansk.pl/index.php?modul=strony&strona=13",
+        "type": "notable",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1394,
+        "type": "notable",
+        "label": "Papal permission",
+        "detail": "The women received permission from Boniface IX to establish the convent. Formal foundation followed two years later.",
+        "status": "sourced",
+        "reference": "https://www.brygida.gdansk.pl/index.php?modul=strony&strona=13",
+        "approx": false
+      },
+      {
+        "year": 1396,
+        "label": "Formal foundation",
+        "detail": "The convent was formally established on 8 December.",
+        "reference": "https://www.brygida.gdansk.pl/index.php?modul=strony&strona=13",
+        "type": "cornerstone",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1525,
+        "type": "notable",
+        "label": "Medieval furnishings damaged",
+        "detail": "Protestants destroyed some of the medieval furnishings at the turn of 1524 and 1525.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._BRYGIDY",
+        "qualifier": "1524–"
+      },
+      {
+        "year": 1587,
+        "label": "Fire and conflict",
+        "detail": "Fire damaged the church and convent. The Bridgettine community survived the ensuing disputes.",
+        "reference": "https://www.brygida.gdansk.pl/index.php?modul=strony&strona=13",
+        "type": "destroyed",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1817,
+        "label": "Secularisation decree",
+        "detail": "The decree provided for the transfer of the property after the residents died.",
+        "reference": "https://www.brygida.gdansk.pl/index.php?modul=strony&strona=13",
+        "type": "denomination",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1945,
+        "label": "A church in ruins",
+        "detail": "The building suffered extensive damage in March and April.",
+        "reference": "https://www.brygida.gdansk.pl/index.php?modul=strony&strona=13",
+        "type": "destroyed",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1970,
+        "type": "denomination",
+        "label": "The ruins return to the diocese",
+        "detail": "The authorities handed the church to the diocese on 19 February. This date records a transfer of property.",
+        "reference": "https://www.brygida.gdansk.pl/index.php?modul=strony&strona=13",
+        "status": "sourced"
+      }
     ],
-    sources:[
-      {title:'Wikipedia: St. Bridget\'s Church, Gdańsk', url:'https://en.wikipedia.org/wiki/St._Bridget%27s_Church,_Gda%C5%84sk'},
-      {title:'Solidarity and Father Jankowski', url:'https://en.wikipedia.org/wiki/Henryk_Jankowski'},
-      {title:'Birgittine Order History', url:'https://www.gdansk4u.pl/en/attractions/st-bridget-church'},
-    ],
-    events:[
-      {year:1350, type:'notable',     label:'Early chapel established',     detail:'An early chapel was established on this site around 1350, predating the formal Birgittine foundation and providing the devotional seed for the later convent.'},
-      {year:1374, type:'notable',     label:"Arrival of St Bridget's relics", detail:"Relics of St Bridget of Sweden arrived in Gdańsk in 1374, inspiring the community and leading directly to the establishment of the Birgittine convent here."},
-      {year:1394, type:'founded',     label:'Birgittine convent founded',   detail:'Double monastery (monks & nuns under abbess).'},
-      {year:1396, type:'cornerstone', label:'First brick cornerstone',       detail:'Austere Birgittine style.'},
-      {year:1514, type:'expansion',   label:'Gothic church completed',       detail:'Fine late Gothic vaulting.'},
-      {year:1525, type:'tumult',      label:'1525 Tumult \u2014 convent disrupted',  detail:'Birgittine convent attacked during religious unrest; King Sigismund I intervened to restore order. Monastic life disrupted but building survived.'},
-      {year:1587, type:'denomination',label:'Becomes Lutheran parish',       detail:'After nuns departed.'},
-      {year:1807, type:'destroyed',   label:'Napoleonic siege damage',       detail:'Damaged during French siege.'},
-      {year:1817, type:'denomination',label:'Bridgettine order secularised', detail:'The Birgittine order was formally secularised in 1817 under Prussian administration, ending the monastic chapter that had defined the site since 1394.'},
-      {year:1945, type:'destroyed',   label:'Heavily damaged in 1945',       detail:'Extensive reconstruction needed.'},
-      {year:1970, type:'denomination',label:'Reconsecrated Catholic',        detail:'Became "Solidarity church" in 1980s under Father Jankowski.'},
-    ],
-    denomBars:[{start:1394,end:1587,type:'catholic'},{start:1587,end:1945,type:'lutheran'},{start:1970,end:2000,type:'catholic'}]
+    "denomBars": [
+      {
+        "start": 1394,
+        "end": 1945,
+        "type": "catholic"
+      },
+      {
+        "start": 1970,
+        "end": 2000,
+        "type": "catholic"
+      }
+    ]
   },
-  { id:'stjohn', name:"St. John's Church", shortName:"St. John's",
-    symbol:{emoji:'🐑', desc:'Agnus Dei — Lamb of God holding a victory banner, carved alongside carpenters\' compass and square', colors:'White lamb with red banner on blue field'},
-    height:55, capacity:4000, cornerstoneYear:1360,
-    lat:54.3519, lon:18.6564, origin:'parish', status:'church', order:null,
-    guardianship: { name: 'Archdiocese of Gdańsk', since: 1948 },
-    guilds:['Stevedores', 'Ship Chandlers', 'Ship Carpenters'],
-    organ:{has:true, year:1988, desc:'Modern organ (1988) by Zych workshop. Original Gothic organs destroyed 1945. The church now serves primarily as an exhibition and cultural space.'},
-    facts:['Located closest to the Motława River of all Gdańsk churches','Now serves as the Baltic Cultural Centre — art exhibitions in a Gothic shell','Contains one of the finest examples of Gothic stellar vaulting in Gdańsk','The churchyard once held the city\'s main fish market','Reconstruction preserved the ruined aisles as atmospheric cultural space'],
-    relics:'Fragments of Gothic wall paintings (partially preserved); medieval stone architectural details',
-    parishioners1500:'Motława waterfront workers — porters, stevedores, ship chandlers, fishmongers, customs officials. The merchant quarter near the harbour.',
-    tax1500:'Moderate revenues from harbour-adjacent guild endowments — estimated 100–150 marks. Port workers were prosperous but transient.',
-    photoLinks:[
-      {label:'Wikimedia Commons', url:'https://commons.wikimedia.org/wiki/Category:Saint_John_church_in_Gda%C5%84sk'},
-      {label:'Wikipedia', url:'https://en.wikipedia.org/wiki/St._John%27s_Church,_Gda%C5%84sk'},
+  {
+    "id": "stjohn",
+    "name": "St. John's Church",
+    "shortName": "St. John's",
+    "cornerstoneYear": 1370,
+    "lat": 54.3519,
+    "lon": 18.6564,
+    "origin": "parish",
+    "events": [
+      {
+        "year": 1353,
+        "type": "notable",
+        "label": "An early clue in a street name",
+        "detail": "The 1353 record of platea sancti Johannis suggests an early place of worship was already planned or under construction.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._JANA_CHRZCICIELA_I_%C5%9AW._JANA_APOSTO%C5%81A",
+        "approx": false
+      },
+      {
+        "year": 1370,
+        "type": "notable",
+        "label": "From chapel to church",
+        "detail": "A small timber-framed chapel preceded the larger church begun around 1370.",
+        "status": "estimated",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._JANA_CHRZCICIELA_I_%C5%9AW._JANA_APOSTO%C5%81A",
+        "approx": true
+      },
+      {
+        "year": 1456,
+        "type": "notable",
+        "label": "A separate parish",
+        "detail": "On 28 January the church became the parish church for the northern part of the Main Town.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._JANA_CHRZCICIELA_I_%C5%9AW._JANA_APOSTO%C5%81A",
+        "approx": false
+      },
+      {
+        "year": 1465,
+        "label": "Vaulting completed",
+        "detail": "The church approached its present form, apart from the tower.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._JANA_CHRZCICIELA_I_%C5%9AW._JANA_APOSTO%C5%81A",
+        "type": "expansion",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1543,
+        "type": "notable",
+        "label": "Fire in the tower",
+        "detail": "The fire on 20 January melted the bells and damaged the clock.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._JANA_CHRZCICIELA_I_%C5%9AW._JANA_APOSTO%C5%81A",
+        "approx": false
+      },
+      {
+        "year": 1550,
+        "type": "notable",
+        "label": "Lutheran worship",
+        "detail": "Lutherans used St John’s in the first half of the 16th century. The date marks the latest possible year of that period, not a documented handover.",
+        "status": "estimated",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._JANA_CHRZCICIELA_I_%C5%9AW._JANA_APOSTO%C5%81A",
+        "qualifier": "By "
+      },
+      {
+        "year": 1945,
+        "label": "A Lutheran handover",
+        "detail": "On 11 August Otto Eichel formally transferred the church and parish properties to Polish Lutheran pastor Zygmunt Michelis.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._JANA_CHRZCICIELA_I_%C5%9AW._JANA_APOSTO%C5%81A",
+        "type": "destroyed",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1948,
+        "label": "Saving the chancel",
+        "detail": "Builders reinforced the north-east corner to prevent collapse.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._JANA_CHRZCICIELA_I_%C5%9AW._JANA_APOSTO%C5%81A",
+        "type": "denomination",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1995,
+        "type": "notable",
+        "label": "A cultural centre takes shape",
+        "detail": "The Baltic Sea Cultural Centre and the Archdiocese agreed to establish the centre. The Archdiocese retained ownership.",
+        "reference": "https://nck.org.pl/pl/centrum-sw-jana",
+        "status": "sourced"
+      }
     ],
-    sources:[
-      {title:'Wikipedia: St. John\'s Church, Gdańsk', url:'https://en.wikipedia.org/wiki/St._John%27s_Church,_Gda%C5%84sk'},
-      {title:'Baltic Cultural Centre — St. John\'s', url:'https://www.bdtg.pl/en/'},
-      {title:'Gdańsk Tourism: St. John\'s Church', url:'https://www.gdansk4u.pl/en/attractions/st-johns-church'},
-    ],
-    events:[
-      {year:1358, type:'founded',     label:'Parish church established',     detail:'Main Town east, near Motława waterfront.'},
-      {year:1360, type:'cornerstone', label:'Brick church cornerstone',       detail:'Gothic brick in Teutonic-era style.'},
-      {year:1456, type:'notable',     label:'Confirmed as parish',           detail:'One of six official parishes.'},
-      {year:1465, type:'expansion',   label:'Gothic expansion completed',    detail:'Substantial hall church.'},
-      {year:1543, type:'destroyed',   label:'Devastating fire',              detail:'A devastating fire in 1543 caused severe damage to the church, requiring extensive repairs before the Lutheran takeover of 1557.'},
-      {year:1557, type:'denomination',label:'Lutheran takeover',             detail:'1557 privilege.'},
-      {year:1945, type:'destroyed',   label:'Heavily damaged in 1945',       detail:'Interior largely destroyed.'},
-      {year:1948, type:'denomination',label:'Reconsecrated Catholic',        detail:'Also became Baltic Cultural Centre.'},
-      {year:1995, type:'notable',     label:'Handed over to Baltic Sea Cultural Centre', detail:'The building was handed over to the Baltic Sea Cultural Centre in 1995, which uses the atmospheric Gothic shell for art exhibitions, concerts, and cultural events.'},
-    ],
-    denomBars:[{start:1358,end:1557,type:'catholic'},{start:1557,end:1945,type:'lutheran'},{start:1948,end:2000,type:'catholic'}]
+    "denomBars": [
+      {
+        "start": 1370,
+        "end": 1500,
+        "type": "catholic"
+      },
+      {
+        "start": 1550,
+        "end": 1945,
+        "type": "lutheran"
+      }
+    ]
   },
-  { id:'stbartholomew', name:"St. Bartholomew's (Kościół św. Bartłomieja)", shortName:"St. Bartholomew's",
-    symbol:{emoji:'🔪', desc:'Flaying Knife — St. Bartholomew\'s attribute, the knife used in his martyrdom. The church itself has been \'skinned\' and rebuilt multiple times across different locations.', colors:'Silver knife on dark red field'},
-    height:32, capacity:2000, cornerstoneYear:1382,
-    lat:54.3571, lon:18.6506, origin:'parish', status:'church', order:null,
-    guardianship: { name: 'Greek Catholic Eparchy of Wrocław-Gdańsk', since: 1996 },
-    guilds:['Tanners','Dyers'],
-    organ:{has:true, year:1970, desc:'Post-war organ (1970s). Original instruments lost during WWII destruction.'},
-    facts:['Originally founded in the Young Town (Młode Miasto / Jungstadt), NOT the Old Suburb — a Teutonic-planned settlement north of the Old Town chartered c.1380','One of the six parishes established by Bishop Gruszczyński\'s 1456 decree, alongside St. Mary\'s, St. Catherine\'s, St. John\'s, Ss. Peter & Paul, and St. Barbara\'s','A \'wandering church\' — rebuilt in different locations after repeated destruction, one of very few Gdańsk churches to physically move','The Young Town was destroyed in 1455 during the revolt against the Teutonic Order; the church was rebuilt at its current location on zaułek Bartłomieja near the Old Town\'s northern edge','The current modest brick building reflects post-war reconstruction — far from the original medieval structure','Unusually small for one of the six canonical parishes, suggesting the Young Town\'s population was limited compared to the Main Town or Old Suburb'],
-    relics:'Post-war reconstruction furnishings; Gothic architectural fragments preserved from earlier buildings',
-    parishioners1500:'Originally served the Young Town\'s mixed population of craftsmen and labourers. After the Young Town\'s destruction in 1455, the parish served the northern periphery of the Old Town — tanners, dyers, and workers in less prestigious trades.',
-    tax1500:'Low revenues — estimated 40–60 marks. Among the poorest of the six official parishes, reflecting its peripheral location and modest congregation.',
-    photoLinks:[
-      {label:'Wikimedia Commons', url:'https://commons.wikimedia.org/wiki/Category:Saint_Bartholomew_church_in_Gda%C5%84sk'},
-      {label:'Wikipedia (PL)', url:'https://pl.wikipedia.org/wiki/Konkatedra_%C5%9Bw._Bart%C5%82omieja_i_Opieki_Naj%C5%9Bwi%C4%99tszej_Bogurodzicy_w_Gda%C5%84sku'},
+  {
+    "id": "stbartholomew",
+    "name": "St. Bartholomew's (Kościół św. Bartłomieja)",
+    "shortName": "St. Bartholomew's",
+    "cornerstoneYear": 1456,
+    "lat": 54.3571,
+    "lon": 18.6506,
+    "origin": "parish",
+    "events": [
+      {
+        "year": 1402,
+        "type": "notable",
+        "label": "First written mention",
+        "detail": "The 1380 town charter provides background. The first surviving mention of this church dates to 1402.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._BART%C5%81OMIEJA_I_OPIEKI_NAJ%C5%9AWI%C4%98TSZEJ_BOGURODZICY",
+        "approx": false
+      },
+      {
+        "year": 1455,
+        "type": "destroyed",
+        "label": "A move to the Old Town",
+        "detail": "After the demolition of the Young Town, the church moved to the site it occupies today.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._BART%C5%81OMIEJA_I_OPIEKI_NAJ%C5%9AWI%C4%98TSZEJ_BOGURODZICY",
+        "approx": false
+      },
+      {
+        "year": 1456,
+        "type": "notable",
+        "label": "Construction begins",
+        "detail": "Work on the new building began in the Old Town.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._BART%C5%81OMIEJA_I_OPIEKI_NAJ%C5%9AWI%C4%98TSZEJ_BOGURODZICY",
+        "approx": false
+      },
+      {
+        "year": 1523,
+        "type": "notable",
+        "label": "Lutheran worship",
+        "detail": "St Bartholomew’s belonged to the Lutheran community from 1523. The city’s garrison also used the church.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._BART%C5%81OMIEJA_I_OPIEKI_NAJ%C5%9AWI%C4%98TSZEJ_BOGURODZICY"
+      },
+      {
+        "year": 1591,
+        "label": "A tower rises",
+        "detail": "The Gothic tower was built between 1591 and 1600.",
+        "reference": "https://pomorskie.travel/punkty-poi/kosciol-pw-sw-bartlomieja-w-gdansku/",
+        "type": "expansion",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1815,
+        "type": "notable",
+        "label": "Damage from the powder tower explosion",
+        "detail": "The blast destroyed ceilings, stained glass and interior fittings.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._BART%C5%81OMIEJA_I_OPIEKI_NAJ%C5%9AWI%C4%98TSZEJ_BOGURODZICY"
+      },
+      {
+        "year": 1945,
+        "type": "destroyed",
+        "label": "Roof collapse",
+        "detail": "The roof and organ gallery collapsed and the leaning tower required stabilisation.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._BART%C5%81OMIEJA_I_OPIEKI_NAJ%C5%9AWI%C4%98TSZEJ_BOGURODZICY",
+        "approx": false
+      },
+      {
+        "year": 1960,
+        "type": "notable",
+        "label": "The church reopens",
+        "detail": "After structural repairs the church was in use again from 1960.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._BART%C5%81OMIEJA_I_OPIEKI_NAJ%C5%9AWI%C4%98TSZEJ_BOGURODZICY",
+        "approx": false
+      },
+      {
+        "year": 1996,
+        "type": "denomination",
+        "label": "Ukrainian Greek Catholic worship",
+        "detail": "The church became a home for the Byzantine Ukrainian liturgical tradition.",
+        "reference": "https://pomorskie.travel/punkty-poi/kosciol-pw-sw-bartlomieja-w-gdansku/",
+        "status": "sourced"
+      }
     ],
-    sources:[
-      {title:'Wikipedia: St. Bartholomew\'s Church, Gdańsk', url:'https://en.wikipedia.org/wiki/St._Bartholomew%27s_Church,_Gda%C5%84sk'},
-      {title:'The Young Town (Młode Miasto) History', url:'https://en.wikipedia.org/wiki/Gdansk#Medieval_Districts'},
-      {title:'Gdańsk Parishes & Church History', url:'https://www.gdansk4u.pl/en/attractions/st-bartholomews-church'},
-    ],
-    events:[
-      {year:1380, type:'founded',     label:'Parish church established in Young Town',    detail:'Founded in the Young Town (Młode Miasto / Jungstadt), a separate Teutonic-planned settlement north of the Old Town chartered c.1380 by Grand Master Winrich von Kniprode. The Young Town had its own town rights, market square, and grid plan.'},
-      {year:1382, type:'cornerstone', label:'Brick church construction',                  detail:'Brick church constructed in the Young Town, serving both the settlement\'s residents and the surrounding area. The Young Town also contained a Carmelite monastery, hospitals, and the Teutonic castle (Bollwerk).'},
-      {year:1455, type:'destroyed',   label:'Young Town destroyed — church damaged',      detail:'During the revolt against the Teutonic Order at the start of the Thirteen Years\' War (1454–1466), Gdańsk citizens destroyed much of the Young Town\'s infrastructure. The church was severely damaged; the Young Town as an independent settlement effectively ceased to exist.'},
-      {year:1456, type:'notable',     label:'Confirmed as one of six parishes',           detail:'Bishop Jan Gruszczyński\'s decree of January 28, 1456 formally established six Gdańsk parishes, including St. Bartholomew\'s — remarkably, the parish survived the destruction of the Young Town and was rebuilt at a new location.'},
-      {year:1557, type:'denomination',label:'Lutheran services begin',                    detail:'Following the 1557 religious privilege granted by King Sigismund II Augustus, the church adopted Lutheran worship along with the rest of Gdańsk\'s parishes.'},
-      {year:1591, type:'expansion',   label:'Tower constructed 1591–1600',               detail:'Construction of the church tower began in 1591 and was completed in 1600, giving the building its most prominent architectural feature.'},
-      {year:1813, type:'destroyed',   label:'Damaged in Napoleonic siege',                detail:'Damaged during the prolonged Russian siege of 1813, which lasted nearly the entire year and inflicted severe damage across Gdańsk\'s churches.'},
-      {year:1945, type:'destroyed',   label:'Destroyed in Soviet assault',                detail:'Severely damaged during the Red Army\'s assault on Gdańsk in March 1945, which destroyed over 95% of the city centre.'},
-      {year:1950, type:'denomination',label:'Rebuilt as Catholic parish',                 detail:'Rebuilt after the war as a Catholic parish church. The current modest building at zaułek Bartłomieja reflects post-war construction rather than the original medieval structure.'},
-      {year:1996, type:'denomination',label:'Designated Greek Catholic co-cathedral',     detail:'In 1996 the church was designated a co-cathedral of the Greek Catholic Church, serving the Ukrainian Greek Catholic community in Gdańsk.'},
-    ],
-    denomBars:[{start:1380,end:1557,type:'catholic'},{start:1557,end:1945,type:'lutheran'},{start:1950,end:2000,type:'catholic'}]
+    "denomBars": [
+      {
+        "start": 1456,
+        "end": 1522,
+        "type": "catholic"
+      },
+      {
+        "start": 1523,
+        "end": 1945,
+        "type": "lutheran"
+      },
+      {
+        "start": 1950,
+        "end": 1995,
+        "type": "catholic"
+      },
+      {
+        "start": 1960,
+        "end": 2005,
+        "type": "catholic",
+        "rite": "Byzantine Ukrainian"
+      }
+    ]
   },
-  { id:'stbarbara', name:"St. Barbara's", shortName:"St. Barbara's",
-    symbol:{emoji:'🗼', desc:'Tower with Three Windows — St. Barbara\'s attribute, the tower where she was imprisoned; three windows for the Trinity', colors:'Stone tower on blue field'},
-    height:25, capacity:1500, cornerstoneYear:1390,
-    lat:54.3479, lon:18.6636, origin:'parish', status:'church', order:null,
-    guardianship: { name: 'Archdiocese of Gdańsk', since: 1946 },
-    guilds:['Gardeners','Charcoal Burners'],
-    organ:{has:true, year:1965, desc:'Post-war organ. Original instruments lost in WWII.'},
-    facts:['Southernmost of the six historic parishes — served the outer settlements','Named for St. Barbara, patron saint of miners, artillerymen, and those facing sudden death','Located outside the main fortification walls — most exposed to siege damage','One of the smallest of Gdańsk\'s medieval parish churches','Served as border parish between the city proper and rural hinterland'],
-    relics:'Post-war reconstruction furnishings; some recovered Gothic stone elements',
-    parishioners1500:'Outer settlement workers — gardeners, labourers, charcoal burners, those working outside the city walls. The most rural of all Gdańsk parishes.',
-    tax1500:'Minimal revenues — estimated 20–40 marks. The parish served the least wealthy population.',
-    photoLinks:[
-      {label:'Wikimedia Commons', url:'https://commons.wikimedia.org/wiki/Category:Saint_Barbara_church_in_Gda%C5%84sk'},
-      {label:'Wikipedia (PL)', url:'https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Barbary_w_Gda%C5%84sku'},
+  {
+    "id": "stbarbara",
+    "name": "St. Barbara's",
+    "shortName": "St. Barbara's",
+    "cornerstoneYear": null,
+    "lat": 54.3479,
+    "lon": 18.6636,
+    "origin": "parish",
+    "events": [
+      {
+        "year": 1387,
+        "type": "founded",
+        "label": "A hospital chapel is recorded",
+        "detail": "A chapel stood here before the later church. The exact foundation date remains uncertain.",
+        "reference": "https://download.cloudgdansk.pl/gdansk-pl/d/202310217825/10-izolacja-przeciwwilgociowa-kosciola-sw-barbary-i-dokumentacja-powykonawcza.pdf#page=4",
+        "status": "sourced"
+      },
+      {
+        "year": 1430,
+        "label": "Church built on the chapel site",
+        "detail": "The construction date is approximate.",
+        "type": "expansion",
+        "reference": "https://download.cloudgdansk.pl/gdansk-pl/d/202310217825/10-izolacja-przeciwwilgociowa-kosciola-sw-barbary-i-dokumentacja-powykonawcza.pdf#page=4",
+        "approx": true,
+        "status": "estimated"
+      },
+      {
+        "year": 1456,
+        "label": "Parish status",
+        "detail": "The church attained parish status.",
+        "reference": "https://download.cloudgdansk.pl/gdansk-pl/d/202310217825/10-izolacja-przeciwwilgociowa-kosciola-sw-barbary-i-dokumentacja-powykonawcza.pdf#page=4",
+        "type": "notable",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1557,
+        "type": "notable",
+        "label": "Protestant worship",
+        "detail": "Gedanopedia records Protestant use from this year.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._BARBARY",
+        "approx": false
+      },
+      {
+        "year": 1620,
+        "type": "notable",
+        "label": "A tower and clock",
+        "detail": "In 1619–1620 the tower was raised and completed with a Renaissance upper section, a spire and a clock.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._BARBARY",
+        "approx": false
+      },
+      {
+        "year": 1945,
+        "label": "War damage",
+        "detail": "The city conservation report documents damage in 1945.",
+        "reference": "https://download.cloudgdansk.pl/gdansk-pl/d/202310217825/10-izolacja-przeciwwilgociowa-kosciola-sw-barbary-i-dokumentacja-powykonawcza.pdf#page=4",
+        "type": "destroyed",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1956,
+        "label": "Reconstruction begins",
+        "detail": "Work to restore the damaged church began in 1956.",
+        "reference": "https://download.cloudgdansk.pl/gdansk-pl/d/202310217825/10-izolacja-przeciwwilgociowa-kosciola-sw-barbary-i-dokumentacja-powykonawcza.pdf#page=4",
+        "type": "notable",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1959,
+        "type": "notable",
+        "label": "Catholic ownership",
+        "detail": "The Catholic Church took possession in 1959, three years after rebuilding began.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._BARBARY",
+        "approx": false
+      }
     ],
-    sources:[
-      {title:'Wikipedia: St. Barbara\'s Church, Gdańsk', url:'https://en.wikipedia.org/wiki/St._Barbara%27s_Church,_Gda%C5%84sk'},
-      {title:'St. Barbara Patron Saint', url:'https://en.wikipedia.org/wiki/Saint_Barbara'},
-      {title:'Outer Parish Churches of Gdańsk', url:'https://www.gdansk4u.pl/en/attractions/st-barbaras-church'},
-    ],
-    events:[
-      {year:1387, type:'founded',     label:'Parish church established',  detail:'Outer settlements beyond fortifications.'},
-      {year:1390, type:'cornerstone', label:'Brick church cornerstone',   detail:'~1387–90.'},
-      {year:1456, type:'notable',     label:'Confirmed as parish',        detail:'One of six parishes.'},
-      {year:1557, type:'denomination',label:'Lutheran takeover',          detail:'1557 privilege.'},
-      {year:1610, type:'expansion',   label:'Tower constructed',          detail:'The church tower was constructed in the early 17th century, adding height to the modest outer-suburb church.'},
-      {year:1945, type:'destroyed',   label:'Roof and gables collapse',   detail:'In 1945 the church\'s roof and gables collapsed as a result of the Soviet assault on Gdańsk, leaving the building a roofless shell.'},
-      {year:1946, type:'denomination',label:'Reconsecrated Catholic',     detail:'Returned to Catholic worship.'},
-      {year:1956, type:'notable',     label:'Post-war rebuilding begins', detail:'Rebuilding of the church began in 1956 and was completed in 1967, restoring it to active parish use.'},
-    ],
-    denomBars:[{start:1387,end:1557,type:'catholic'},{start:1557,end:1945,type:'lutheran'},{start:1946,end:2000,type:'catholic'}]
+    "denomBars": [
+      {
+        "start": 1387,
+        "end": 1557,
+        "type": "catholic"
+      },
+      {
+        "start": 1557,
+        "end": 1945,
+        "type": "lutheran"
+      },
+      {
+        "start": 1959,
+        "end": 2000,
+        "type": "catholic"
+      }
+    ]
   },
-  { id:'stelizabeth', name:"St. Elizabeth's", shortName:"St. Elizabeth's",
-    symbol:{emoji:'🌹', desc:'Roses & Bread — St. Elizabeth of Hungary\'s miracle of roses; patron of charitable works and the sick', colors:'Red roses on white field'},
-    height:30, capacity:2000, cornerstoneYear:1396,
-    lat:54.3538, lon:18.6458, origin:'hospital', status:'church', order:'Pallottine (SAC)',
-    guardianship: { name: 'Pallottines (SAC)', since: 1946 },
-    guilds:['Hospital Brotherhood (Elendenbruderschaft)'],
-    organ:{has:true, year:1975, desc:'Post-war organ. Original instruments lost. The church had a notable organ during its Calvinist period (17th–18th centuries).'},
-    facts:['Founded as a hospital church — served the sick and destitute of the Old Town','One of only two churches permitted for Calvinist worship after the 1651 agreement','When its last Calvinist preacher died in 1838, Ss. Peter & Paul became sole Reformed church','The hospital function preceded the religious function — care for the sick was primary','Named for St. Elizabeth of Hungary, patron of charitable works','Rebuilt after the devastation of 1945 and entrusted to the Pallottine Fathers (SAC — Societas Apostolatus Catholici), who have managed the parish and led the reconstruction effort since 1946'],
-    relics:'Post-war furnishings; historical connection to Gdańsk\'s medieval hospital system',
-    parishioners1500:'Hospital inmates, the sick, destitute, elderly without family support. Staff included hospital brothers and nursing assistants. Also served the surrounding Old Town neighbourhood.',
-    tax1500:'Hospital churches operated on charitable endowments rather than parish taxes — income came from bequests by wealthy citizens concerned for their souls.',
-    photoLinks:[
-      {label:'Wikimedia Commons', url:'https://commons.wikimedia.org/wiki/Category:Saint_Elisabeth_of_Hungary_church_in_Gda%C5%84sk'},
-      {label:'Wikipedia (PL)', url:'https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._El%C5%BCbiety_w_Gda%C5%84sku'},
+  {
+    "id": "stelizabeth",
+    "name": "St. Elizabeth's",
+    "shortName": "St. Elizabeth's",
+    "cornerstoneYear": 1396,
+    "lat": 54.3538,
+    "lon": 18.6458,
+    "origin": "hospital",
+    "events": [
+      {
+        "year": 1394,
+        "label": "The hospital opens",
+        "detail": "The hospital charter of 15 March authorised a chapel. Its chaplains served patients and residents of the Old Town.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._EL%C5%BBBIETY",
+        "type": "founded",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1417,
+        "qualifier": "Before ",
+        "type": "notable",
+        "label": "A church beside the hospital",
+        "detail": "The church was in place before 1417. A broad opening connected its chancel to the hospital so patients could participate in worship.",
+        "status": "estimated",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._EL%C5%BBBIETY",
+        "approx": true
+      },
+      {
+        "year": 1567,
+        "type": "notable",
+        "label": "A Reformed congregation",
+        "detail": "The church passed to the Reformed community during the Reformation. The list of regular preachers begins with Joachim Moldenhauer in 1567.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._EL%C5%BBBIETY"
+      },
+      {
+        "year": 1838,
+        "type": "notable",
+        "label": "Renovation begins",
+        "detail": "Ernst Gottfried Boeszoermeny’s term ended in 1838. Renovation work continued until 1844.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._EL%C5%BBBIETY"
+      },
+      {
+        "year": 1844,
+        "type": "notable",
+        "label": "A Protestant garrison church",
+        "detail": "The military took over the hospital and church. St Elizabeth’s served the garrison until 1920.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._EL%C5%BBBIETY"
+      },
+      {
+        "year": 1945,
+        "type": "notable",
+        "label": "Fire and collapse",
+        "detail": "The roof, furnishings and tower spire burned. The chancel vault fell, but the nave vaults largely survived.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._EL%C5%BBBIETY",
+        "approx": false
+      },
+      {
+        "year": 1946,
+        "type": "denomination",
+        "label": "The Pallottines take responsibility",
+        "detail": "The Pallottines took charge on 21 December. Major repairs followed between 1947 and 1949.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._EL%C5%BBBIETY",
+        "status": "sourced"
+      },
+      {
+        "year": 1949,
+        "type": "notable",
+        "label": "First repairs",
+        "detail": "The principal reconstruction work took place between 1947 and 1949.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._EL%C5%BBBIETY",
+        "approx": false
+      }
     ],
-    sources:[
-      {title:'Wikipedia: St. Elizabeth\'s Church, Gdańsk', url:'https://en.wikipedia.org/wiki/St._Elizabeth%27s_Church,_Gda%C5%84sk'},
-      {title:'St. Elizabeth of Hungary — Patron Saint', url:'https://en.wikipedia.org/wiki/Elizabeth_of_Hungary'},
-      {title:'Gdańsk Hospital Churches & Charity', url:'https://www.gdansk4u.pl/en/attractions/st-elizabeths-church'},
-    ],
-    events:[
-      {year:1394, type:'founded',     label:'Hospital church founded',          detail:'Charitable institution in Old Town.'},
-      {year:1396, type:'cornerstone', label:'Brick church cornerstone',         detail:'~1394–96.'},
-      {year:1417, type:'notable',     label:'Hospital chapel first recorded',   detail:'The hospital chapel is first formally recorded in documents in 1417, confirming its established role as the spiritual centre of the Old Town hospital complex.'},
-      {year:1557, type:'denomination',label:'Lutheran takeover',                detail:'1557 privilege.'},
-      {year:1651, type:'denomination',label:'Calvinist (one of two)',           detail:'1651 agreement: only this + Ss. Peter & Paul for Calvinists.'},
-      {year:1838, type:'notable',     label:'Last Calvinist preacher dies',     detail:'Ss. Peter & Paul became sole Reformed church.'},
-      {year:1945, type:'destroyed',   label:'Burned down',                      detail:'The church was burned down in April 1945 during the Soviet assault on Gdańsk, leaving only the walls standing.'},
-      {year:1946, type:'denomination',label:'Entrusted to Pallottine Fathers',   detail:'Returned to Catholic worship and entrusted to the Pallottine Fathers (Societas Apostolatus Catholici, SAC). The Pallottines took on the formidable task of rebuilding the church from its burnt-out shell, with only the outer walls still standing after 1945.'},
-      {year:1956, type:'denomination',label:'Pallottines complete first restoration phase', detail:'The Pallottine Fathers completed the first major phase of post-war reconstruction in 1956, restoring the church for regular worship. The Pallottines continue to manage the parish today.'},
-    ],
-    denomBars:[{start:1394,end:1557,type:'catholic'},{start:1557,end:1651,type:'lutheran'},{start:1651,end:1945,type:'calvinist'},{start:1946,end:2000,type:'catholic'}]
+    "denomBars": [
+      {
+        "start": 1394,
+        "end": 1500,
+        "type": "catholic"
+      },
+      {
+        "start": 1567,
+        "end": 1838,
+        "type": "calvinist"
+      },
+      {
+        "start": 1844,
+        "end": 1920,
+        "type": "protestant"
+      },
+      {
+        "start": 1946,
+        "end": 2000,
+        "type": "catholic"
+      }
+    ]
   },
-  { id:'stcorpus', name:'Corpus Christi (Bo\u017cego Cia\u0142a)', shortName:'Corpus Christi',
-    symbol:{emoji:'\u2629', desc:'Eucharistic Monstrance & Cross \u2014 symbolising the Corpus Christi dedication and the hospital chapel\'s mission of charity', colors:'Gold monstrance and cross on deep red field'},
-    height:38, capacity:2500, cornerstoneYear:1385,
-    lat:54.356895, lon:18.644335, origin:'hospital', status:'church', order:null,
-    guardianship: { name: 'Polish Catholic Church', since: 1947 },
-    guilds:['City Hospital Brotherhood'],
-    organ:{has:true, year:1765, desc:'34-voice rococo organ built by Friedrich Rudolph Dalitz (1765/67). Organs removed during WWII; stained glass destroyed, two bells and clock mechanism lost. Post-war instrument installed.'},
-    facts:['Originally a hospital chapel serving lepers, built outside the city walls alongside the Corpus Christi Hospital \u2014 first mentioned 1380, confirmed with hospital from 1395','In 1522, Jacob Hegge delivered the first Lutheran sermon in Gda\u0144sk within these walls \u2014 a pivotal moment in the city\'s Reformation history','Nearly completely demolished in 1577 by Gda\u0144sk citizens as a preventive measure during the siege by King Stephen B\u00e1thory; rebuilt by 1596 using fragments of medieval walls','The unique external pulpit (1707) on the south wall \u2014 originally used for preaching to lepers who could not enter the church \u2014 is one of the most distinctive architectural features in Gda\u0144sk','Since 1947/1974 the church belongs to the Polish Catholic Church (Ko\u015bcio\u0142 Polskokatolicki) \u2014 a denomination distinct from Roman Catholicism, with its own hierarchy and Polish-language liturgy'],
-    relics:'Baroque external pulpit with apostle figures and pelican symbolism (1707); baroque altar with copy of Raphael\'s Holy Family; multiple Gda\u0144sk coat of arms (city funded both church and hospital); Gothic brick elements preserved from medieval walls',
-    parishioners1500:'Hospital community and suburban parishioners living outside the city walls. The church served the sick and infirm, as well as residents of the outer settlement areas around the hospital complex.',
-    tax1500:'Hospital endowment funded by the city council of Gda\u0144sk. The complex included a cemetery and hospital buildings maintained through civic charitable donations and municipal funds.',
-    photoLinks:[
-      {label:'Wikimedia Commons', url:'https://commons.wikimedia.org/wiki/Category:Corpus_Christi_church_in_Gda%C5%84sk'},
-      {label:'Wikipedia (PL)', url:'https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_Bo%C5%BCego_Cia%C5%82a_w_Gda%C5%84sku_(polskokatolicki)'},
+  {
+    "id": "stcorpus",
+    "name": "Corpus Christi (Bożego Ciała)",
+    "shortName": "Corpus Christi",
+    "cornerstoneYear": 1385,
+    "lat": 54.356895,
+    "lon": 18.644335,
+    "origin": "hospital",
+    "events": [
+      {
+        "year": 1380,
+        "type": "founded",
+        "label": "A hospital chapel",
+        "detail": "The chapel appears in records from 1380. Traces survive in the chancel.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_BO%C5%BBEGO_CIA%C5%81A_%28przy_ob._ul._3_Maja%29",
+        "approx": false
+      },
+      {
+        "year": 1395,
+        "type": "notable",
+        "label": "A patient named Sigle",
+        "detail": "A record names Sigle, a Gdańsk resident with leprosy, as a patient at the hospital linked to the chapel.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=SZPITAL_BO%C5%BBEGO_CIA%C5%81A"
+      },
+      {
+        "year": 1522,
+        "type": "notable",
+        "label": "A sermon by Jacob Hegge",
+        "detail": "Gedanopedia identifies this as the first Lutheran sermon in Gdańsk.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_BO%C5%BBEGO_CIA%C5%81A_%28przy_ob._ul._3_Maja%29",
+        "approx": false
+      },
+      {
+        "year": 1557,
+        "type": "denomination",
+        "label": "Protestant worship",
+        "detail": "The church is recorded as Protestant from this year.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_BO%C5%BBEGO_CIA%C5%81A_%28przy_ob._ul._3_Maja%29",
+        "approx": false
+      },
+      {
+        "year": 1577,
+        "type": "destroyed",
+        "label": "A defensive demolition",
+        "detail": "Residents dismantled nearly the entire church when the forces of Stephen Báthory threatened the city.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_BO%C5%BBEGO_CIA%C5%81A_%28przy_ob._ul._3_Maja%29",
+        "approx": false
+      },
+      {
+        "year": 1592,
+        "type": "denomination",
+        "label": "A parish and a tower",
+        "detail": "The building became a Protestant parish church and acquired its western tower.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_BO%C5%BBEGO_CIA%C5%81A_%28przy_ob._ul._3_Maja%29",
+        "approx": false
+      },
+      {
+        "year": 1596,
+        "type": "expansion",
+        "label": "Rebuilding completed",
+        "detail": "The reconstruction is thought to have finished by this year.",
+        "status": "estimated",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_BO%C5%BBEGO_CIA%C5%81A_%28przy_ob._ul._3_Maja%29",
+        "approx": true
+      },
+      {
+        "year": 1689,
+        "type": "expansion",
+        "label": "The north wing",
+        "detail": "Barthel Ranisch added a transverse wing in 1688–1689.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_BO%C5%BBEGO_CIA%C5%81A_%28przy_ob._ul._3_Maja%29",
+        "approx": false
+      },
+      {
+        "year": 1707,
+        "type": "notable",
+        "label": "Preaching outdoors",
+        "detail": "A pulpit was added to the south wall of the nave, allowing a preacher to address listeners outside.",
+        "reference": "https://download.cloudgdansk.pl/gdansk-pl/d/202312222123/12-kosciol-bozego-ciala-izolacja-dokumentacja-powykonawcza.pdf#page=4",
+        "status": "sourced"
+      },
+      {
+        "year": 1749,
+        "type": "expansion",
+        "label": "A second tower",
+        "detail": "Builders erected a timber-framed tower above the chancel.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_BO%C5%BBEGO_CIA%C5%81A_%28przy_ob._ul._3_Maja%29",
+        "approx": false
+      },
+      {
+        "year": 1765,
+        "type": "notable",
+        "label": "A new organ",
+        "detail": "Friedrich Rudolph Dalitz made the organ between 1765 and 1767.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_BO%C5%BBEGO_CIA%C5%81A_%28przy_ob._ul._3_Maja%29",
+        "approx": false
+      },
+      {
+        "year": 1916,
+        "type": "notable",
+        "label": "Lightning destroys a ceiling painting",
+        "detail": "A strike on 12 May destroyed a biblical scene above the area in front of the high altar. Repairs included lightning protection.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_BO%C5%BBEGO_CIA%C5%81A_%28przy_ob._ul._3_Maja%29"
+      },
+      {
+        "year": 1945,
+        "type": "notable",
+        "label": "Wartime damage and looting",
+        "detail": "The building suffered limited damage, but looters stripped its furnishings.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_BO%C5%BBEGO_CIA%C5%81A_%28przy_ob._ul._3_Maja%29"
+      },
+      {
+        "year": 1947,
+        "type": "denomination",
+        "label": "Polish Catholic use",
+        "detail": "On 8 June the church was dedicated for Polish National Catholic worship. The denomination adopted the name Polish Catholic in 1951.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_BO%C5%BBEGO_CIA%C5%81A_%28przy_ob._ul._3_Maja%29",
+        "approx": false
+      }
     ],
-    sources:[
-      {title:'Wikipedia: Ko\u015bcio\u0142 Bo\u017cego Cia\u0142a w Gda\u0144sku', url:'https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_Bo%C5%BCego_Cia%C5%82a_w_Gda%C5%84sku_(polskokatolicki)'},
-      {title:'Encyklopedia Gda\u0144ska \u2014 Ko\u015bcio\u0142 Bo\u017cego Cia\u0142a', url:'https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_BO%C5%BBEGO_CIA%C5%81A_(przy_ob._ul._3_Maja)'},
-      {title:'Pomorskie.travel \u2014 Corpus Christi Church', url:'https://pomorskie.travel/en/punkty-poi/kosciol-pw-bozego-ciala-w-gdansku/'},
-      {title:'Zabytek.pl \u2014 Hospital complex of Corpus Christi', url:'https://zabytek.pl/en/obiekty/gdansk-zespol-szpitalny-pw-bozego-ciala'},
-    ],
-    events:[
-      {year:1380, type:'founded',      label:'Hospital chapel first mentioned',          detail:'First documented reference to the church, recorded as a hospital chapel serving lepers outside the city walls. The complex included a cemetery and hospital buildings.'},
-      {year:1395, type:'notable',      label:'Hospital & chapel confirmed',              detail:'First confirmed information about the Corpus Christi Hospital and its chapel. Originally a filial church of the Marian (St. Mary\\u2019s) parish.'},
-      {year:1454, type:'notable',      label:'Expansion interrupted by war',             detail:'Gothic chapel expansion — enlarging the chapel into a proper chancel — likely began before the Thirteen Years\u2019 War (1454–1466), which interrupted construction work.'},
-      {year:1522, type:'notable',      label:'First Lutheran sermon in Gdańsk',          detail:'Jacob Hegge delivered the first Lutheran sermon in Gdańsk within the walls of this church — a watershed moment in the city\u2019s Reformation, predating the formal Protestant settlement by decades.'},
-      {year:1557, type:'denomination', label:'Converted to Protestant use',              detail:'The church was formally taken over for evangelical Protestant worship, ending its Catholic period.'},
-      {year:1577, type:'destroyed',    label:'Demolished during Báthory siege',          detail:'Nearly completely demolished by Gdańsk citizens as a preventive measure during the war between Danzig and King Stephen Báthory of Poland. Only fragments of medieval walls survived.'},
-      {year:1592, type:'denomination', label:'Principal evangelical suburban parish',     detail:'Became the principal evangelical parish church of the suburbs, with a newly constructed western tower. A permanent preacher was appointed in 1642, elevating it further.'},
-      {year:1596, type:'expansion',    label:'Rebuilt from medieval fragments',           detail:'Church rebuilt using preserved fragments of medieval walls. The reconstruction created the main nave oriented east–west.'},
-      {year:1689, type:'expansion',    label:'Baroque northern nave by Ranisch',         detail:'Baroque perpendicular nave added on the north side (1688–1689), designed by architect Barthel Ranisch — one of Gda\u0144sk\u2019s most important baroque builders.'},
-      {year:1707, type:'notable',      label:'External pulpit installed',                detail:'Unique external pulpit with apostle figures and pelican symbolism fitted to the south wall — originally used for preaching to lepers and the sick who could not enter the church.'},
-      {year:1749, type:'expansion',    label:'Eastern tower constructed',                detail:'Eastern tower constructed above the presbytery with skeletal framework, later encased in masonry in the mid-18th century.'},
-      {year:1765, type:'notable',      label:'Dalitz organ installed',                   detail:'34-voice rococo organ built by Friedrich Rudolph Dalitz (1765/67) — a significant musical instrument reflecting the church\u2019s importance as a suburban parish.'},
-      {year:1916, type:'notable',      label:'Lightning strike damage',                  detail:'Lightning struck the church causing damage that required significant repairs.'},
-      {year:1945, type:'destroyed',    label:'WWII damage & looting',                    detail:'Organs removed; stained glass destroyed; two bells and clock mechanism lost; crypts plundered. However, the structure survived relatively intact compared to other Gdańsk churches.'},
-      {year:1947, type:'denomination', label:'Polish National Catholic consecration',    detail:'On 8 June 1947, the church was consecrated as a Polish National Catholic sanctuary, serving the incoming Polish population after the expulsion of the German community.'},
-      {year:1974, type:'denomination', label:'Transferred to Polish Catholic Church',    detail:'Church and rectory formally transferred to the Polish Catholic Church (Kościoł Polskokatolicki w RP) — a denomination distinct from Roman Catholicism, with Polish-language liturgy and its own episcopal hierarchy.'},
-    ],
-    denomBars:[{start:1380,end:1557,type:'catholic'},{start:1557,end:1945,type:'lutheran'},{start:1947,end:2000,type:'polish_catholic'}]
+    "denomBars": [
+      {
+        "start": 1380,
+        "end": 1557,
+        "type": "catholic"
+      },
+      {
+        "start": 1557,
+        "end": 1945,
+        "type": "lutheran"
+      },
+      {
+        "start": 1947,
+        "end": 2000,
+        "type": "polish_catholic"
+      }
+    ]
   },
-  { id:'stjoseph', name:"St. Joseph's (Carmelite)", shortName:"St. Joseph's (OCarm)",
-    symbol:{emoji:'🪻', desc:'Lily & Staff — St. Joseph\'s lily of purity with his budding staff, Carmelite emblem', colors:'White lily, brown staff on gold field'},
-    height:30, capacity:1800, cornerstoneYear:1456,
-    lat:54.3541, lon:18.6472, origin:'monastic', status:'church', order:'Oblate of Mary Immaculate (OMI)',
-    guardianship: { name: 'Oblates of Mary Immaculate (OMI)', since: 1945 },
-    guilds:[],
-    organ:{has:true, year:1960, desc:'Post-war organ. The Carmelites maintained simple instruments suited to their liturgical style; post-1945 the Oblates continued the musical tradition.'},
-    facts:['One of only two major Gdańsk churches (with St. Nicholas\') to never change denomination','The Carmelites arrived in Gdańsk in 1391 and received this site (former St. George\'s Hospital) in 1467','The monastery was dissolved by Prussian authorities in 1835 but the church continued Catholic','Survived both the 1525 tumults and the Reformation without changing hands','The Missionary Oblates of Mary Immaculate (OMI) took over the site in 1945; the church also serves as a memorial to the civilian victims killed in the devastating fires of March 1945','Since 1945 served by the Oblates of Mary Immaculate (OMI), who succeeded the long Carmelite tradition interrupted by Prussian secularisation','Construction began with the chancel c.1482; the eastern section was completed c.1496'],
-    relics:'Simple Gothic interior reflecting Carmelite austerity; post-war reconstruction preserving original plan; chancel completed c.1496',
-    parishioners1500:'Carmelite friars; devout Catholic faithful drawn to Carmelite spirituality. Attracted educated, pious individuals seeking deeper contemplative practice.',
-    tax1500:'Religious order exempt from city taxes. The monastery survived on donations and small-scale agriculture.',
-    photoLinks:[
-      {label:'Wikimedia Commons', url:'https://commons.wikimedia.org/wiki/Category:Saint_Joseph_church_in_Gda%C5%84sk'},
-      {label:'Wikipedia (PL)', url:'https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._J%C3%B3zefa_w_Gda%C5%84sku'},
+  {
+    "id": "stjoseph",
+    "name": "St. Joseph's (Carmelite)",
+    "shortName": "St. Joseph's (OCarm)",
+    "cornerstoneYear": null,
+    "lat": 54.3541,
+    "lon": 18.6472,
+    "origin": "monastic",
+    "events": [
+      {
+        "year": 1355,
+        "type": "notable",
+        "label": "A hospital on the future Carmelite site",
+        "detail": "St George’s Hospital existed before 1355. The city later gave the hospital and its chapel to the Carmelites.",
+        "status": "estimated",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=SZPITAL_%C5%9AW._JERZEGO",
+        "qualifier": "Before "
+      },
+      {
+        "year": 1464,
+        "type": "notable",
+        "label": "A new site for the Carmelites",
+        "detail": "A charter dated 4 April provided for the community to relocate from the demolished Young Town.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._J%C3%93ZEFA_%28Stare_Miasto%29",
+        "approx": false
+      },
+      {
+        "year": 1523,
+        "type": "notable",
+        "label": "Looting of the complex",
+        "detail": "Raids on the monastery and church began in September during the early Reformation.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._J%C3%93ZEFA_%28Stare_Miasto%29",
+        "approx": false
+      },
+      {
+        "year": 1668,
+        "type": "notable",
+        "label": "A fire near the brewery",
+        "detail": "The fire on 15 March damaged the timber structure above the western extension.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._J%C3%93ZEFA_%28Stare_Miasto%29",
+        "approx": false
+      },
+      {
+        "year": 1813,
+        "label": "Siege damage",
+        "detail": "Artillery damaged the complex during the sieges of 1807 and 1813.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._J%C3%93ZEFA_%28Stare_Miasto%29",
+        "type": "destroyed",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1835,
+        "label": "The convent winds down",
+        "detail": "The monastery was suppressed in 1823. Its affairs took until 1835 to settle.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._J%C3%93ZEFA_%28Stare_Miasto%29",
+        "type": "notable",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1945,
+        "type": "destroyed",
+        "label": "Fire at St Joseph’s",
+        "detail": "The Red Army set fire to the church where civilians had sought shelter.",
+        "reference": "https://www.diecezja.gda.pl/artykuly/gdansk/misjonarze-oblaci-zorganizowali-w-gdansku-centrum-edukacji-i-kultury",
+        "status": "sourced"
+      },
+      {
+        "year": 1947,
+        "label": "Emergency repairs",
+        "detail": "Workers secured the walls and added a temporary roof.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._J%C3%93ZEFA_%28Stare_Miasto%29",
+        "type": "notable",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1948,
+        "label": "The Oblates take charge",
+        "detail": "The church was placed at the disposal of the Oblates.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._J%C3%93ZEFA_%28Stare_Miasto%29",
+        "type": "notable",
+        "approx": false,
+        "status": "sourced"
+      }
     ],
-    sources:[
-      {title:'Wikipedia: St. Joseph\'s Church, Gdańsk', url:'https://en.wikipedia.org/wiki/St._Joseph%27s_Church,_Gda%C5%84sk'},
-      {title:'Carmelite Order History', url:'https://en.wikipedia.org/wiki/Carmelites'},
-      {title:'St. Joseph\'s Church in Gdańsk', url:'https://www.gdansk4u.pl/en/attractions/st-josephs-church'},
-    ],
-    events:[
-      {year:1357, type:'founded',     label:'Origins as hospital chapel of St George',  detail:'The site\'s origins trace to a hospital chapel of St George established around 1357, serving the sick and poor of the surrounding neighbourhood before the Carmelites arrived.'},
-      {year:1467, type:'founded',     label:'Carmelite monastery established',            detail:'Carmelites received the site of St. George\'s Hospital in 1467 and began building their monastery and church.'},
-      {year:1456, type:'cornerstone', label:'Brick church cornerstone',                  detail:'Restrained Gothic, ~1454–56.'},
-      {year:1525, type:'notable',     label:'1525 Tumult \u2014 monastery disrupted',           detail:'Carmelite community disrupted during religious unrest; monks eventually returned and maintained Catholic worship.'},
-      {year:1557, type:'notable',     label:'Remains Catholic',                          detail:'Maintained Catholic identity like St. Nicholas\'.'},
-      {year:1668, type:'destroyed',   label:'Damaging fire',                             detail:'A damaging fire in 1668 caused significant destruction to the church, requiring repairs and reconstruction of parts of the building.'},
-      {year:1813, type:'destroyed',   label:'Damaged in Russian siege',                  detail:'1813 bombardment.'},
-      {year:1835, type:'notable',     label:'Prussian dissolution of monastery',         detail:'Monastery dissolved; church continued Catholic.'},
-      {year:1945, type:'destroyed',   label:'Damaged in 1945',                           detail:'Damage during assault.'},
-      {year:1945, type:'denomination',label:'Entrusted to Oblates of Mary Immaculate',    detail:'After the post-war population exchange that replaced Gdańsk\'s German inhabitants with Poles from the east, the church was entrusted to the Oblates of Mary Immaculate (OMI). The Oblates succeeded the Carmelite pastoral tradition at St. Joseph\'s — a tradition the Prussians had administratively ended in 1835 when they dissolved the monastery.'},
-      {year:1946, type:'notable',     label:'Continues Catholic — never changed',        detail:'One of very few never to change denomination. Now under Oblate care, the unbroken Catholic identity of St. Joseph\'s extends without interruption from 1467 to the present.'},
-      {year:1947, type:'notable',     label:'Restoration begins after 1945 fire',       detail:'Post-war restoration of the church began in 1947, repairing the damage sustained during the Soviet assault and fire of 1945.'},
-    ],
-    denomBars:[{start:1467,end:2000,type:'catholic'}]
+    "denomBars": [
+      {
+        "start": 1464,
+        "end": 2000,
+        "type": "catholic"
+      }
+    ]
   },
-  { id:'oliwa', name:'Oliwa Cathedral (Cistercian)', shortName:'Oliwa Cathedral (OCist)',
-    symbol:{emoji:'🎵', desc:'Cistercian Cross & Organ — white Cistercian cross paired with the famous organ motif', colors:'White cross on blue field, gold organ pipes'},
-    height:46, capacity:5000, cornerstoneYear:1224,
-    lat:54.4110, lon:18.5580, origin:'monastic', status:'cathedral', order:'Cistercian (OCist)',
-    guardianship: { name: 'Archdiocese of Gdańsk (Cathedral Chapter)', since: 1925 },
-    guilds:[],
-    organ:{has:true, year:1788, desc:'The celebrated Oliwa organ, built 1763–88 by Wulff & Dalitz — 7,876 pipes with moving angels and stars in the Rococo case. One of the most famous Baroque organs in Europe. Summer organ concerts draw thousands.'},
-    facts:['107m long — actually longer than St. Mary\'s Basilica (105.5m)','Contains one of Europe\'s most famous Baroque organs (7,876 pipes, moving figures)','Oldest monastic foundation in the Gdańsk area (1186) — predating the Teutonic takeover','Survived WWII largely intact — the organ and Baroque interior preserved','Serves as the Archcathedral of the Archdiocese of Gdańsk'],
-    relics:'Rococo organ with moving angels (1763–88); 23 Baroque altars; medieval tombstones of Pomeranian dukes; Gothic cloisters; Baroque paintings cycle; tombs of Cistercian abbots',
-    parishioners1500:'Cistercian monks (community of ~40–60); servants and lay brothers; villagers of Oliwa settlement. The monastery owned extensive lands, forests, and fisheries supporting a large household.',
-    tax1500:'The Cistercian monastery was one of the wealthiest landowners in Pomerania — revenues from vast agricultural estates, mills, fisheries, and forest rights far exceeded any city parish.',
-    photoLinks:[
-      {label:'Wikimedia Commons', url:'https://commons.wikimedia.org/wiki/Category:Oliwa_Cathedral_in_Gda%C5%84sk'},
-      {label:'Wikipedia', url:'https://en.wikipedia.org/wiki/Oliwa_Cathedral'},
+  {
+    "id": "oliwa",
+    "name": "Oliwa Cathedral (Cistercian)",
+    "shortName": "Oliwa Cathedral (OCist)",
+    "cornerstoneYear": 1224,
+    "lat": 54.411,
+    "lon": 18.558,
+    "origin": "monastic",
+    "events": [
+      {
+        "year": 1186,
+        "type": "founded",
+        "label": "Foundation of the abbey",
+        "detail": "Gedanopedia dates the Cistercian foundation to 1186 and discusses the earlier date in the charter.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=OPACTWO_CYSTERS%C3%93W_W_OLIWIE",
+        "approx": false
+      },
+      {
+        "year": 1224,
+        "type": "notable",
+        "label": "A Romanesque church",
+        "detail": "The cathedral’s chronology records construction of a masonry church in the Romanesque style.",
+        "status": "sourced",
+        "reference": "https://www.archikatedraoliwa.pl/parafia-4084/zabytki-4157"
+      },
+      {
+        "year": 1350,
+        "label": "Fire at the abbey",
+        "detail": "The church was rebuilt in Gothic form after the fire.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_TR%C3%93JCY_%C5%9AWI%C4%98TEJ",
+        "type": "destroyed",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1577,
+        "label": "A wartime loss",
+        "detail": "Troops from Gdańsk destroyed the church during the conflict with the king.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_TR%C3%93JCY_%C5%9AWI%C4%98TEJ",
+        "type": "destroyed",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1594,
+        "label": "Consecration",
+        "detail": "The rebuilt church was consecrated on 14 August.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_TR%C3%93JCY_%C5%9AWI%C4%98TEJ",
+        "type": "expansion",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1763,
+        "label": "Work on the organ begins",
+        "detail": "Work on the great organ in the nave continued until 1788.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_TR%C3%93JCY_%C5%9AWI%C4%98TEJ",
+        "type": "expansion",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1831,
+        "label": "From abbey to parish",
+        "detail": "The suppression of the Cistercian abbey left the church serving a parish.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_TR%C3%93JCY_%C5%9AWI%C4%98TEJ",
+        "type": "notable",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1925,
+        "type": "notable",
+        "label": "Cathedral status",
+        "detail": "The church became a cathedral on 30 December 1925.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_TR%C3%93JCY_%C5%9AWI%C4%98TEJ",
+        "status": "sourced"
+      },
+      {
+        "year": 1945,
+        "type": "notable",
+        "label": "Emergency repairs",
+        "detail": "Workers repaired the roofs and temporarily secured the windows at the end of the war.",
+        "status": "sourced",
+        "reference": "https://www.archikatedraoliwa.pl/parafia-4084/zabytki-4157"
+      },
+      {
+        "year": 1992,
+        "label": "Archcathedral status",
+        "detail": "Oliwa became an archcathedral.",
+        "type": "notable",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_TR%C3%93JCY_%C5%9AWI%C4%98TEJ",
+        "status": "sourced"
+      }
     ],
-    sources:[
-      {title:'Wikipedia: Oliwa Cathedral, Gdańsk', url:'https://en.wikipedia.org/wiki/Oliwa_Cathedral'},
-      {title:'Famous Oliwa Organ — 7876 Pipes', url:'https://en.wikipedia.org/wiki/Oliwa_organ'},
-      {title:'Oliwa Cathedral Museum & Summer Concerts', url:'https://katedra-oliwska.pl/en/'},
-    ],
-    events:[
-      {year:1186, type:'founded',     label:'Cistercian monastery founded',      detail:'Cistercian monks from Kołbacz (Pomerania) founded a monastery in Oliwa, then a separate settlement north of Gdańsk. The Cistercians were invited by the Pomeranian duke Sambor I as part of the Christianisation of the region. This is the oldest monastic foundation in the Gdańsk area.'},
-      {year:1224, type:'cornerstone', label:'First brick church begun',           detail:'The Romanesque-Gothic brick basilica was begun ~1224, making it one of the earliest brick churches in the region. The distinctive elongated plan (107m long — longer than St. Mary\'s Basilica) reflects Cistercian liturgical requirements for a large choir.'},
-      {year:1350, type:'destroyed',   label:'Fire destroys church and monastery', detail:'A catastrophic fire consumed the church and monastery in 1350, causing severe damage to the Cistercian complex and requiring extensive rebuilding.'},
-      {year:1350, type:'expansion',   label:'Gothic expansion completed',         detail:'The church was expanded into a full Gothic basilica with a long nave, transept, and elaborate chancel. The building became one of the longest churches in northern Europe at 107 metres.'},
-      {year:1577, type:'destroyed',   label:'Monastery burned during Gdańsk rebellion', detail:'During the rebellion of Gdańsk against King Stefan Batory in 1577, the monastery was burned — the citizens torched it as a defensive measure to deny cover to besieging royal forces. Extensive rebuilding followed over subsequent decades.'},
-      {year:1594, type:'expansion',   label:'Baroque rebuilding after fire',      detail:'Major reconstruction gave the interior its predominantly baroque character, including new vaulting and furnishings.'},
-      {year:1763, type:'expansion',   label:'Famous Rococo organ built',          detail:'The celebrated Oliwa organ was built 1763–88 by Jan Wilhelm Wulff and Johann Friedrich Rudolf Dalitz — with 7,876 pipes, moving angels and stars in the organ case, it became one of Europe\'s most famous Baroque organs and remains the cathedral\'s greatest treasure.'},
-      {year:1831, type:'notable',     label:'Prussian dissolution of monastery',  detail:'Under Prussian secularisation, the Cistercian monastery was dissolved in 1831 after nearly 650 years of continuous monastic life. The church continued as a parish.'},
-      {year:1925, type:'notable',     label:'Elevated to cathedral status',       detail:'When the Diocese of Gdańsk was established in 1925 for the Free City of Danzig, the Oliwa church was elevated to cathedral status — Katedra Oliwska — becoming the seat of the new bishop.'},
-      {year:1945, type:'notable',     label:'Survives WWII largely intact',       detail:'Unlike the city centre churches, Oliwa Cathedral survived WWII with relatively minor damage, thanks to its location several kilometres north of the main battle zone. The organ and baroque interior were preserved.'},
-      {year:1976, type:'denomination',label:'Co-cathedral of Archdiocese',        detail:'When the Archdiocese of Gdańsk was created in 1992 (building on the 1976 restructuring), Oliwa Cathedral became the Archcathedral — the senior church of the archdiocese alongside St. Mary\'s as co-cathedral.'},
-      {year:1992, type:'notable',     label:'Elevated to Minor Basilica',         detail:'Pope John Paul II designated Oliwa Cathedral a Minor Basilica, recognising its historical and architectural significance.'},
-    ],
-    denomBars:[{start:1186,end:2000,type:'catholic'}]
+    "denomBars": [
+      {
+        "start": 1186,
+        "end": 2000,
+        "type": "catholic"
+      }
+    ]
   },
-  { id:'immaculate', name:'Immaculate Conception (Reformati)', shortName:'Immac. Conception (OFMRef)',
-    symbol:{emoji:'🕊', desc:'Immaculate Conception — crowned Virgin on crescent moon, Franciscan Reformati tau cross', colors:'Blue mantle, gold crown on white field'},
-    height:24, capacity:600, cornerstoneYear:1700,
-    lat:54.3411, lon:18.6593, origin:'monastic', status:'church', order:'Franciscan Reformati (OFMRef)',
-    guardianship: { name: 'Archdiocese of Gdańsk', since: 1955 },
-    guilds:[],
-    organ:{has:true, year:null, desc:'Small organ preserved. The church\'s modest scale never required a large instrument.'},
-    facts:['Built for the Franciscan Reformati (strict Observant branch) — the last monastic foundation in Gdańsk','One of the few churches in Gdańsk founded after the medieval period — most date to the 13th–15th centuries','Located on ul. Łagiewniki in the Lower Town, serving the city\'s poorest district','The Reformati provided spiritual care where no parish church existed for the Lower Town community','Baroque style — unusual for Gdańsk where Gothic dominates; reflects 18th-century Counter-Reformation aesthetics'],
-    relics:'Baroque altars; modest furnishings reflecting the Reformati vow of strict poverty; 18th-century paintings',
-    parishioners1500:null,
-    tax1500:null,
-    photoLinks:[
-      {label:'Wikimedia Commons', url:'https://commons.wikimedia.org/wiki/Category:Church_of_the_Immaculate_Conception_in_Gda%C5%84sk'},
-      {label:'Wikipedia (PL)', url:'https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_Niepokalanego_Pocz%C4%99cia_Naj%C5%9Bwi%C4%99tszej_Maryi_Panny_w_Gda%C5%84sku'},
+  {
+    "id": "immaculate",
+    "name": "Immaculate Conception · Łąkowa 34A",
+    "shortName": "Immaculate Conception",
+    "cornerstoneYear": 1857,
+    "lat": 54.3411,
+    "lon": 18.6593,
+    "origin": "hospital",
+    "events": [
+      {
+        "year": 1857,
+        "label": "Hospital chapel begun",
+        "detail": "The cornerstone was laid on 26 August. The chapel served the hospital of the Sisters of St Charles Borromeo.",
+        "type": "cornerstone",
+        "reference": "https://zabytek.pl/pl/obiekty/g-227300",
+        "status": "sourced"
+      },
+      {
+        "year": 1860,
+        "label": "Neo-Gothic chapel completed",
+        "detail": "The heritage register dates construction to 1857–1860.",
+        "type": "expansion",
+        "reference": "https://zabytek.pl/pl/obiekty/g-227300",
+        "status": "sourced"
+      }
     ],
-    sources:[
-      {title:'Wikipedia: Immaculate Conception Church, Gdańsk', url:'https://en.wikipedia.org/wiki/Immaculate_Conception_Church,_Gda%C5%84sk'},
-      {title:'Franciscan Reformati Order', url:'https://en.wikipedia.org/wiki/Franciscan_Observants'},
-      {title:'Lower Town (Dolne Miasto) Parish History', url:'https://www.gdansk4u.pl/en/attractions/immaculate-conception-church'},
-    ],
-    events:[
-      {year:1700, type:'cornerstone', label:'Reformati church founded',       detail:'The Franciscan Reformati (Order of Friars Minor Reformed) established a monastery and church on Łagiewniki Street in the Lower Town — Gdańsk\'s last monastic foundation. The Reformati were a strict observant branch of the Franciscans who emphasised poverty and simplicity.'},
-      {year:1765, type:'expansion',   label:'Baroque church completed',       detail:'The modest Baroque church was completed, serving the Lower Town community that had no parish church of its own. Its style contrasts sharply with the Gothic churches dominating the city centre.'},
-      {year:1835, type:'notable',     label:'Prussian dissolution of monastery', detail:'Under Prussian secularisation laws, the Reformati monastery was dissolved. The church continued as a parish serving the Lower Town population.'},
-      {year:1945, type:'destroyed',   label:'Damaged in Soviet assault',      detail:'The church suffered damage during the Red Army assault on Gdańsk but was not as severely destroyed as the city centre churches.'},
-      {year:1955, type:'expansion',   label:'Post-war reconstruction',        detail:'Repairs completed; the church continues as an active parish — one of the few in the Lower Town area.'},
-    ],
-    denomBars:[{start:1700,end:2000,type:'catholic'}]
+    "denomBars": [
+      {
+        "start": 1857,
+        "end": 2000,
+        "type": "catholic"
+      }
+    ]
   },
-  { id:'royalchapel', name:'Royal Chapel (Kaplica Królewska)', shortName:'Royal Chapel',
-    symbol:{emoji:'🦅', desc:'Polish Eagle & Papal Tiara — royal foundation under Jan III Sobieski; crowned white eagle with papal keys', colors:'White eagle on red field, gold crown'},
-    height:25, capacity:400, cornerstoneYear:1678,
-    lat:54.3503, lon:18.6537, origin:'parish', status:'church', order:null,
-    guardianship: { name: 'Archdiocese of Gdańsk', since: 1946 },
-    guilds:[],
-    organ:{has:true, year:null, desc:'Small Baroque organ. The chapel\'s intimate scale suits chamber-style instruments.'},
-    facts:['Built 1678–1681 for Gdańsk\'s Catholic minority during Protestant dominance, commissioned by Jan III Sobieski','Only Baroque church in Gdańsk — designed by Tylman van Gameren, the foremost architect of the Polish-Lithuanian Commonwealth','Deliberately squeezed between St. Mary\'s and the Royal granaries — the only space the Protestant city council would allow for a Catholic chapel','Funded primarily by Primate Andrzej Olszowski\'s bequest, supplemented by 20,000 zloty from the king','The dome — unique in Gdańsk — was an intentional Italian Baroque statement among Gothic towers'],
-    relics:'Baroque main altar with royal Polish emblems; Sobieski family crest; 17th-century paintings; Baroque dome frescoes',
-    parishioners1500:null,
-    tax1500:null,
-    photoLinks:[
-      {label:'Wikimedia Commons', url:'https://commons.wikimedia.org/wiki/Category:Royal_Chapel_in_Gda%C5%84sk'},
-      {label:'Wikipedia', url:'https://en.wikipedia.org/wiki/Royal_Chapel,_Gda%C5%84sk'},
+  {
+    "id": "royalchapel",
+    "name": "Royal Chapel (Kaplica Królewska)",
+    "shortName": "Royal Chapel",
+    "cornerstoneYear": 1678,
+    "lat": 54.3503,
+    "lon": 18.6537,
+    "origin": "parish",
+    "events": [
+      {
+        "year": 1589,
+        "type": "notable",
+        "label": "A chapel in the rectory",
+        "detail": "A renovation made room for a chapel dedicated to St Andrew inside the rectory. The Royal Chapel itself came almost a century later.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KAPLICA_KR%C3%93LEWSKA_I_PLEBANIA_KO%C5%9ACIO%C5%81A_NMP"
+      },
+      {
+        "year": 1678,
+        "label": "The cornerstone",
+        "detail": "Joachim Pastorius blessed the cornerstone on 21 July.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KAPLICA_KR%C3%93LEWSKA_I_PLEBANIA_KO%C5%9ACIO%C5%81A_NMP",
+        "type": "founded",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1681,
+        "label": "Construction ends",
+        "detail": "Building work finished on 10 May. Interior work continued.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KAPLICA_KR%C3%93LEWSKA_I_PLEBANIA_KO%C5%9ACIO%C5%81A_NMP",
+        "type": "expansion",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1683,
+        "label": "The chapel opens",
+        "detail": "The building entered use on 16 January after interior work.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KAPLICA_KR%C3%93LEWSKA_I_PLEBANIA_KO%C5%9ACIO%C5%81A_NMP",
+        "type": "notable",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1685,
+        "label": "Episcopal consecration",
+        "detail": "The bishop of Włocławek consecrated the chapel on 14 October.",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KAPLICA_KR%C3%93LEWSKA_I_PLEBANIA_KO%C5%9ACIO%C5%81A_NMP",
+        "type": "notable",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1828,
+        "type": "notable",
+        "label": "A new gallery",
+        "detail": "Builders added a gallery, and painters decorated the chapel.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KAPLICA_KR%C3%93LEWSKA_I_PLEBANIA_KO%C5%9ACIO%C5%81A_NMP"
+      },
+      {
+        "year": 1945,
+        "type": "notable",
+        "label": "A gutted interior",
+        "detail": "Fire consumed the furnishings and gallery. Parts of the walls and pillars collapsed.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KAPLICA_KR%C3%93LEWSKA_I_PLEBANIA_KO%C5%9ACIO%C5%81A_NMP",
+        "approx": false
+      },
+      {
+        "year": 1946,
+        "type": "notable",
+        "label": "Reconstruction begins",
+        "detail": "Work began in 1946. The chapel returned to use in June 1948.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KAPLICA_KR%C3%93LEWSKA_I_PLEBANIA_KO%C5%9ACIO%C5%81A_NMP",
+        "approx": false
+      },
+      {
+        "year": 1948,
+        "type": "notable",
+        "label": "The chapel reopens",
+        "detail": "After two years of reconstruction, the chapel returned to use in June.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KAPLICA_KR%C3%93LEWSKA_I_PLEBANIA_KO%C5%9ACIO%C5%81A_NMP"
+      }
     ],
-    sources:[
-      {title:'Wikipedia: Royal Chapel, Gdańsk', url:'https://en.wikipedia.org/wiki/Royal_Chapel,_Gda%C5%84sk'},
-      {title:'Jan III Sobieski & Polish Royal Authority', url:'https://en.wikipedia.org/wiki/John_III_Sobieski'},
-      {title:'Tylman van Gameren — Commonwealth Baroque Architect', url:'https://en.wikipedia.org/wiki/Tylman_van_Gameren'},
-    ],
-    events:[
-      {year:1589, type:'notable',     label:'Precursor chapel built',                    detail:'A precursor chapel was built on or near this site in 1589, providing Catholic worship for the small Catholic minority in predominantly Protestant Gdańsk.'},
-      {year:1678, type:'founded',     label:'Royal Chapel founded by Jan III Sobieski',  detail:'King Jan III Sobieski ordered construction of a Catholic chapel in Protestant Gdańsk after the 1677 fire damaged the city. The city council reluctantly allocated a narrow plot next to St. Mary\'s. Designed by Tylman van Gameren, the foremost Baroque architect of the Commonwealth.'},
-      {year:1681, type:'expansion',   label:'Chapel completed — Baroque dome raised',    detail:'The chapel was completed with its distinctive dome — the only Baroque dome in Gdańsk and a deliberate architectural statement by the Catholic Crown in a Protestant city. The interior featured rich Baroque decoration funded by royal patronage.'},
-      {year:1685, type:'notable',     label:'Chapel consecrated',                        detail:'The Royal Chapel was formally consecrated on 16 October 1685, marking the completion of the interior furnishings and the establishment of regular Catholic worship at the site.'},
-      {year:1844, type:'notable',     label:'Major renovation under Prussian rule',       detail:'Extensive renovation under Prussian administration preserved the Baroque interior while the surrounding Gothic city underwent its own changes.'},
-      {year:1945, type:'destroyed',   label:'Damaged in Soviet assault',                  detail:'The Royal Chapel suffered significant damage during the Red Army assault but its thick Baroque walls and compact form helped it survive better than larger neighbours.'},
-      {year:1946, type:'notable',     label:'Post-war rebuilding 1946–1948',             detail:'Rebuilding of the damaged Royal Chapel began in 1946 and was completed by 1948, restoring the unique Baroque structure to its distinctive appearance.'},
-      {year:1965, type:'expansion',   label:'Post-war restoration completed',             detail:'Restoration of the chapel was completed, preserving its unique Baroque character in the reconstructed Gothic cityscape.'},
-    ],
-    denomBars:[{start:1678,end:2000,type:'catholic'}]
+    "denomBars": [
+      {
+        "start": 1678,
+        "end": 2000,
+        "type": "catholic"
+      }
+    ]
   },
-  { id:'stjames', name:'St. James (Kościół św. Jakuba)', shortName:'St. James',
-    symbol:{emoji:'🐚', desc:'Scallop Shell — symbol of St. James the Great and the Camino de Santiago pilgrimage; the church was associated with the hospital and pilgrim care', colors:'Gold shell on blue field'},
-    height:35, capacity:600, cornerstoneYear:1432,
-    lat:54.3579, lon:18.6506, origin:'hospital', status:'church', order:'Capuchin Franciscan (OFMCap)',
-    guardianship: { name: 'Capuchin Franciscans (OFMCap)', since: 1946 },
-    guilds:["Pilgrims' Brotherhood",'Hospital Brotherhood'],
-    organ:{has:true, year:null, desc:'Post-war organ. The church was rebuilt after 1945 and serves as a modern parish under Capuchin Franciscan care.'},
-    facts:['Founded c.1432 as the hospital church of St. James (szpital św. Jakuba) in the Young Town (Młode Miasto / Jungstadt)','The Young Town was a separate Teutonic-planned settlement north of the Old Town, chartered around 1380 by Grand Master Winrich von Kniprode','Destroyed during the Thirteen Years\' War in 1455 when citizens demolished Teutonic infrastructure — the Young Town was never fully rebuilt as a separate entity','Since 1946 cared for by Capuchin Franciscans (OFMCap) displaced from their Lwów (Lviv) monastery after the Soviet annexation — they brought the traditions of the eastern Kresy to Gdańsk','The Teutonic castle (Bollwerk) on the Motława and the Carmelite monastery were key institutions of the Young Town','After rebuilding, the church served various functions; currently a Catholic parish church on ul. Łagiewniki under Capuchin pastoral care','Associated with the Camino de Santiago pilgrimage route — Gdańsk was a departure point for Baltic pilgrims traveling to Santiago de Compostela'],
-    relics:'Post-war interior; connections to the pilgrimage tradition of St. James',
-    parishioners1500:null,
-    tax1500:null,
-    photoLinks:[
-      {label:'Wikimedia Commons', url:'https://commons.wikimedia.org/wiki/Category:Saint_James_church_in_Gda%C5%84sk'},
-      {label:'Wikipedia (PL)', url:'https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Jakuba_w_Gda%C5%84sku'},
+  {
+    "id": "stjames",
+    "name": "St. James (Kościół św. Jakuba)",
+    "shortName": "St. James",
+    "cornerstoneYear": 1432,
+    "lat": 54.3579,
+    "lon": 18.6506,
+    "origin": "hospital",
+    "events": [
+      {
+        "year": 1380,
+        "type": "notable",
+        "label": "A charter for the Young Town",
+        "detail": "A charter issued on 18 January established the Young Town. Its institutions would later include St James’s Hospital.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=M%C5%81ODE_MIASTO_%28Jungstadt%29"
+      },
+      {
+        "year": 1432,
+        "type": "notable",
+        "label": "A hospital for seafarers",
+        "detail": "On 24 June the grand master confirmed permission to build a church and hospital for impoverished skippers.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._JAKUBA_%28Stare_Miasto%29",
+        "approx": false
+      },
+      {
+        "year": 1436,
+        "label": "Building a new church",
+        "detail": "The church was built in 1436–1437 and dedicated in May 1437.",
+        "reference": "https://gdansk.kapucyni.pl/kapucyni-w-pile-historia/",
+        "type": "expansion",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1455,
+        "type": "notable",
+        "label": "Dismantling the Young Town",
+        "detail": "Demolition began on 14 January. The hospital site was later incorporated into the Old Town defences.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=M%C5%81ODE_MIASTO_%28Jungstadt%29"
+      },
+      {
+        "year": 1551,
+        "type": "notable",
+        "label": "Preaching in two languages",
+        "detail": "Preachers were instructed to deliver sermons in Polish as well as German.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._JAKUBA_%28Stare_Miasto%29"
+      },
+      {
+        "year": 1556,
+        "type": "notable",
+        "label": "Bread and wine at communion",
+        "detail": "In June, a Lutheran preacher served the church when communicants received both bread and wine.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._JAKUBA_%28Stare_Miasto%29"
+      },
+      {
+        "year": 1815,
+        "label": "Powder tower explosion",
+        "detail": "An explosion destroyed the hospital and damaged the church, interrupting worship.",
+        "reference": "https://gdansk.kapucyni.pl/kapucyni-w-pile-historia/",
+        "type": "destroyed",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1945,
+        "type": "destroyed",
+        "label": "Limited damage",
+        "detail": "The roof was partly torn away and windows were broken. Much of the building survived.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._JAKUBA_%28Stare_Miasto%29",
+        "approx": false
+      },
+      {
+        "year": 1946,
+        "type": "denomination",
+        "label": "A connection with Lviv",
+        "detail": "The Capuchins received St James after losing their church and monastery in Lviv.",
+        "reference": "https://gdansk.kapucyni.pl/kapucyni-w-pile-historia/",
+        "status": "sourced"
+      },
+      {
+        "year": 1948,
+        "type": "notable",
+        "label": "Reopening after repairs",
+        "detail": "The Capuchin church opened on 13 June after internal partitions were removed.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_%C5%9AW._JAKUBA_%28Stare_Miasto%29",
+        "approx": false
+      }
     ],
-    sources:[
-      {title:'Wikipedia: St. James Church, Gdańsk', url:'https://en.wikipedia.org/wiki/St._James_Church,_Gda%C5%84sk'},
-      {title:'Camino de Santiago & Pilgrimage Routes', url:'https://en.wikipedia.org/wiki/Way_of_Saint_James'},
-      {title:'Young Town (Jungstadt) & Pilgrimage Brotherhood', url:'https://www.gdansk4u.pl/en/attractions/st-james-church'},
-    ],
-    events:[
-      {year:1380, type:'notable',     label:'Young Town (Jungstadt) chartered',           detail:'Grand Master Winrich von Kniprode chartered the Young Town (Młode Miasto / Jungstadt) as a separate settlement north of the Old Town, with its own town rights, market, and grid plan oriented toward the Motława. The Teutonic castle (Bollwerk) controlled the riverfront.'},
-      {year:1432, type:'founded',     label:'St. James hospital church founded',          detail:'The hospital church of St. James (szpital św. Jakuba) was established in the Young Town, serving both the hospital community and the district\'s residents. The hospital cared for the sick and poor, and possibly for pilgrims on the Camino de Santiago route.'},
-      {year:1436, type:'expansion',   label:'New church built after Hussite destruction',  detail:'A new church structure was built in 1436 to replace or rebuild the earlier chapel after destruction by Hussite forces, establishing a more permanent presence in the Young Town.'},
-      {year:1455, type:'destroyed',   label:'Young Town destroyed in Thirteen Years\' War', detail:'During the revolt against the Teutonic Order in 1454–1455, Gdańsk citizens destroyed much of the Young Town\'s infrastructure, including the Teutonic castle (Bollwerk). The Young Town as an independent settlement effectively ceased to exist, its territory absorbed into the expanding Old Town.'},
-      {year:1525, type:'notable',     label:'Reformation reaches the district',           detail:'The 1525 Danzig Tumult affected religious institutions across all of Gdańsk\'s districts. The hospital church transitioned through the general Protestant shift affecting the city.'},
-      {year:1557, type:'denomination',label:'Lutheran services begin',                    detail:'Following the 1557 religious privilege, the church adopted Lutheran worship along with the rest of Gdańsk\'s parishes.'},
-      {year:1815, type:'destroyed',   label:'Gunpowder-tower explosion damages church',   detail:'An explosion of a nearby gunpowder tower in 1815 caused significant structural damage to the church, requiring costly repairs.'},
-      {year:1945, type:'destroyed',   label:'Destroyed in Soviet assault',                detail:'The church was severely damaged during the Red Army\'s assault on Gdańsk in March 1945, along with the surrounding district.'},
-      {year:1946, type:'denomination',label:'Capuchin Franciscans arrive from Lwów',       detail:'Capuchin Franciscan friars (OFMCap) displaced from their monastery in Lwów (Lviv) following the Soviet annexation of the Polish Kresy borderlands arrived in Gdańsk in 1946 and took over pastoral care of St. James\'. They brought with them the traditions of their Lwów community and became a spiritual anchor for the many displaced eastern Poles resettling in formerly German Danzig.'},
-      {year:1957, type:'expansion',   label:'Rebuilt as Catholic parish (Capuchins)',      detail:'The church was rebuilt under Capuchin care and reconsecrated as a Catholic parish. The Capuchin Franciscans (OFMCap) continue to serve the parish of St. James\' to this day, maintaining the connection to both the pilgrimage tradition of St. James and the Lwów heritage they carried to Gdańsk.'},
-    ],
-    denomBars:[{start:1432,end:1557,type:'catholic'},{start:1557,end:1945,type:'lutheran'},{start:1957,end:2000,type:'catholic'}]
+    "denomBars": [
+      {
+        "start": 1432,
+        "end": 1500,
+        "type": "catholic"
+      },
+      {
+        "start": 1556,
+        "end": 1945,
+        "type": "lutheran"
+      },
+      {
+        "start": 1948,
+        "end": 2000,
+        "type": "catholic"
+      }
+    ]
   },
-
-  // ── Collegiate Church of the Sacred Heart, Wrzeszcz ─────────────────────
-  { id:'sacredheart', name:"Collegiate Church of the Sacred Heart, Wrzeszcz", shortName:"Sacred Heart",
-    height:66, capacity:1000, cornerstoneYear:1909,
-    lat:54.3799, lon:18.6090, origin:'parish', status:'church', order:null,
-    guardianship: { name: 'Archdiocese of Gdańsk', since: 1992 },
-    guilds:['Catholic community of Wrzeszcz', 'Jantzen brothers (land donors)'],
-    symbol:{emoji:'❤', desc:'Sacred Heart of Jesus — the heart of Christ crowned with thorns and emitting rays of light, symbol of divine love and the 19th-century Catholic renewal', colors:'Red heart on gold field'},
-    organ:{has:true, year:1911, desc:'Original organ commissioned from a Bydgoszcz builder (1911); tin pipes requisitioned for WWI materiel in 1916. Post-war instrument: 3 manuals, 45 stops. Installed in the northern gallery.'},
-    facts:[
-      'Nobel laureate Günter Grass — author of The Tin Drum — was baptised in this church on 30 October 1927',
-      'Two of its own vicars, Frs. Rogaczewski and Komorowski, were among the very first victims of Nazi mass murder in Gdańsk, executed at Stutthof in 1940',
-      'Both martyred priests were beatified by Pope John Paul II in Warsaw on 13 June 1999 among the 108 Polish Martyrs of WWII',
-      'Karol Wojtyła (future Pope John Paul II) celebrated Mass here for academic youth on 28 May 1966',
-      'Elevated to collegiate church status in 2001 — seat of the Gdańsk Collegiate Chapter with 12 capitular canons',
-      'Built in under 2 years (1909–1911) by architect Karl Zillmer, blending French Gothic vaulting with Pomeranian brick Gothic tradition',
+  {
+    "id": "sacredheart",
+    "name": "Collegiate Church of the Sacred Heart, Wrzeszcz",
+    "shortName": "Sacred Heart",
+    "cornerstoneYear": 1909,
+    "lat": 54.3799,
+    "lon": 18.609,
+    "origin": "parish",
+    "events": [
+      {
+        "year": 1894,
+        "type": "notable",
+        "label": "Wrzeszcz Catholics petition for a parish",
+        "detail": "Local Catholics asked the Diocese of Chełmno for their own pastoral centre and, eventually, a church.",
+        "status": "sourced",
+        "reference": "https://nsjwrzeszcz.pl/historia"
+      },
+      {
+        "year": 1896,
+        "type": "notable",
+        "label": "A building society",
+        "detail": "The Catholic church building society was active in Wrzeszcz by 1896.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_NAJ%C5%9AWI%C4%98TSZEGO_SERCA_JEZUSOWEGO",
+        "approx": false
+      },
+      {
+        "year": 1909,
+        "label": "Construction begins",
+        "detail": "Karl Zillmer designed the church built between 1909 and 1911.",
+        "reference": "https://muzeumpomorza.pl/resource/3668_wrzeszcz.html",
+        "type": "cornerstone",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1911,
+        "type": "founded",
+        "label": "A second skyline in Wrzeszcz",
+        "detail": "The Church of the Sacred Heart was built between 1909 and 1911 to a design by Karl Zillmer.",
+        "reference": "https://muzeumpomorza.pl/resource/3668_wrzeszcz.html",
+        "status": "sourced"
+      },
+      {
+        "year": 1916,
+        "type": "tumult",
+        "label": "Metal requisitions",
+        "detail": "Three of the four bells and tin organ pipes were requisitioned during the First World War.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_NAJ%C5%9AWI%C4%98TSZEGO_SERCA_JEZUSOWEGO",
+        "approx": false
+      },
+      {
+        "year": 1922,
+        "type": "notable",
+        "label": "A new vicar in Wrzeszcz",
+        "detail": "Franciszek Rogaczewski arrived at Sacred Heart. The parish recalls that both Polish and German Catholics respected him.",
+        "reference": "https://nsjwrzeszcz.pl/historia",
+        "status": "sourced"
+      },
+      {
+        "year": 1927,
+        "type": "notable",
+        "label": "Günter Grass and Wrzeszcz",
+        "detail": "The future novelist was born in Gdańsk on 16 October 1927 and grew up on Lelewela Street. He was baptised here. The year marks his birth.",
+        "status": "sourced",
+        "reference": "https://radiogdansk.pl/kultura/2015/10/16/grass-usiadl-na-laweczce-kolo-oskara-pomnik-noblisty-we-wrzeszczu-foto/"
+      },
+      {
+        "year": 1939,
+        "type": "notable",
+        "label": "Arrest of a former vicar",
+        "detail": "On 1 September Franciszek Rogaczewski, who had served at Sacred Heart, was arrested and held at the Victoria School.",
+        "status": "sourced",
+        "reference": "https://www.diecezja.gda.pl/blogoslawieni-meczennicy-gdanscy-25165"
+      },
+      {
+        "year": 1940,
+        "type": "notable",
+        "label": "Two priests executed",
+        "detail": "Franciszek Rogaczewski was shot on 11 January. Bronisław Komorowski was executed on Good Friday, 22 March, in the woods near Stutthof.",
+        "status": "sourced",
+        "reference": "https://www.diecezja.gda.pl/blogoslawieni-meczennicy-gdanscy-25165"
+      },
+      {
+        "year": 1945,
+        "type": "destroyed",
+        "label": "Damage and repairs",
+        "detail": "The transept vault collapsed and the sacristies burned. Essential repairs were completed by the end of the year.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_NAJ%C5%9AWI%C4%98TSZEGO_SERCA_JEZUSOWEGO",
+        "approx": false
+      },
+      {
+        "year": 1948,
+        "type": "tumult",
+        "label": "The parish priest arrested",
+        "detail": "The first post-war parish priest, Józef Zator-Przytocki, served until his arrest.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_NAJ%C5%9AWI%C4%98TSZEGO_SERCA_JEZUSOWEGO",
+        "approx": false
+      },
+      {
+        "year": 1966,
+        "type": "notable",
+        "label": "Karol Wojtyła visits Wrzeszcz",
+        "detail": "On 28 May, Archbishop Karol Wojtyła joined Cardinal Stefan Wyszyński and other bishops for a student service during the millennium commemorations.",
+        "status": "sourced",
+        "reference": "https://przystanekhistoria.pl/pa2/tematy/kosciol/91901%2CPierwsza-proba-sil-w-Gdansku-Obchody-Milenium-Chrztu-Polski-nad-Motlawa.html"
+      },
+      {
+        "year": 1999,
+        "type": "notable",
+        "label": "A former vicar is beatified",
+        "detail": "On 13 June in Warsaw, John Paul II beatified Franciszek Rogaczewski among 108 Polish martyrs of the Second World War.",
+        "status": "sourced",
+        "reference": "https://ipn.gov.pl/pl/aktualnosci/189358%2CDr-Bartlomiej-Stark-uhonorowany-brazowym-medalem-Reipublicae-Memoriae-Meritum-Gd.pdf#page=3"
+      },
+      {
+        "year": 2001,
+        "type": "notable",
+        "label": "Collegiate status",
+        "detail": "A decree dated 24 June established a collegiate chapter and elevated the church to collegiate status.",
+        "status": "sourced",
+        "reference": "https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_NAJ%C5%9AWI%C4%98TSZEGO_SERCA_JEZUSOWEGO",
+        "approx": false
+      }
     ],
-    relics:'Shrine of Our Lady of Ostra Brama (Gate of Dawn, Vilnius) — a copy of the icon placed in 1947 as a symbol of continuity for the incoming Polish population, formally crowned as a shrine in 1987. Relics of the Blessed Martyrs Rogaczewski and Komorowski.',
-    parishioners1500:'Wrzeszcz (Langfuhr) was a small suburban village in 1500; no significant Catholic parish existed here until the 19th century. By 1911 the parish served ~9,000 people; by the 1930s ~17,000 — one of the largest Catholic communities in the Free City of Danzig.',
-    tax1500:'Not applicable — the church was founded in 1909. The site was donated by the Jantzen brothers; construction funded by over 300,000 marks raised by the local Catholic community over 13 years.',
-    photoLinks:[
-      {label:'Wikipedia (Polish)', url:'https://pl.wikipedia.org/wiki/Kolegiata_Naj%C5%9Bwi%C4%99tszego_Serca_Jezusowego_w_Gda%C5%84sku-Wrzeszczu'},
-      {label:'Gedanopedia', url:'https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_NAJ%C5%9AWI%C4%98TSZEGO_SERCA_JEZUSOWEGO'},
-    ],
-    sources:[
-      {title:'Polish Wikipedia: Kolegiata NSJ Gdańsk-Wrzeszcz', url:'https://pl.wikipedia.org/wiki/Kolegiata_Naj%C5%9Bwi%C4%99tszego_Serca_Jezusowego_w_Gda%C5%84sku-Wrzeszczu'},
-      {title:'Gedanopedia: Kościół Najświętszego Serca Jezusowego', url:'https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_NAJ%C5%9AWI%C4%98TSZEGO_SERCA_JEZUSOWEGO'},
-      {title:'Blessed Franciszek Rogaczewski — Wikipedia', url:'https://en.wikipedia.org/wiki/Franciszek_Rogaczewski'},
-    ],
-    events:[
-      {year:1894, type:'founded',     label:'Catholic community petitions for a Wrzeszcz church',  detail:'Catholic residents of Wrzeszcz (Langfuhr) petition the Diocese of Chełmno for their own church. The nearest Catholic church was in Gdańsk\'s Old Town, some 4 km away, leaving thousands of Catholics without a local parish.'},
-      {year:1896, type:'notable',     label:'Society for Building a Church established',            detail:'A formal construction society is established and begins fundraising. The Jantzen brothers donate the land. Over 13 years the community raises more than 300,000 marks — an extraordinary effort by a minority Catholic community in a predominantly Protestant city-state.'},
-      {year:1909, type:'cornerstone', label:'Cornerstone laid — construction begins',               detail:'On 29 August 1909 the cornerstone is laid. Architect Karl Zillmer of Kartuzy designs a three-nave Neo-Gothic brick basilica intentionally echoing the medieval brick churches of Gdańsk\'s Old Town — a statement of Catholic identity in a German-dominated city.'},
-      {year:1911, type:'founded',     label:'Church consecrated — first Catholic parish in Wrzeszcz', detail:'On 18 April 1911 (Easter Tuesday) the church is consecrated. The parish is canonically erected on 1 April 1911 — the first Catholic parish in Wrzeszcz. Built in under two years, the 66-metre tower immediately dominates the Wrzeszcz skyline.'},
-      {year:1916, type:'tumult',      label:'Bells and organ pipes requisitioned for WWI',          detail:'Three of the four original bells (cast in Lübeck) and the organ\'s tin pipes are seized by the German military for war materiel — a fate shared by hundreds of churches across WWI Germany. Only the heaviest bell survives.'},
-      {year:1927, type:'notable',     label:'Günter Grass baptised here',                           detail:'On 30 October 1927 Günter Grass, future Nobel laureate in Literature (1999) and author of The Tin Drum (1959), is baptised in this church. His novel — set in Wrzeszcz/Langfuhr — is one of the great works of 20th-century literature. The church is literally part of world literary history.'},
-      {year:1939, type:'tumult',      label:'Fr. Rogaczewski arrested — first day of WWII',        detail:'On 1 September 1939 — the very first day of the war — Fr. Franciszek Rogaczewski, a vicar of this parish, is arrested by Nazi forces as part of a pre-planned sweep to eliminate Polish Catholic leadership in Danzig. He had served the parish since 1922.'},
-      {year:1940, type:'tumult',      label:'Both parish vicars executed at Stutthof',             detail:'Fr. Rogaczewski is shot on 11 January 1940. Fr. Bronisław Komorowski is executed on Good Friday, 22 March 1940. Both die at Stutthof — the first Nazi concentration camp on Polish soil, just 35 km from this church. Their deaths become emblematic of the Nazi genocide of Polish clergy.'},
-      {year:1945, type:'destroyed',   label:'Soviet bombardment — transept vault collapses',       detail:'Artillery fire during the March 1945 Soviet assault on Gdańsk collapses the transept vault and burns the sacristy. Emergency repairs allow services to resume in the main nave by February 1946.'},
-      {year:1948, type:'tumult',      label:'Pastor arrested by communist secret police',          detail:'Fr. Józef Zator-Przytocki — the wartime Home Army chaplain who led the post-war reconstruction — is arrested by the UB (Urząd Bezpieczeństwa) in 1948 and sentenced to 15 years. He is released in 1955. The church\'s street is later renamed in his honour.'},
-      {year:1966, type:'notable',     label:'Karol Wojtyła celebrates Mass here',                  detail:'On 28 May 1966, during the Millennium of Polish Christianity celebrations, Archbishop Karol Wojtyła (future Pope John Paul II) celebrates Mass for academic youth at this church. One of his documented visits to Gdańsk before his pontificate.'},
-      {year:1999, type:'notable',     label:'Parish martyrs beatified by John Paul II',            detail:'On 13 June 1999 Pope John Paul II beatifies Frs. Rogaczewski and Komorowski in Warsaw, among the 108 Polish Martyrs of WWII. The two vicars of this parish become Blessed — saints of the local community.'},
-      {year:2001, type:'notable',     label:'Elevated to Collegiate Church',                       detail:'On 24 June 2001 Archbishop Tadeusz Gocłowski elevates the church to collegiate status. The Gdańsk Collegiate Chapter is constituted with 12 capitular canons and 11 honorary canons — giving Wrzeszcz\'s parish church a rank second only to the cathedral.'},
-    ],
-    denomBars:[{start:1909,end:2000,type:'catholic'}]
+    "denomBars": [
+      {
+        "start": 1909,
+        "end": 2000,
+        "type": "catholic"
+      }
+    ]
   },
-
-  // ── Military-Civilian Parish of the Mother of the Redeemer, Wrzeszcz ───────
-  { id:'mater', name:"Military-Civilian Parish of the Mother of the Redeemer, Wrzeszcz", shortName:"Mater Redemptrix",
-    height:66, capacity:800, cornerstoneYear:1896,
-    lat:54.37494, lon:18.60972, origin:'parish', status:'church', order:null,
-    guardianship: { name: 'Archdiocese of Gdańsk / Polish Armed Forces Ordinariate', since: 2009 },
-    guilds:['German Evangelical Community of Wrzeszcz', 'Empress Augusta Victoria (patron donor)'],
-    symbol:{emoji:'Ⓜ', desc:'Crowned M with cross — Mater Redemptoris (Mother of the Redeemer), patroness of the military-civilian parish', colors:'Gold crown and M with cross on navy field'},
-    organ:{has:true, year:1899, desc:'39-stop pneumatic organ by the Elbląg firm Terleckiego; detached console positioned before the prospect on the left choir loft. One of the better-preserved late 19th-century instruments in the Tricity region.'},
-    facts:[
-      'The tower stands exactly 66 metres (≈ 200 feet) — the height demanded personally by Kaiser Wilhelm II, who wanted it visible from the sea.',
-      'The stained glass windows depicting scenes from Christ\'s life were funded by Empress Augusta Victoria (wife of Wilhelm II) and made by Ferdinand Müller\'s workshop in Quedlinburg (1899).',
-      'The church served the elite Prussian cavalry unit known as the "Black Hussars" (Leib-Husaren Regiment Nr. 1), stationed in Wrzeszcz from 1901.',
-      'One of the very few Gdańsk churches to survive World War II almost entirely intact.',
-      'The 2009 parish of Matki Odkupiciela was separated from the Sacred Heart parish — the two parishes are neighbours just 500 m apart.',
-      'Unique dual-ordinariate status: simultaneously under the Archdiocese of Gdańsk and the Polish Armed Forces Ordinariate.',
+  {
+    "id": "mater",
+    "name": "Military-Civilian Parish of the Mother of the Redeemer, Wrzeszcz",
+    "shortName": "Mater Redemptrix",
+    "cornerstoneYear": 1896,
+    "lat": 54.37494,
+    "lon": 18.60972,
+    "origin": "parish",
+    "events": [
+      {
+        "year": 1896,
+        "label": "A vicariate for Wrzeszcz",
+        "detail": "A new vicariate separated from Corpus Christi. It became independent two years later.",
+        "reference": "https://zabytek.pl/pl/obiekty/g-264754",
+        "type": "founded",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1899,
+        "type": "cornerstone",
+        "label": "Lutherkirche in Wrzeszcz",
+        "detail": "The Lutheran church was consecrated on 6 October. The Black Hussars stationed in Wrzeszcz were among those who worshipped here.",
+        "reference": "https://pomorskie.eu/interesujesz-sie-historia-kosciola-garnizonowego-we-wrzeszczu-mozesz-przyjsc-i-podzielic-sie-swoimi-wspomnieniami/",
+        "status": "sourced"
+      },
+      {
+        "year": 1945,
+        "type": "notable",
+        "label": "The end of the war",
+        "detail": "The building escaped major wartime damage. A Catholic community took it over after the war.",
+        "status": "sourced",
+        "reference": "https://zabytek.pl/pl/obiekty/g-264754",
+        "approx": false
+      },
+      {
+        "year": 1991,
+        "label": "Military parish",
+        "detail": "A personal parish for the military was established here.",
+        "reference": "https://zabytek.pl/pl/obiekty/g-264754",
+        "type": "denomination",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 2009,
+        "label": "A wider parish",
+        "detail": "The parish was reorganised to serve both military and civilian worshippers.",
+        "reference": "https://zabytek.pl/pl/obiekty/g-264754",
+        "type": "denomination",
+        "approx": false,
+        "status": "sourced"
+      }
     ],
-    relics:'Magnificent stained glass (1899) by Ferdinand Müller (Quedlinburg), funded by Empress Augusta Victoria — depicting scenes from Christ\'s life. Pulpit with carved symbols of the four Evangelists. Main altar with carved medallion busts of the Evangelists.',
-    parishioners1500:'Wrzeszcz (Langfuhr) was a small rural village in 1500, primarily German-speaking farmers on the outskirts of Gdańsk. No significant church existed here until the 19th century.',
-    tax1500:'Not applicable — the church was founded in 1899. Construction was financed by the German evangelical community of Wrzeszcz and partly by Empress Augusta Victoria.',
-    photoLinks:[
-      {label:'Gedanopedia (garrison church)', url:'https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_GARNIZONOWY_%C5%9AW._APOSTO%C5%81%C3%93W_PIOTRA_I_PAW%C5%81A'},
-      {label:'Strefa Historii article', url:'https://strefahistorii.pl/article/5756-poznaj-historie-kosciola-garnizonowego-we-wrzeszczu'},
-    ],
-    sources:[
-      {title:'Gedanopedia: Kościół Garnizonowy Apostołów Piotra i Pawła', url:'https://gdansk.gedanopedia.pl/gdansk/?title=KO%C5%9ACI%C3%93%C5%81_GARNIZONOWY_%C5%9AW._APOSTO%C5%81%C3%93W_PIOTRA_I_PAW%C5%81A'},
-      {title:'Strefa Historii: Garrison Church history', url:'https://strefahistorii.pl/article/5756-poznaj-historie-kosciola-garnizonowego-we-wrzeszczu'},
-      {title:'Gdańsk Strefa Prestiżu — tryptyk cz. II', url:'https://www.gdanskstrefa.com/kosciol-garnizonowy-tryptyk-cz-ii/'},
-      {title:'Wikipedia PL: Parafia cywilno-wojskowa Matki Odkupiciela', url:'https://pl.wikipedia.org/wiki/Parafia_cywilno-wojskowa_Matki_Odkupiciela_w_Gda%C5%84sku'},
-    ],
-    events:[
-      {year:1896, type:'founded',     label:'Wrzeszcz evangelical parish established',              detail:'Pastor Johannes Eduard Karl Lutze is appointed to lead the new evangelical parish in Wrzeszcz (Langfuhr) on 31 May 1896. The community secures land at ul. Sobótki 20 for a new garrison and parish church, with personal interest from Kaiser Wilhelm II and financial support from Empress Augusta Victoria.'},
-      {year:1899, type:'cornerstone', label:'"Lutherkirche" consecrated — tower 66 m per Kaiser\'s wish', detail:'The neo-Gothic red-brick "Lutherkirche", designed by Mecklenburg architect Gotthilf Ludwig Möckel, is consecrated on 6 October 1899. Kaiser Wilhelm II had personally insisted the clock tower reach at least 200 feet (66 m) so it would be visible from the sea. Empress Augusta Victoria funded magnificent stained glass by Ferdinand Müller\'s Quedlinburg workshop depicting scenes from Christ\'s life.'},
-      {year:1901, type:'notable',     label:'Black Hussars arrive — elite cavalry regiment stationed here', detail:'The Leib-Husaren Regiment Nr. 1 ("Black Hussars"), an elite Prussian cavalry unit commanded by August von Mackensen, is stationed in Wrzeszcz. The church becomes the regimental garrison chapel for this prestigious unit, reinforcing the church\'s dual parish-and-garrison character from the outset.'},
-      {year:1914, type:'tumult',      label:'Black Hussars mobilise for the Eastern Front',        detail:'On mobilisation in August 1914 the Black Hussars regiment departs Wrzeszcz for the Eastern Front. The church loses its primary military congregation, though it continues as a parish church for the local Protestant community throughout the war.'},
-      {year:1939, type:'tumult',      label:'Gdańsk incorporated into the Reich — wartime garrison use', detail:'Following the German invasion of Poland on 1 September 1939 and the annexation of Danzig, the church reverts fully to garrison use for Wehrmacht units stationed in Wrzeszcz/Langfuhr. The district suffers no damage in 1939 — Danzig was incorporated without fighting.'},
-      {year:1945, type:'notable',     label:'Church survives WWII intact — transferred to Polish Army', detail:'In March 1945 the Red Army captures Gdańsk in fierce street fighting. The German Protestant congregation flees with the retreating forces. The former "Lutherkirche" is one of the very few Gdańsk churches to survive the assault almost entirely intact. It is handed to the Polish Army for garrison use.'},
-      {year:1991, type:'denomination',label:'Catholic military parish of Saints Peter and Paul established', detail:'On 28 March 1991, following the collapse of communist rule, Bishop Sławoj Leszek Głódź (future Cardinal-Archbishop of Warsaw) establishes the Catholic military parish of Saints Peter and Paul at the garrison church — the first such post-communist military parish in Gdańsk.'},
-      {year:2009, type:'denomination',label:'Civilian-military parish of Matki Odkupiciela founded', detail:'On 1 July 2009 the Metropolitan Archbishop of Gdańsk separates the civilian-military parish of Matki Odkupiciela (Mother of the Redeemer, Mater Redemptoris) from the adjacent Sacred Heart parish. The church acquires unique dual-ordinariate status: simultaneously subject to the Archdiocese of Gdańsk and the Polish Armed Forces Ordinariate.'},
-    ],
-    denomBars:[{start:1899,end:1945,type:'lutheran'},{start:1945,end:2000,type:'catholic'}]
+    "denomBars": [
+      {
+        "start": 1899,
+        "end": 1945,
+        "type": "lutheran"
+      },
+      {
+        "start": 1945,
+        "end": 2000,
+        "type": "catholic"
+      }
+    ]
   },
-
-  // ── Pelplin Cathedral ─────────────────────────────────────────────────────
-  { id:'pelplin', name:"Cathedral Basilica of the Assumption, Pelplin", shortName:"Pelplin Cathedral",
-    height:63, capacity:8000, cornerstoneYear:1289,
-    lat:53.9283, lon:18.6947, origin:'monastic', status:'cathedral', order:'Cistercian (OCist)',
-    guardianship: { name: 'Diocese of Pelplin', since: 1992 },
-    guilds:['Duke Mestwin II of Gdańsk (Pomerelia)', 'Cistercian Order (OCist)'],
-    symbol:{emoji:'✝', desc:'Cistercian cross — white cross on black field, Order of Cîteaux', colors:'White on black field'},
-    organ:{has:true, year:1677, desc:'Baroque organ front (1677–1680) by Jan Jerzy Wulff of Gdańsk — described as one of the most beautiful in northern Europe; 42 voices, 3 keyboards. Reconstructed 2003.'},
-    facts:[
-      'One of the largest Gothic brick churches in Poland — 84 m long, 26 m nave vault',
-      'Contains the tallest wooden Baroque altar in Poland: 25 m high, built 1623–1640, with a painting by Herman Han',
-      'Houses one of only 48 surviving Gutenberg Bibles (c. 1452–1455), kept in the adjacent Diocesan Museum',
-      'The Gutenberg Bible was evacuated to Canada in 1939 aboard the liner MS Batory, returned in person by Fr. Liedtke in 1959',
-      'Suffragan diocese of the Archdiocese of Gdańsk since 1992',
-      'The final Gothic transept vaults (1557) were completed by master builder Antoni Schultes of Gdańsk',
+  {
+    "id": "pelplin",
+    "name": "Cathedral Basilica of the Assumption, Pelplin",
+    "shortName": "Pelplin Cathedral",
+    "cornerstoneYear": null,
+    "lat": 53.9283,
+    "lon": 18.6947,
+    "origin": "monastic",
+    "events": [
+      {
+        "year": 1258,
+        "type": "notable",
+        "label": "The community begins at Pogódki",
+        "detail": "Duke Sambor II settled monks from Doberan at Pogódki near Skarszewy. They moved to Pelplin eighteen years later.",
+        "status": "sourced",
+        "reference": "https://zabytek.pl/pl/obiekty/pelplin-bazylika-klasztorna-obecnie-katedralna-pw-najswietszej"
+      },
+      {
+        "year": 1274,
+        "type": "notable",
+        "label": "A charter for the Cistercians",
+        "detail": "Mestwin II granted the settlement to the Cistercians in a document issued in Świecie.",
+        "status": "sourced",
+        "reference": "https://pelplin.pl/wiadomosci/83682/rok-2024--rokiem-750-lecia-nadania-pelplina-cystersom.pdf#page=1",
+        "approx": false
+      },
+      {
+        "year": 1276,
+        "type": "founded",
+        "label": "The monks settle in Pelplin",
+        "detail": "Abbot Werner led the Cistercians to Pelplin in the autumn of 1276.",
+        "reference": "https://www.parafia-pelplin.pl/parafia/historia",
+        "status": "sourced"
+      },
+      {
+        "year": 1350,
+        "type": "notable",
+        "label": "Building the abbey church",
+        "detail": "The national heritage register favours the second quarter of the 14th century. Other scholars place the start earlier or later in that century.",
+        "status": "estimated",
+        "reference": "https://zabytek.pl/pl/obiekty/pelplin-bazylika-klasztorna-obecnie-katedralna-pw-najswietszej",
+        "qualifier": "1325–"
+      },
+      {
+        "year": 1433,
+        "type": "notable",
+        "label": "A Hussite raid",
+        "detail": "The raid badly damaged both the church and the monastery.",
+        "status": "sourced",
+        "reference": "https://zabytek.pl/pl/obiekty/pelplin-bazylika-klasztorna-obecnie-katedralna-pw-najswietszej"
+      },
+      {
+        "year": 1476,
+        "type": "notable",
+        "label": "Church and high altar consecrated",
+        "detail": "The church and its high altar were consecrated while work on the building continued. The side aisles received roofs around 1500.",
+        "status": "sourced",
+        "reference": "https://bazylika-pelplin.pl/o-bazylice"
+      },
+      {
+        "year": 1557,
+        "label": "Vaulting completed",
+        "detail": "Antoni Schultes of Gdańsk finished work on the vaults.",
+        "reference": "https://www.parafia-pelplin.pl/parafia/historia",
+        "type": "expansion",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1640,
+        "type": "notable",
+        "label": "A monumental high altar",
+        "detail": "The high altar, about 25 metres tall, was built between 1623 and 1640.",
+        "status": "sourced",
+        "reference": "https://www.parafiastanboni.swi.pl/index.php/aktualnosci/1500-gaz-31-kociewie-cz-7",
+        "qualifier": "1623–"
+      },
+      {
+        "year": 1677,
+        "type": "notable",
+        "label": "A Baroque organ for the abbey",
+        "detail": "Jan Jerzy Wulff of Orneta built the organ between 1677 and 1679. Daniel Nitrowski of Gdańsk may have worked with him.",
+        "status": "sourced",
+        "reference": "https://pelplin.org.pl/index.php?a=150&b=1&c=1"
+      },
+      {
+        "year": 1772,
+        "type": "notable",
+        "label": "Pelplin comes under Prussian rule",
+        "detail": "After the First Partition of Poland, Prussia began gradually winding down the abbey.",
+        "status": "sourced",
+        "reference": "https://zabytek.pl/pl/obiekty/pelplin-bazylika-klasztorna-obecnie-katedralna-pw-najswietszej"
+      },
+      {
+        "year": 1823,
+        "type": "notable",
+        "label": "The abbey closes",
+        "detail": "Prussian authorities dissolved the Cistercian abbey. The church gained a new role the following year.",
+        "status": "sourced",
+        "reference": "https://zabytek.pl/pl/obiekty/pelplin-bazylika-klasztorna-obecnie-katedralna-pw-najswietszej"
+      },
+      {
+        "year": 1824,
+        "label": "A cathedral for the diocese",
+        "detail": "The former Cistercian church became a cathedral in August.",
+        "reference": "https://www.parafia-pelplin.pl/parafia/historia",
+        "type": "denomination",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1939,
+        "type": "notable",
+        "label": "The Gutenberg Bible leaves Pelplin",
+        "detail": "In August the Bible was moved to Warsaw. It travelled via Paris and London to Canada in 1940.",
+        "status": "sourced",
+        "reference": "https://bibliagutenberga.diecezja-pelplin.pl/biblia-gutenberga/historia/"
+      },
+      {
+        "year": 1959,
+        "type": "notable",
+        "label": "The Bible comes home",
+        "detail": "After years in a bank vault in Ottawa, the two volumes returned to Pelplin on 25 February.",
+        "status": "sourced",
+        "reference": "https://bibliagutenberga.diecezja-pelplin.pl/biblia-gutenberga/historia/"
+      },
+      {
+        "year": 1965,
+        "label": "Minor basilica",
+        "detail": "Paul VI granted the title on 18 January.",
+        "reference": "https://www.parafia-pelplin.pl/parafia/historia",
+        "type": "notable",
+        "approx": false,
+        "status": "sourced"
+      },
+      {
+        "year": 1992,
+        "type": "notable",
+        "label": "A new diocese",
+        "detail": "Pelplin became the seat of the newly formed Diocese of Pelplin.",
+        "status": "sourced",
+        "reference": "https://zabytek.pl/pl/obiekty/pelplin-bazylika-klasztorna-obecnie-katedralna-pw-najswietszej"
+      }
     ],
-    relics:'Reliquaries in the main altar: Saints Paul, Maurice, George, Barbara, Blaise and 40 martyrs (opened annually on 1 November). Relic of Saint John Paul II. 15th-century Gothic choir stalls — 42 carved oak seats. Historic 17th-century tread-wheel crane in the attic, one of the oldest in Europe.',
-    parishioners1500:'Cistercian monastic community and their lay dependants. The abbey served Pomeranian nobility and surrounding villages as a major religious and cultural centre, operating independently of Gdańsk\'s urban parish network.',
-    tax1500:'Extensive landed estates granted by the Pomeranian dukes. Revenue from agricultural rents, mill tolls, and fishing rights across Pomeranian holdings — far exceeding any urban parish in Gdańsk.',
-    photoLinks:[
-      {label:'Wikipedia', url:'https://en.wikipedia.org/wiki/Cathedral_Basilica_of_the_Assumption,_Pelplin'},
-      {label:'Official website', url:'https://bazylika-pelplin.pl/en/history'},
-    ],
-    sources:[
-      {title:'Wikipedia: Cathedral Basilica of the Assumption, Pelplin', url:'https://en.wikipedia.org/wiki/Cathedral_Basilica_of_the_Assumption,_Pelplin'},
-      {title:'Cathedral Basilica — Official History', url:'https://bazylika-pelplin.pl/en/history'},
-      {title:'Medieval Heritage EU — Pelplin Cistercian Abbey', url:'https://medievalheritage.eu/en/main-page/heritage/poland/pelplin-cistercian-abbey/'},
-      {title:'Roman Catholic Diocese of Pelplin', url:'https://en.wikipedia.org/wiki/Roman_Catholic_Diocese_of_Pelplin'},
-    ],
-    events:[
-      {year:1258, type:'founded',     label:'Cistercians arrive in Pomerania',                 detail:'Duke Sambor II of Pomerelia invited Cistercian monks from Bad Doberan (Mecklenburg) to settle in the region. The community initially settled at Pogódki, near Kościerzyna, before finding their permanent home.'},
-      {year:1274, type:'notable',     label:'Duke Mestwin II of Gdańsk grants Pelplin lands',   detail:'Duke Mestwin II of Gdańsk (Pomerelia) — the same ruler who shaped medieval Gdańsk — granted the village of Pelplin and surrounding marshland to the Cistercians. He is the direct founder patron of what would become the cathedral.'},
-      {year:1276, type:'founded',     label:'Cistercians permanently settle at Pelplin',        detail:'Under Abbot Werner, the community relocated from Pogódki to the new Pelplin site and began draining the Wierzyca marshes. The monastery\'s permanent foundation marks the start of 547 years of Cistercian presence.'},
-      {year:1289, type:'cornerstone', label:'Gothic cathedral construction begins',              detail:'Construction of the great Gothic brick cathedral commences. The project would span nearly three centuries, producing one of the largest brick Gothic churches in Poland — comparable in ambition to St. Mary\'s Basilica in Gdańsk.'},
-      {year:1399, type:'tumult',      label:'Vault collapse during construction',               detail:'A section of vaults collapsed during the ongoing construction — a significant setback requiring major structural repair before work could continue.'},
-      {year:1433, type:'tumult',      label:'Hussite raiders plunder the monastery',            detail:'Hussite forces invaded the region and plundered the abbey, damaging buildings and looting church property. One of several violent interruptions to the long construction programme.'},
-      {year:1476, type:'notable',     label:'Cathedral consecrated under Abbot Sanderus',       detail:'After nearly 200 years of construction, the main body and high altar were officially consecrated — the primary consecration of the cathedral. Side naves and finishing work continued for another 80 years.'},
-      {year:1557, type:'expansion',   label:'Final Gothic vaults completed — by a Gdańsk master', detail:'Master builder Antoni Schultes of Gdańsk completed the transept vaults — the last Gothic structural element. Pelplin and Gdańsk\'s churches were connected through the same craftsmen. In the same year Gdańsk\'s parish churches formally converted to Lutheranism; Pelplin remained Catholic throughout.'},
-      {year:1640, type:'notable',     label:'25-metre Baroque main altar completed',            detail:'The monumental Baroque altar (begun 1623) was completed. At 25 metres tall, it is the largest wooden gilded Baroque altar in Poland. The central painting "Coronation of the Virgin" is by Herman Han (Hahn). Together with the 22 side altars, it transformed the Gothic interior into a Baroque showcase.'},
-      {year:1677, type:'notable',     label:'Baroque organ built by Gdańsk master Wulff',       detail:'Jan Jerzy Wulff, organ builder from Gdańsk, completed the magnificent Baroque organ front — described as one of the most beautiful in northern Europe. 42 voices, 3 keyboards. Another direct artistic link between Pelplin and Gdańsk\'s craft traditions.'},
-      {year:1772, type:'tumult',      label:'First Partition — monastery under Prussian rule',  detail:'Pelplin fell under Prussian administration after the First Partition of Poland. The monastery\'s independence and extensive estates came under growing Prussian pressure over the following decades.'},
-      {year:1823, type:'denomination',label:'Cistercian abbey dissolved by Prussian decree',   detail:'By royal Prussian decree of 5 March 1823, the Cistercian abbey was formally suppressed. After 547 years, monastic life at Pelplin ended. The church buildings passed to diocesan administration.'},
-      {year:1824, type:'denomination',label:'Becomes Cathedral of Diocese of Chełmno',         detail:'On 3 August 1824 the Bishop of Chełmno officially settled in Pelplin, transforming the former abbey church into a diocesan cathedral. A new chapter as a seat of episcopal power began.'},
-      {year:1939, type:'notable',     label:'Gutenberg Bible evacuated before Nazi invasion',   detail:'Fr. Antoni Liedtke evacuated the cathedral\'s priceless Gutenberg Bible (one of only 48 surviving copies, printed 1452–1455) by ship — via Romania, Paris, London — to the Bank of Montreal in Ottawa, Canada, aboard the liner MS Batory. Days later Nazi forces occupied Pelplin and murdered nearly the entire diocesan clergy.'},
-      {year:1959, type:'notable',     label:'Gutenberg Bible returned to Pelplin',              detail:'Fr. Liedtke personally returned the Gutenberg Bible to Poland in the same leather bag used to evacuate it 20 years earlier. It is now displayed in the Diocesan Museum adjacent to the cathedral.'},
-      {year:1965, type:'notable',     label:'Designated Basilica Minor by Pope Paul VI',        detail:'On 18 January 1965 Pope Paul VI elevated the cathedral to the rank of Basilica Minor — a papal honour recognising its historical, artistic, and spiritual importance.'},
-      {year:1992, type:'denomination',label:'Diocese of Pelplin established under Gdańsk archdiocese', detail:'On 25 March 1992 Pope John Paul II reorganised Polish church territories. The Diocese of Chełmno became the Diocese of Pelplin — with Pelplin as named seat. Crucially, it was placed as a suffragan of the Archdiocese of Gdańsk, making Pelplin ecclesiastically subordinate to Gdańsk for the first time.'},
-    ],
-    denomBars:[{start:1258,end:2000,type:'catholic'}]
-  },
-];
-
-// Heraldic shield SVG art keyed by church id
-export const shieldSVGs = {
-  stmary: `<svg viewBox="0 0 80 96" width="80" height="96"><defs><clipPath id="sh"><path d="M5,2 h70 v55 q0,30-35,37 q-35,-7-35,-37z"/></clipPath></defs><path d="M5,2 h70 v55 q0,30-35,37 q-35,-7-35,-37z" fill="#1a3a6a" stroke="#8a6d20" stroke-width="2"/><g clip-path="url(#sh)"><text x="40" y="52" font-family="serif" font-size="42" font-weight="bold" fill="#c9a832" text-anchor="middle">M</text><path d="M25,12 L40,4 L55,12" stroke="#c9a832" stroke-width="2" fill="none"/><circle cx="40" cy="8" r="3" fill="#c9a832"/><rect x="33" y="3" width="14" height="4" rx="2" fill="#c9a832" opacity="0.6"/></g></svg>`,
-  stcatherine: `<svg viewBox="0 0 80 96" width="80" height="96"><path d="M5,2 h70 v55 q0,30-35,37 q-35,-7-35,-37z" fill="#2a2020" stroke="#8a6d20" stroke-width="2"/><circle cx="40" cy="42" r="22" fill="none" stroke="#c9a832" stroke-width="2.5"/><line x1="40" y1="20" x2="40" y2="64" stroke="#c9a832" stroke-width="2"/><line x1="18" y1="42" x2="62" y2="42" stroke="#c9a832" stroke-width="2"/><line x1="24" y1="26" x2="56" y2="58" stroke="#c9a832" stroke-width="1.5"/><line x1="56" y1="26" x2="24" y2="58" stroke="#c9a832" stroke-width="1.5"/><g transform="translate(40,42)"><circle r="4" fill="#c9a832"/></g></svg>`,
-  stnicolaus: `<svg viewBox="0 0 80 96" width="80" height="96"><path d="M5,2 h70 v55 q0,30-35,37 q-35,-7-35,-37z" fill="#1a3a6a" stroke="#8a6d20" stroke-width="2"/><circle cx="28" cy="28" r="7" fill="#c9a832"/><circle cx="52" cy="28" r="7" fill="#c9a832"/><circle cx="40" cy="42" r="7" fill="#c9a832"/><path d="M30,58 Q40,72 50,58" stroke="#8a8478" stroke-width="3" fill="none"/><line x1="40" y1="58" x2="40" y2="72" stroke="#8a8478" stroke-width="2"/><line x1="35" y1="65" x2="45" y2="65" stroke="#8a8478" stroke-width="1.5"/></svg>`,
-  stpeterpaul: `<svg viewBox="0 0 80 96" width="80" height="96"><path d="M5,2 h70 v55 q0,30-35,37 q-35,-7-35,-37z" fill="#6a1a1a" stroke="#8a6d20" stroke-width="2"/><path d="M28,22 Q22,30 28,38 M28,22 Q22,18 20,22 M28,38 Q22,42 20,38" stroke="#c9a832" stroke-width="2" fill="none"/><path d="M38,22 Q44,30 38,38 M38,22 Q44,18 46,22 M38,38 Q44,42 46,38" stroke="#aaa" stroke-width="2" fill="none"/><line x1="33" y1="15" x2="33" y2="45" stroke="#c9a832" stroke-width="1.5"/><line x1="55" y1="18" x2="55" y2="68" stroke="#8a8478" stroke-width="2.5"/><line x1="48" y1="24" x2="62" y2="24" stroke="#8a8478" stroke-width="2"/></svg>`,
-  sttrinity: `<svg viewBox="0 0 80 96" width="80" height="96"><path d="M5,2 h70 v55 q0,30-35,37 q-35,-7-35,-37z" fill="#3a2518" stroke="#8a6d20" stroke-width="2"/><path d="M40,15 L62,58 L18,58 Z" fill="none" stroke="#c9a832" stroke-width="2.5"/><circle cx="40" cy="38" r="10" fill="none" stroke="#c9a832" stroke-width="1.5" opacity="0.5"/><text x="40" y="75" font-family="serif" font-size="14" fill="#c9a832" text-anchor="middle" opacity="0.7">τ</text></svg>`,
-  stbrigid: `<svg viewBox="0 0 80 96" width="80" height="96"><path d="M5,2 h70 v55 q0,30-35,37 q-35,-7-35,-37z" fill="#4a4a50" stroke="#8a6d20" stroke-width="2"/><line x1="40" y1="12" x2="40" y2="72" stroke="#eee" stroke-width="4"/><line x1="18" y1="38" x2="62" y2="38" stroke="#eee" stroke-width="4"/><circle cx="40" cy="38" r="4" fill="#c03030"/><circle cx="40" cy="18" r="3" fill="#c03030"/><circle cx="40" cy="58" r="3" fill="#c03030"/><circle cx="24" cy="38" r="3" fill="#c03030"/><circle cx="56" cy="38" r="3" fill="#c03030"/></svg>`,
-  stjohn: `<svg viewBox="0 0 80 96" width="80" height="96"><path d="M5,2 h70 v55 q0,30-35,37 q-35,-7-35,-37z" fill="#1a3a6a" stroke="#8a6d20" stroke-width="2"/><ellipse cx="35" cy="42" rx="14" ry="12" fill="#eee" opacity="0.9"/><circle cx="33" cy="40" r="2" fill="#333"/><path d="M28,48 Q35,52 42,48" stroke="#333" stroke-width="1" fill="none"/><line x1="50" y1="18" x2="50" y2="55" stroke="#8a8478" stroke-width="2"/><rect x="46" y="15" width="14" height="10" fill="#c03030" rx="1"/><line x1="50" y1="15" x2="50" y2="25" stroke="#eee" stroke-width="1"/><line x1="46" y1="20" x2="60" y2="20" stroke="#eee" stroke-width="1"/></svg>`,
-  stbartholomew: `<svg viewBox="0 0 80 96" width="80" height="96"><path d="M5,2 h70 v55 q0,30-35,37 q-35,-7-35,-37z" fill="#4a1a1a" stroke="#8a6d20" stroke-width="2"/><path d="M35,18 Q32,42 35,65 L40,62 Q43,42 40,22 Z" fill="#aaa" stroke="#ddd" stroke-width="1"/><line x1="37" y1="18" x2="37" y2="65" stroke="#ddd" stroke-width="0.5"/></svg>`,
-  stbarbara: `<svg viewBox="0 0 80 96" width="80" height="96"><path d="M5,2 h70 v55 q0,30-35,37 q-35,-7-35,-37z" fill="#1a3a6a" stroke="#8a6d20" stroke-width="2"/><rect x="28" y="22" width="24" height="42" fill="#aaa" stroke="#ddd" stroke-width="1.5" rx="1"/><rect x="32" y="26" width="5" height="7" fill="#1a3a6a"/><rect x="43" y="26" width="5" height="7" fill="#1a3a6a"/><rect x="37" y="38" width="5" height="7" fill="#1a3a6a"/><path d="M26,22 L40,12 L54,22" fill="#8a5a20" stroke="#aaa" stroke-width="1"/></svg>`,
-  stelizabeth: `<svg viewBox="0 0 80 96" width="80" height="96"><path d="M5,2 h70 v55 q0,30-35,37 q-35,-7-35,-37z" fill="#eee" stroke="#8a6d20" stroke-width="2"/><circle cx="32" cy="32" r="8" fill="#c03030" opacity="0.8"/><circle cx="48" cy="32" r="8" fill="#c03030" opacity="0.8"/><circle cx="40" cy="48" r="8" fill="#c03030" opacity="0.8"/><path d="M32,32 Q28,26 32,20" stroke="#2a6a48" stroke-width="1.5" fill="none"/><path d="M48,32 Q52,26 48,20" stroke="#2a6a48" stroke-width="1.5" fill="none"/><path d="M40,48 Q36,42 40,36" stroke="#2a6a48" stroke-width="1.5" fill="none"/></svg>`,
-  stcorpus: `<svg viewBox="0 0 80 96" width="80" height="96"><path d="M5,2 h70 v55 q0,30-35,37 q-35,-7-35,-37z" fill="#6a1a2a" stroke="#c9a832" stroke-width="2"/><circle cx="40" cy="35" r="12" fill="none" stroke="#c9a832" stroke-width="2"/><line x1="40" y1="23" x2="40" y2="47" stroke="#c9a832" stroke-width="1.5"/><line x1="28" y1="35" x2="52" y2="35" stroke="#c9a832" stroke-width="1.5"/><path d="M34,55 L40,50 L46,55 L40,72 Z" fill="#c9a832" opacity="0.6"/><path d="M26,18 Q22,15 26,12 Q30,15 26,18" fill="#eee" opacity="0.5"/><path d="M54,18 Q50,15 54,12 Q58,15 54,18" fill="#eee" opacity="0.5"/></svg>`,
-  stjoseph: `<svg viewBox="0 0 80 96" width="80" height="96"><path d="M5,2 h70 v55 q0,30-35,37 q-35,-7-35,-37z" fill="#c9a832" stroke="#8a6d20" stroke-width="2"/><path d="M35,20 Q33,35 35,55" stroke="#2a6a48" stroke-width="2" fill="none"/><path d="M35,35 Q30,30 28,35 Q30,40 35,35" fill="#eee"/><path d="M35,25 Q30,20 28,25 Q30,30 35,25" fill="#eee"/><line x1="48" y1="18" x2="48" y2="65" stroke="#5a3a1a" stroke-width="3"/><path d="M45,25 Q48,20 51,25" stroke="#2a6a48" stroke-width="1.5" fill="none"/></svg>`,
-  oliwa: `<svg viewBox="0 0 80 96" width="80" height="96"><path d="M5,2 h70 v55 q0,30-35,37 q-35,-7-35,-37z" fill="#1a3a6a" stroke="#8a6d20" stroke-width="2"/><line x1="40" y1="12" x2="40" y2="48" stroke="#eee" stroke-width="3"/><line x1="24" y1="28" x2="56" y2="28" stroke="#eee" stroke-width="3"/><rect x="30" y="52" width="4" height="18" fill="#c9a832" rx="1"/><rect x="38" y="48" width="4" height="22" fill="#c9a832" rx="1"/><rect x="46" y="52" width="4" height="18" fill="#c9a832" rx="1"/><rect x="34" y="55" width="4" height="15" fill="#c9a832" rx="1" opacity="0.7"/><rect x="42" y="55" width="4" height="15" fill="#c9a832" rx="1" opacity="0.7"/></svg>`,
-  immaculate: `<svg viewBox="0 0 80 96" width="80" height="96"><path d="M5,2 h70 v55 q0,30-35,37 q-35,-7-35,-37z" fill="#eee" stroke="#8a6d20" stroke-width="2"/><path d="M30,28 Q40,18 50,28 Q48,42 40,52 Q32,42 30,28" fill="#2a5aaa" opacity="0.7"/><circle cx="40" cy="22" r="5" fill="#c9a832"/><path d="M32,60 Q40,55 48,60" stroke="#c9a832" stroke-width="1.5" fill="none"/></svg>`,
-  royalchapel: `<svg viewBox="0 0 80 96" width="80" height="96"><path d="M5,2 h70 v55 q0,30-35,37 q-35,-7-35,-37z" fill="#8a1a1a" stroke="#c9a832" stroke-width="2"/><path d="M30,25 Q40,15 50,25 L50,55 Q40,62 30,55 Z" fill="#eee"/><path d="M36,35 Q40,30 44,35 L44,48 Q40,52 36,48 Z" fill="#8a1a1a" opacity="0.6"/><path d="M28,18 L40,8 L52,18" stroke="#c9a832" stroke-width="2" fill="none"/><circle cx="40" cy="10" r="2.5" fill="#c9a832"/></svg>`,
-  stjames:  `<svg viewBox="0 0 80 96" width="80" height="96"><path d="M5,2 h70 v55 q0,30-35,37 q-35,-7-35,-37z" fill="#1a3a6a" stroke="#8a6d20" stroke-width="2"/><path d="M40,25 Q20,38 25,55 Q32,62 40,58 Q48,62 55,55 Q60,38 40,25Z" fill="#c9a832" stroke="#8a6d20" stroke-width="1"/><line x1="40" y1="25" x2="40" y2="58" stroke="#8a6d20" stroke-width="1"/><path d="M25,42 Q40,35 55,42" stroke="#8a6d20" stroke-width="0.8" fill="none"/><path d="M27,50 Q40,44 53,50" stroke="#8a6d20" stroke-width="0.8" fill="none"/></svg>`,
-  sacredheart:`<svg viewBox="0 0 80 96" width="80" height="96"><path d="M5,2 h70 v55 q0,30-35,37 q-35,-7-35,-37z" fill="#6a1a1a" stroke="#c9a832" stroke-width="2"/><path d="M40,58 Q22,44 22,32 a10,10 0 0,1 18,-6 a10,10 0 0,1 18,6 Q58,44 40,58z" fill="#c9a832"/><path d="M40,20 Q36,16 40,12 Q44,16 40,20" stroke="#eee" stroke-width="1.5" fill="none"/><path d="M34,14 Q30,10 34,6 Q38,10 34,14" stroke="#eee" stroke-width="1.2" fill="none"/><path d="M46,14 Q42,10 46,6 Q50,10 46,14" stroke="#eee" stroke-width="1.2" fill="none"/><line x1="40" y1="28" x2="40" y2="65" stroke="#c9a832" stroke-width="1" opacity="0.5"/></svg>`,
-  mater:    `<svg viewBox="0 0 80 96" width="80" height="96"><path d="M5,2 h70 v55 q0,30-35,37 q-35,-7-35,-37z" fill="#1a2844" stroke="#c9a832" stroke-width="2"/><path d="M22,26 L27,14 L40,20 L53,14 L58,26 L58,30 L22,30 Z" fill="#c9a832"/><text x="40" y="62" font-family="serif" font-size="34" font-weight="bold" fill="#c9a832" text-anchor="middle">M</text><line x1="40" y1="64" x2="40" y2="74" stroke="#c9a832" stroke-width="2.5"/><line x1="34" y1="69" x2="46" y2="69" stroke="#c9a832" stroke-width="2.5"/></svg>`,
-  pelplin:  `<svg viewBox="0 0 80 96" width="80" height="96"><path d="M5,2 h70 v55 q0,30-35,37 q-35,-7-35,-37z" fill="#1a1a1a" stroke="#8a6d20" stroke-width="2"/><line x1="40" y1="10" x2="40" y2="70" stroke="#eee" stroke-width="9"/><line x1="17" y1="34" x2="63" y2="34" stroke="#eee" stroke-width="9"/><path d="M28,52 Q40,68 52,52" stroke="#c9a832" stroke-width="2" fill="none" opacity="0.8"/></svg>`
-};
+    "denomBars": [
+      {
+        "start": 1276,
+        "end": 2000,
+        "type": "catholic"
+      }
+    ]
+  }
+]

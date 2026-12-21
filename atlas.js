@@ -1,0 +1,86 @@
+import {figure} from './photos.js'
+import {aliases,cited,compare,search} from './catalogue.js'
+let query='',origin=''
+import {overview,reviewed} from './snapshot.js'
+import {mountMap} from './geography.js'
+let map
+function loadMap(){
+ if(window.L||document.getElementById('map-lib'))return
+ const base='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.'
+ const css=document.createElement('link')
+ css.rel='stylesheet'
+ css.href=base+'css'
+ const script=document.createElement('script')
+ script.id='map-lib'
+ script.src=base+'js'
+ script.onload=()=>{if(v==='Map'&&window.L&&!map)render()}
+ document.head.append(css,script)
+}
+import {sites,byId,use,eras,era,stories} from './model.js'
+const main=document.querySelector('main'),nav=document.querySelector('nav')
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+let y,v,id
+const link=(page,title=page,year=y,key='',style='')=>`<a class="${style}" href="#${page}/${year}/${key}">${title}</a>`
+const profile=c=>link('Church',esc(c.shortName),y,c.id)
+const rows=list=>list.map(c=>`<div class=row><span>${profile(c)}</span>${c.regional?'Regional · ':''}${esc(use(c,y))}</div>`).join('')||'<p>No matching entries.</p>'
+function render(){
+ map?.remove();map=null
+ let [page,year,key]=location.hash.slice(1).split('/')
+ y=Math.max(1150,Math.min(2005,Math.round(Number(year)||1600)))
+ v=page||'Home';id=key?.replace(/[^a-z0-9,-]/gi,'')
+ const c=byId.get(id),active=sites.filter(s=>!s.regional&&s.first<=y),e=era(y)
+ nav.innerHTML=['Home','Churches','Eras','Map','Timeline','Stories'].map(p=>link(p,p,y,p==='Map'&&c?c.id:'').replace('class=""',p===v?'aria-current="page"':'')).join('')
+ const pair=(id||'').split(',')
+ const left=byId.get(pair[0])||byId.get('stmary'),right=byId.get(pair[1])||byId.get(left.id==='royalchapel'?'stjohn':'royalchapel')
+ const panel=`<section class=panel><div><small>Gdańsk in</small><h1>${y}</h1><input aria-label="Select year" type=range min=1150 max=2005 value="${y}"></div><div><h2>${e[1]}</h2><p>${e[2]}</p>${link('Map','Explore locations →')} &nbsp; ${link('Eras','All periods')} ${v!=='Home'?link('Home','City overview'):''}</div></section>`
+ const title=t=>'<small>Gdańsk · '+y+'</small><h1>'+t+'</h1>'
+ const tiles=stories.map(([name,date,body,keys],i)=>link('Story','<small>'+date+'</small><span></span>'+name+'<span>'+body.split(/(?<=[.?]) (?![A-Z][a-z]+’)/)[0]+'</span>',date,i,'tile')).join('')
+ let html=''
+ if(v==='Home')html=`<div class=hero><small>An illustrated history · 1150–2005</small><h1>Gdańsk through its churches</h1><p>Trace the city’s changing faiths, fortunes and communities through ${sites.length-1} churches and one regional abbey.</p><img src="assets/images/gdansk-panorama.png" width="1123" height="202" alt="Engraved panorama of Danzig"></div>${panel}${overview(y,profile)}<h2>Stories from the city</h2><div class=grid>${tiles}</div>`
+ else if(v==='Compare')html=title('Compare churches')+panel+'<p>Affiliations are provisional. Each dated entry links to its evidence.</p>'+compare(left,right,y)
+ else if(v==='Churches')html=title('Church directory')+link('Compare','Compare two churches →')+'<div class=tools><input placeholder="Name, year, event or story" aria-label="Search"><select aria-label="Origin"><option value="">All origins</option><option>parish</option><option>hospital</option><option>monastic</option></select></div><section id=results></section>'
+ else if(v==='Church'&&c)html=`<article>${link('Churches','← Directory')}<h1>${esc(c.name)}</h1><p class=alias>${aliases[c.id]}</p>${figure(c)}<small>${c.regional?'Region · Pelplin':'Gdańsk'} · ${c.origin}</small><p>${esc(c.events.find(a=>a.reference)?.detail||'')}</p><div class=tools>${link('Map','Locate on map',y,c.id,'btn')}${link('Compare','Compare churches',y,c.id,'btn')}</div><h2>Affiliation estimates</h2>${c.denomBars.map(b=>link('Church',b.start+'–'+b.end+' · '+b.type.replaceAll('_',' ')+(b.rite?' · '+b.rite:''),b.start,c.id)).join('<br>')}<p>Selected year ${y} · ${use(c,y)}</p><h2>Chronology</h2>${cited(c).length} records with sources.${cited(c).map(a=>`<details><summary><b>${a.qualifier||(a.approx?"c. ":"")}${a.year}</b>${esc(a.label||a.type)}<em>${a.status==='disputed'?'Sources differ':a.status==='estimated'?'Approximate':'Source'}</em></summary><p>${esc(a.detail)}</p>${a.reference?'<a href="'+a.reference+'">View source ↗</a> · ':''}${a.alternative?'<a href="'+a.alternative+'">Compare source ↗</a> · ':''}${link('Map','Explore this year' ,Math.floor(a.year),c.id)}</details>`).join('')}<h2>Related stories</h2>${stories.map(([t,date,body,keys],i)=>keys.includes(c.id)?'<p>'+link('Story',t,date,i)+'</p>':'').join('')||link('Stories','Browse the collection')}<h2>Further reading</h2>${[...new Set(cited(c).map(e=>e.reference))].map(u=>'<p><a href="'+esc(u)+'">'+new URL(u).hostname+' ↗</a></p>').join('')}<h2>Also of ${c.origin} origin</h2>${rows(sites.filter(s=>s!==c&&s.origin===c.origin))}</article>`
+ else if(v==='Eras')html=title('Historical periods')+eras.map(([date,name,body])=>`<div class=row><b>${date}</b><span>${link('Home',name,date)}<br>${body}</span>${link('Map','Map →',date)}</div>`).join('')
+ else if(v==='Stories')html=title('Stories & connections')+'<div class=grid>'+tiles+'</div>'
+ else if(v==='Story'&&stories[+id]){let [name,date,body,keys]=stories[+id];html=title(name)+'<article><p>'+body+'</p>'+rows(keys.map(k=>byId.get(k)))+'</article>'+panel}
+ else if(v==='Timeline')html=title('Compare affiliations')+link('Compare','Side by side →')+panel+'<p>1150–2005 · Red indicates Catholic, blue Lutheran, ochre Calvinist, green other. The split band at St Mary’s records shared worship. Gaps indicate missing coverage. Labels show the selected year.</p>'+sites.map(s=>`<div class=row><span>${profile(s)}</span>${use(s,y)}</div><div class=bar style="--date:${100*(y-1150)/855}%">${s.denomBars.map(b=>`<span data-u="${b.type}" title="${b.type} ${b.start}–${b.end}" style="${s.id==='stmary'&&b.type==='lutheran'?'height:50%;top:5px;':''}left:${100*(b.start-1150)/856}%;width:${100*(b.end-b.start+1)/856}%"></span>`).join('')}</div>`).join('')
+ else if(v==='Map'){
+ const core=active.filter(s=>s.lat<54.37),outer=active.filter(s=>!core.includes(s))
+ html=title('Sacred geography')+panel+(c?'<p>'+profile(c)+' · '+linkOSM(c)+'</p>':'')+'<h2>Locations today</h2><p>Markers use modern locations and estimated historical affiliations. Street links below work independently of the map.</p><div id=street></div><p class=key><span>Catholic</span><span>Lutheran</span><span>Other or shared</span><span>Unknown</span></p><p class=schematic>Central Gdańsk · north up · schematic locations from the collection. Numbers correspond to the list.</p><div class=map>'+core.map((s,i)=>`<a data-u="${use(s,y)}" title="${esc(s.name)}" aria-label="${esc(s.name)}" href="#Church/${y}/${s.id}" style="left:${(s.lon-18.643)*4400}%;top:${(54.360-s.lat)*4800}%">${i+1}</a>`).join('')+'</div>'+core.map((s,i)=>'<div class=row><b>'+ (i+1)+'</b><span>'+profile(s)+'</span>'+use(s,y)+' · '+linkOSM(s)+'</div>').join('')+'<h2>Beyond the centre</h2>'+rows(outer)
+ }else html=title('Sources & methodology')+`<article>City chronology follows the <a href="https://ome-lexikon.uni-oldenburg.de/en/places/danzig-gdansk">University of Oldenburg’s historical lexicon</a>. Church records, illustrations and numerical series come from <a href="https://github.com/vdovic/claude-code-gdansk-experiment">Pavlo Vdovych’s original collection</a>. Individual claims remain provisional. Dates on the schematic indicate the earliest recorded affiliation or cornerstone, not confirmed continuous use. Overlapping dates may indicate shared worship or a transition within a year. The earlier wooden church attributed to 1243 remains unverified and is excluded from the St Mary’s timeline. Dates given as ranges indicate the period covered by the source.</article>`
+ if(v==='Sources')html+='<p>Polish and German search aliases include translations. Affiliation bands are working estimates. Only entries linked to a source appear in profile chronologies. A citation identifies the source used. Where accounts disagree, compare the linked accounts.</p>'+'<h2>'+reviewed.length+' cited records</h2>'+reviewed.map(a=>`<div class=entry><b>${a.qualifier||(a.approx?'c. ':'')}${a.year}</b><div>${link('Church',esc(a.site.shortName),a.year,a.site.id)} · ${esc(a.label)}<br><a href="${a.reference}">${new URL(a.reference).hostname} ↗</a></div></div>`).join('')
+ main.innerHTML=html
+ for(const img of main.querySelectorAll?.('figure img')||[]){
+   img.onerror=()=>{img.hidden=true;img.closest('figure').classList.add('unavailable')}
+   if(img.complete&&!img.naturalWidth)img.onerror()
+ }
+ if(typeof document.getElementById==='function'){
+ document.getElementById('brand').href='#Home/'+y
+ document.getElementById('sources').href='#Sources/'+y
+ document.getElementById('find').href='#Churches/'+y
+ }
+ if(v==='Map'&&document.head)loadMap()
+ if(v==='Map'&&typeof window!=='undefined'&&window.L)map=mountMap(main.querySelector('#street'),active,y,id)
+ document.title=(c?.shortName||v)+' · Gdańsk Sacred Atlas'
+ const slider=main.querySelector('[type=range]')
+ if(slider&&slider.insertAdjacentHTML){
+ slider.insertAdjacentHTML('afterend','<input class="yearbox" type="number" aria-label="Exact year" min="1150" max="2005" value="'+y+'">')
+ slider.nextElementSibling.onchange=ev=>{slider.value=ev.target.value||y;slider.onchange()}
+ }
+ if(slider)slider.oninput=()=>{main.querySelector('.panel h1').textContent=slider.value}
+ if(slider)slider.onchange=()=>{history.replaceState(null,'','#'+v+'/'+slider.value+'/'+(id||''));render();main.querySelector('[type=range]').focus({preventScroll:true})}
+ if(v==='Compare'&&main.querySelectorAll){
+ const [a,b]=main.querySelectorAll('.compare select')
+ a.onchange=b.onchange=()=>{location.hash='Compare/'+y+'/'+a.value+','+b.value}
+ }
+ if(v==='Churches'){const input=main.querySelector('input'),select=main.querySelector('select');input.value=query;select.value=origin
+ input.oninput=select.onchange=()=>{
+ query=input.value;origin=select.value
+ const found=search(query,origin)
+ main.querySelector('#results').innerHTML=found.stories.map(t=>'<p>'+link('Story',t[0],t[1],stories.indexOf(t))+'</p>').join('')+found.eras.map(t=>'<p>'+link('Home',t[1],t[0])+'</p>').join('')+['Gdańsk','Region'].map((name,i)=>'<h2>'+name+'</h2>'+found.churches.filter(c=>+c.regional===i).map(c=>`<div class="row record"><span>${profile(c)}<br>${aliases[c.id]}</span>${link('Compare','Compare',y,c.id)}</div>`).join('')).join('')+(!found.churches.length?'<p>No matching churches. Try another spelling or clear the origin filter.</p>':'')
+ };input.oninput()}
+}
+function linkOSM(c){return '<a href="https://www.openstreetmap.org/?mlat='+c.lat+'&mlon='+c.lon+'#map=17/'+c.lat+'/'+c.lon+'">Street map ↗</a>'}
+window.onhashchange=()=>{render();scrollTo(0,0)}
+render()
+if(window.addEventListener)window.addEventListener('load',()=>{if(v==='Map'&&!map&&window.L)render()})

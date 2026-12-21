@@ -100,13 +100,13 @@ export const economicEras = [
     tooltip: 'The Thirty Years\' War and successive Swedish conflicts disrupted Baltic trade networks. Combined with the Great Northern War, plague shocks, and shifting Polish internal political balance, Gdańsk\'s commercial position contracted while Protestant civic structures dominated church governance.',
   },
   {
-    start: 1772, end: 1918, label: 'Prussian Era',
+    start: 1772, end: 1918, label: 'Partitions and Prussian rule',
     tag: 'Protestant State', bg: '#3a4a30', bgLight: '#c8d8b8',
     desc: 'Loss of Polish hinterland and bureaucratic restructuring',
-    tooltip: 'Incorporation into Prussia severed traditional grain networks. Administrative centralization reshaped civic and church institutions under Protestant-dominated state structures.',
+    tooltip: 'Partition in 1772 and annexation in 1793 severed traditional grain networks. Administrative centralization reshaped civic and church institutions under Protestant-dominated state structures.',
   },
   {
-    start: 1918, end: 1939, label: 'Free City',
+    start: 1918, end: 1939, label: 'Transition and Free City',
     tag: 'Mixed', bg: '#3a4a5a', bgLight: '#c0d0e0',
     desc: 'Semi-autonomous trade node under League oversight',
     tooltip: 'The Free City period restored limited autonomy but detached Gdańsk from its hinterland. Confessional coexistence continued amid rising geopolitical tension.',
