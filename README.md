@@ -16,9 +16,11 @@ The earlier version, with its additional data and documentation, is on `main`.
 | `model.js` | Sites, historical periods and stories |
 | `catalogue.js` | Search, name aliases and church comparison |
 | `snapshot.js` | City overview for a selected year |
+| `chronicle.js` | Timeline of city events and church histories |
 | `geography.js` | Leaflet map |
 | `photos.js` | Wikimedia Commons photographs and credits |
 | `src/data/churches.js` | Church records with sources |
+| `src/data/city.js` | City events with sources |
 | `src/data/economic.js` | Population and grain trade estimates |
 
 ## Run locally
