@@ -2,7 +2,8 @@ import {figure} from './photos.js'
 import {aliases,cited,compare,search} from './catalogue.js'
 let query='',origin=''
 import {overview,reviewed} from './snapshot.js'
-import {mountMap} from './geography.js'
+import {mountMap,layers} from './geography.js'
+import {cityMap,mapSources} from './citymap.js'
 import {chronicle,wire} from './chronicle.js'
 import {cityEvents} from './src/data/city.js'
 let map
@@ -26,8 +27,10 @@ const link=(page,title=page,year=y,key='',style='')=>`<a class="${style}" href="
 const profile=c=>link('Church',esc(c.shortName),y,c.id)
 const rows=list=>list.map(c=>`<div class=row><span>${profile(c)}</span>${c.regional?'Regional · ':''}${esc(use(c,y))}</div>`).join('')||'<p>No matching entries.</p>'
 function render(){
- map?.remove();map=null
  let [page,year,key]=location.hash.slice(1).split('/')
+ // Keep the map while moving within the Map view, so it holds its position.
+ const kept=map&&page==='Map'?map.getContainer():null
+ if(!kept){map?.remove();map=null}
  y=Math.max(START,Math.min(END,Math.round(Number(year)||1600)))
  v=page||'Home';id=key?.replace(/[^a-z0-9,-]/gi,'')
  const c=byId.get(id),active=sites.filter(s=>!s.regional&&s.first<=y),e=era(y)
@@ -48,11 +51,12 @@ function render(){
  else if(v==='Timeline')html='<small>Gdańsk · '+START+' to today</small><h1 class=tl-title>The city and its churches</h1>'+chronicle(y,id,profile)
  else if(v==='Map'){
  const core=active.filter(s=>s.lat<54.37),outer=active.filter(s=>!core.includes(s))
- html=title('Sacred geography')+panel+(c?'<p>'+profile(c)+' · '+linkOSM(c)+'</p>':'')+'<h2>Locations today</h2><p>Markers use modern locations and estimated historical affiliations. Street links below work independently of the map.</p><div id=street></div><p class=key><span>Catholic</span><span>Lutheran</span><span>Other or shared</span><span>Unknown</span></p><p class=schematic>Central Gdańsk · north up · schematic locations from the collection. Numbers correspond to the list.</p><div class=map>'+core.map((s,i)=>`<a data-u="${use(s,y)}" title="${esc(s.name)}" aria-label="${esc(s.name)}" href="#Church/${y}/${s.id}" style="left:${(s.lon-18.643)*4400}%;top:${(54.360-s.lat)*4800}%">${i+1}</a>`).join('')+'</div>'+core.map((s,i)=>'<div class=row><b>'+ (i+1)+'</b><span>'+profile(s)+'</span>'+use(s,y)+' · '+linkOSM(s)+'</div>').join('')+'<h2>Beyond the centre</h2>'+rows(outer)
+ html=cityMap(y,id,c)+'<h2>Churches in '+y+'</h2><p class=schematic>Central Gdańsk · north up · schematic locations from the collection. Numbers correspond to the list.</p><div class=map>'+core.map((s,i)=>`<a data-u="${use(s,y)}" title="${esc(s.name)}" aria-label="${esc(s.name)}" href="#Church/${y}/${s.id}" style="left:${(s.lon-18.643)*4400}%;top:${(54.360-s.lat)*4800}%">${i+1}</a>`).join('')+'</div>'+core.map((s,i)=>'<div class=row><b>'+ (i+1)+'</b><span>'+profile(s)+'</span>'+use(s,y)+' · '+linkOSM(s)+'</div>').join('')+'<h2>Beyond the centre</h2>'+rows(outer)
  }else if(v==='Sources')html=title('Sources & methodology')+`<article>City chronology follows the <a href="https://ome-lexikon.uni-oldenburg.de/en/places/danzig-gdansk">University of Oldenburg’s historical lexicon</a>. Church records, illustrations and numerical series come from <a href="https://github.com/vdovic/claude-code-gdansk-experiment">Pavlo Vdovych’s original collection</a>. Individual claims remain provisional. Dates on the schematic indicate the earliest recorded affiliation or cornerstone, not confirmed continuous use. Overlapping dates may indicate shared worship or a transition within a year. The earlier wooden church attributed to 1243 remains unverified and is excluded from the St Mary’s timeline. Dates given as ranges indicate the period covered by the source.</article>`
  else{v='Page not found';html=title(v)+'<p>This address does not match any page in the atlas.</p><p>'+link('Home','City overview')+' &nbsp; '+link('Churches','Church directory')+'</p>'}
- if(v==='Sources')html+='<p>Polish and German search aliases include translations. Affiliation bands are working estimates. Affiliations of the Gdańsk churches that continue to today were checked in December 2026 against the <a href="https://gcatholic.org/churches/local/gdan0">GCatholic listing</a>, the <a href="https://www.diecezja.gda.pl/content/przewodnik-pielgrzyma.pdf">Archdiocese of Gdańsk’s 2026 pilgrim guide</a> and, for Corpus Christi, a <a href="https://gdansk.gosc.pl/doc/7328911.Tydzien-Modlitw-o-Jednosc-Chrzescijan-Modlitwa-u-polskokatolikow">2022 report of Polish Catholic worship</a>. Photographs are resized copies. Each caption links to the original. Only entries linked to a source appear in profile chronologies. A citation identifies the source used. Where accounts disagree, compare the linked accounts.</p>'+'<h2>'+reviewed.length+' cited records</h2>'+reviewed.map(a=>`<div class=entry><b>${a.qualifier||(a.approx?'c. ':'')}${a.year}</b><div>${link('Church',esc(a.site.shortName),a.year,a.site.id)} · ${esc(a.label)}<br><a href="${a.reference}">${new URL(a.reference).hostname} ↗</a></div></div>`).join('')+'<h2>'+cityEvents.length+' city events</h2><p>These entries appear above the churches on the timeline.</p>'+cityEvents.map(a=>`<div class=entry><b>${a.approx?'c. ':''}${a.year}${a.end?'–'+a.end:''}</b><div>${link('Timeline',esc(a.label),a.year,a.id)}<br><a href="${a.reference}">${new URL(a.reference).hostname} ↗</a></div></div>`).join('')
+ if(v==='Sources')html+='<p>Polish and German search aliases include translations. Affiliation bands are working estimates. Affiliations of the Gdańsk churches that continue to today were checked in December 2026 against the <a href="https://gcatholic.org/churches/local/gdan0">GCatholic listing</a>, the <a href="https://www.diecezja.gda.pl/content/przewodnik-pielgrzyma.pdf">Archdiocese of Gdańsk’s 2026 pilgrim guide</a> and, for Corpus Christi, a <a href="https://gdansk.gosc.pl/doc/7328911.Tydzien-Modlitw-o-Jednosc-Chrzescijan-Modlitwa-u-polskokatolikow">2022 report of Polish Catholic worship</a>. Photographs are resized copies. Each caption links to the original. Only entries linked to a source appear in profile chronologies. A citation identifies the source used. Where accounts disagree, compare the linked accounts.</p>'+'<h2>'+reviewed.length+' cited records</h2>'+reviewed.map(a=>`<div class=entry><b>${a.qualifier||(a.approx?'c. ':'')}${a.year}</b><div>${link('Church',esc(a.site.shortName),a.year,a.site.id)} · ${esc(a.label)}<br><a href="${a.reference}">${new URL(a.reference).hostname} ↗</a></div></div>`).join('')+mapSources(y)+'<h2>'+cityEvents.length+' city events</h2><p>These entries appear above the churches on the timeline.</p>'+cityEvents.map(a=>`<div class=entry><b>${a.approx?'c. ':''}${a.year}${a.end?'–'+a.end:''}</b><div>${link('Timeline',esc(a.label),a.year,a.id)}<br><a href="${a.reference}">${new URL(a.reference).hostname} ↗</a></div></div>`).join('')
  main.innerHTML=html
+ if(kept)main.querySelector('#street').replaceWith(kept)
  for(const img of main.querySelectorAll?.('figure img')||[]){
    img.onerror=()=>{img.hidden=true;img.closest('figure').classList.add('unavailable')}
    if(img.complete&&!img.naturalWidth)img.onerror()
@@ -63,7 +67,11 @@ function render(){
  document.getElementById('find').href='#Churches/'+y
  }
  if(v==='Map'&&document.head)loadMap()
- if(v==='Map'&&typeof window!=='undefined'&&window.L)map=mountMap(main.querySelector('#street'),active,y,id)
+ if(v==='Map'&&typeof window!=='undefined'&&window.L){
+ if(kept){map.invalidateSize(false);map.show(y,id)}
+ else map=mountMap(main.querySelector('#street'),sites.filter(s=>!s.regional),y,id,key=>{location.hash='Map/'+y+'/'+key})
+ }
+ if(v==='Map')for(const box of main.querySelectorAll?.('[data-layer]')||[])box.onchange=()=>{layers[box.dataset.layer]=box.checked;map?.show(y,id)}
  document.title=(c?.shortName||v)+' · Gdańsk Sacred Atlas'
  if(v==='Timeline'){wire(main,y,id,hash=>{history.replaceState(null,'',hash);redraw()});return}
  const slider=main.querySelector('[type=range]')
@@ -71,7 +79,7 @@ function render(){
  slider.insertAdjacentHTML('afterend','<input class="yearbox" type="number" aria-label="Exact year" min="'+START+'" max="'+END+'" value="'+y+'">')
  slider.nextElementSibling.onchange=ev=>{slider.value=ev.target.value||y;slider.onchange()}
  }
- if(slider)slider.oninput=()=>{main.querySelector('.panel h1').textContent=slider.value}
+ if(slider)slider.oninput=()=>{main.querySelector('.panel h1,.cm-year').textContent=slider.value;if(v==='Map')map?.show(+slider.value,id)}
  if(slider)slider.onchange=()=>{history.replaceState(null,'','#'+v+'/'+slider.value+'/'+(id||''));render();main.querySelector('[type=range]').focus({preventScroll:true})}
  if(v==='Compare'&&main.querySelectorAll){
  const [a,b]=main.querySelectorAll('.compare select')
@@ -85,13 +93,15 @@ function render(){
  };input.oninput()}
 }
 function linkOSM(c){return '<a href="https://www.openstreetmap.org/?mlat='+c.lat+'&mlon='+c.lon+'#map=17/'+c.lat+'/'+c.lon+'">Street map ↗</a>'}
-// Moving within the timeline keeps the chart where it was on screen and returns focus to the control used.
+// Moving within the timeline or the map keeps it where it was on screen and returns focus to the control used.
 function redraw(){
- const before=main.querySelector('.tl')?.getBoundingClientRect().top,used=document.activeElement
+ const part=['.tl','.cm'].find(p=>main.querySelector(p)),before=main.querySelector(part||'.tl')?.getBoundingClientRect().top,used=document.activeElement
  const step=used?.dataset?.step,label=used?.getAttribute?.('aria-label'),control=used?.id
  render()
- const chart=main.querySelector('.tl')
+ const chart=part&&main.querySelector(part)
  if(before===undefined||!chart)return scrollTo(0,0)
+ // A quarter or gate chosen from the lists below brings the map back into view.
+ if(part==='.cm'&&main.querySelector('#street').getBoundingClientRect().bottom<80)return chart.scrollIntoView()
  if(before<innerHeight)scrollBy(0,chart.getBoundingClientRect().top-before)
  const again=step?main.querySelector('[data-step="'+step+'"]')||main.querySelector('[data-step]'):control?document.getElementById(control):label&&[...main.querySelectorAll('.tl [aria-label]')].find(a=>a.getAttribute('aria-label')===label)
  again?.focus({preventScroll:true})

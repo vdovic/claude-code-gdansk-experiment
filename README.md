@@ -17,10 +17,12 @@ The earlier version, with its additional data and documentation, is on `main`.
 | `catalogue.js` | Search, name aliases and church comparison |
 | `snapshot.js` | City overview for a selected year |
 | `chronicle.js` | Timeline of city events and church histories |
-| `geography.js` | Leaflet map |
+| `citymap.js` | Map view: year controls, details and lists |
+| `geography.js` | Leaflet map with quarters, walls, gates and churches |
 | `photos.js` | Wikimedia Commons photographs and credits |
 | `src/data/churches.js` | Church records with sources |
 | `src/data/city.js` | City events with sources |
+| `src/data/quarters.js` | Quarters, walls and gates with dates, outlines and sources |
 | `src/data/economic.js` | Population and grain trade estimates |
 
 ## Run locally

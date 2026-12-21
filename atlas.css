@@ -45,3 +45,38 @@ summary b{width:auto;margin-right:.65rem;white-space:nowrap}
 @media(max-width:700px){.tl{--name:0px}.tl-head,.tl-church{width:860px}.tl-line{grid-template-columns:minmax(0,1fr)}.tl-name{width:max-content;padding:2px 8px 0 0;font-size:12px}.tl-church .tl-name{padding-top:8px}.tl-church .tl-name a{display:inline;padding:0;font-size:17px}.tl-church em{display:inline;margin-left:8px;font-size:13px}.tl-church .tl-plot{height:32px}.moment{display:block;padding:18px;min-height:0}.moment>div+div{margin-top:20px}.moment h2{font-size:24px}.tl-tools label,.tl-steps{flex:1 1 100%;margin:0}.tl-tools label{min-width:0}.tl-tools select{flex:1 1 0;width:0;max-width:none}.tl-steps .btn{flex:1;text-align:center;padding:11px 4px}}
 .tl-title{font-size:clamp(34px,4.2vw,54px);margin:6px 0 10px}.tl-title+p{margin:0 0 6px}.tl-tools{margin:12px 0}
 @media(pointer:coarse){.tl-event:before{content:'';position:absolute;inset:-5px -6px}}
+
+.cm{margin:0 0 34px}
+.cm-bar{display:flex;align-items:center;gap:16px;background:#163e39;color:#fff9e9;padding:12px 18px}
+.cm-bar .cm-year{font:400 40px/1 Georgia;letter-spacing:-.03em;color:#fff9e9;min-width:92px;font-variant-numeric:tabular-nums}
+.cm-bar [type=range]{flex:1;min-width:0;min-height:44px;padding:0;border:0;accent-color:#e4ad70}
+.cm-bar .yearbox{width:96px;border-color:#7d958c}
+.cm-steps{display:grid;grid-template-columns:112px 1fr 112px;gap:14px;align-items:center;padding:12px 0;min-height:70px}
+.cm-steps p{margin:0;text-align:center;max-width:none}
+.cm-steps .btn{text-align:center;white-space:nowrap}
+.cm-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;border:1px solid #cacbc1}
+.cm-grid #street.leaflet-container{height:clamp(420px,68vh,680px);border:0}
+.cm-card{padding:20px 22px;background:#f3efe2;overflow:auto;max-height:clamp(420px,68vh,680px)}
+.cm-card h2{font-size:27px;margin:4px 0}
+.cm-card p{margin:10px 0}
+.cm-card .cm-native,.cm-card .cm-basis{font-size:14px;color:#54655f}
+.cm-card .cm-away{border-left:3px solid #a03922;padding-left:10px}
+.cm-key{display:flex;flex-wrap:wrap;gap:4px 22px;padding-top:10px;font-size:15px}
+.cm-key label{display:flex;align-items:center;gap:8px;min-height:36px;cursor:pointer}
+.cm-key input{width:18px;height:18px;accent-color:#163e39}
+.cm-key i{display:inline-block;width:26px;height:14px;position:relative}
+.cm-key .sw-quarter{background:#c59b5c66;border:1.6px solid #4f4029}
+.cm-key .sw-wall{background:linear-gradient(#4f4029,#4f4029) center/100% 4px no-repeat}
+.cm-key .sw-wall:after{content:"";position:absolute;left:8px;top:2px;width:10px;height:10px;box-sizing:border-box;background:#4f4029;border:2px solid #fffdf5}
+.cm-note{font-size:14px;max-width:none}
+.cm-gates{margin-top:10px}
+#street.faded .leaflet-tile-pane{filter:grayscale(1) opacity(.48)}
+#street.no-streets{background:#e9e7dc}
+#street.no-streets:after{content:"Street map unavailable";position:absolute;left:58px;top:12px;font-size:13px;color:#54655f}
+.quarter-name{white-space:nowrap}
+.quarter-name span{position:absolute;transform:translate(-50%,-50%);font:italic 16px/1 Georgia;color:#3a2e1b;text-shadow:0 0 3px #fffdf5,0 0 3px #fffdf5,0 0 5px #fffdf5}
+.quarter-name.chosen span{color:#8a2d18;font-weight:700}
+.gate i{position:absolute;left:5px;top:5px;width:12px;height:12px;background:#4f4029;border:2px solid #fffdf5}
+.gate:hover i,.gate.chosen i{background:#a03922;transform:scale(1.35)}
+@media(max-width:900px){.cm-grid{grid-template-columns:minmax(0,1fr)}.cm-grid #street.leaflet-container{height:clamp(340px,54vh,520px)}.cm-card{max-height:none}}
+@media(max-width:700px){.cm-bar{gap:10px;padding:8px 12px}.cm-bar .cm-year{font-size:32px;min-width:72px}.cm-bar .yearbox{display:none}.cm-steps{grid-template-columns:78px 1fr 78px;gap:8px;font-size:15px;min-height:84px}.cm-steps .btn{padding:10px 4px}.quarter-name span{font-size:13px}.gate i{left:6px;top:6px;width:10px;height:10px}}
