@@ -1,6 +1,7 @@
 // The Timeline view: city periods and events above, church histories below, on one scale.
 import {START,END,sites,use,eras} from './model.js'
 import {reviewed} from './snapshot.js'
+import {livesIn} from './life.js'
 import {lanes,cityEvents} from './src/data/city.js'
 const PLOT=730 // narrowest plot width in pixels, used to decide which labels fit
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
@@ -83,7 +84,7 @@ export function chronicle(y,id,profile){
  }
  const grid=shown.filter(p=>p.start>from).map(p=>`linear-gradient(#cfccbd,#cfccbd) ${x(p.start)}% 0/1px 100% no-repeat`).join(',')||'none'
  const a=x(Math.max(from,moment.a)),width=Math.max(.35,x(Math.min(to,moment.b)+1)-a)
- return `<p>Pick a city event, a period or a year. The gold band runs through every church, so you can see what each one was going through at that moment.</p>
+ return `<p>Pick a city event, a period or a year. The gold band runs through every church, so you can see what each one was going through at that moment. Below the chart, every church links to the chapter of its life story for that year.</p>
  <div class="tools tl-tools"><label>Period <select id=period><option value="">Whole history</option>${periods.map(p=>`<option value="${p.start}" ${p===period?'selected':''}>${span(p.start,p.end)} · ${esc(p.name)}</option>`).join('')}</select></label>${period?`<a class=btn href="${href(year,event?.id)}">Show whole history</a>`:''}<span class=tl-steps>${step(state,-1)}${step(state,1)}</span></div>
  <section class=moment aria-live=polite><div><small>${moment.kind}</small><p class=moment-when>${moment.when}</p><h2>${esc(moment.title)}</h2><p>${esc(moment.body)}</p>${moment.reference?`<p><a href="${esc(moment.reference)}">View source ↗</a></p>`:''}</div>
  <div><small>In the churches, ${span(moment.since,moment.until)}</small>${list}<p class=moment-note>${known} of the ${sites.length} churches were in the record by ${Math.min(moment.b,END)}. Sharing a date does not mean one event caused the other.</p></div></section>
@@ -97,7 +98,8 @@ export function chronicle(y,id,profile){
  ${[...sites].sort((p,q)=>p.regional-q.regional).map(row).join('')}
  </div>
  <p class="key tl-key"><span>Catholic</span><span>Lutheran</span><span>Calvinist</span><span>Other</span></p>
- <p>Dots mark dated church records. A pale stretch means the affiliation is unknown. The split band at St Mary’s records shared worship. Pelplin lies outside Gdańsk. <a href="#Compare/${year}/">Compare two churches side by side →</a></p>`
+ <p>Dots mark dated church records. A pale stretch means the affiliation is unknown. The split band at St Mary’s records shared worship. Pelplin lies outside Gdańsk. <a href="#Compare/${year}/">Compare two churches side by side →</a></p>
+ ${livesIn([...sites].sort((p,q)=>p.regional-q.regional),year)}`
 }
 export function wire(main,y,id,go){
  const {period,from,to}=read(y,id),chart=main.querySelector('.tl'),slider=main.querySelector('#tl-year')

@@ -80,3 +80,25 @@ summary b{width:auto;margin-right:.65rem;white-space:nowrap}
 .gate:hover i,.gate.chosen i{background:#a03922;transform:scale(1.35)}
 @media(max-width:900px){.cm-grid{grid-template-columns:minmax(0,1fr)}.cm-grid #street.leaflet-container{height:clamp(340px,54vh,520px)}.cm-card{max-height:none}}
 @media(max-width:700px){.cm-bar{gap:10px;padding:8px 12px}.cm-bar .cm-year{font-size:32px;min-width:72px}.cm-bar .yearbox{display:none}.cm-steps{grid-template-columns:78px 1fr 78px;gap:8px;font-size:15px;min-height:84px}.cm-steps .btn{padding:10px 4px}.quarter-name span{font-size:13px}.gate i{left:6px;top:6px;width:10px;height:10px}}
+
+/* Life stories: chapters on a church page and on the timeline */
+article .life-title{clear:none;padding-top:0;margin-top:34px;margin-bottom:6px}
+.life-now{font:20px/1.5 Georgia;margin:0 0 12px}
+.life-count{font-size:14px;color:#63664e;margin:12px 0 22px}
+.chapters{justify-content:flex-start;border-top:1px solid #c8c9bc}
+.chapters a{border:1px solid #aeb8ac;min-width:64px;text-align:center}
+.chapters [aria-current]{background:#183d36;color:#fff;border-color:#183d36;text-decoration:none}
+.chapter{position:relative;border-left:3px solid #cfccbd;padding:0 0 26px 26px;margin-left:8px;scroll-margin-top:14px}
+.chapter:before{content:"";position:absolute;left:-9px;top:7px;width:15px;height:15px;border-radius:50%;background:#f8f6ee;border:3px solid #9da392}
+.chapter:last-child{border-color:transparent;border-image:linear-gradient(#cfccbd,#cfccbd00) 1}
+.chapter.now{border-color:#d9a441;border-image:none}.chapter.now:before{background:#d9a441;border-color:#183d36}
+.chapter-years{font:600 14px/1.5 system-ui;letter-spacing:.4px;color:#855032;margin:0;font-variant-numeric:tabular-nums}
+.chapter-years span{display:inline-block;background:#d9a441;color:#183d36;border-radius:3px;padding:0 8px;margin-left:10px;letter-spacing:0}
+.chapter h3{margin:4px 0 8px;font-size:28px}.chapter h3:focus{outline:none}
+.chapter p{margin:0 0 12px}.chapter .chapter-links{font-size:14px;color:#63664e;line-height:1.9}
+article:has(figure) .chapter details{clear:none;max-width:68ch;border-top:1px solid #cdcfc3;border-bottom:0;padding:10px 0}article .chapter summary b{display:inline-block}article:has(figure) .chapter details[open]{padding:10px 14px}article:has(figure) .chapter details[open] p{font:17px/1.55 Georgia}
+.lives{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:0 28px;margin:6px 0 18px}
+.lives a{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:end;align-content:start;text-decoration:none;border-top:1px solid #c8c9bc;padding:12px 0}
+.lives small{grid-column:1/-1;letter-spacing:.8px}.lives b{font:20px/1.2 Georgia;color:inherit}.lives span{font-size:13px;color:#63664e;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lives a:hover{background:#efece0;color:inherit}
+@media(max-width:700px){.chapter{padding-left:20px}.chapter h3{font-size:25px}.chapters a{min-width:0}.church-tools>*{flex:1 1 auto;text-align:center}.chapter details{padding:6px 0}}

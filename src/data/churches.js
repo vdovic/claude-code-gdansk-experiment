@@ -1744,7 +1744,7 @@ export const churches = [
       },
       {
         "start": 1556,
-        "end": 1945,
+        "end": 1815,
         "type": "lutheran"
       },
       {
@@ -1810,9 +1810,10 @@ export const churches = [
         "year": 1922,
         "type": "notable",
         "label": "A new vicar in Wrzeszcz",
-        "detail": "Franciszek Rogaczewski arrived at Sacred Heart. The parish recalls that both Polish and German Catholics respected him.",
+        "detail": "The parish says Franciszek Rogaczewski arrived in 1922, while the archdiocese dates his service here to 1920–1926. The parish recalls that both Polish and German Catholics respected him.",
         "reference": "https://nsjwrzeszcz.pl/historia",
-        "status": "sourced"
+        "status": "disputed",
+        "alternative": "https://www.diecezja.gda.pl/blogoslawieni-meczennicy-gdanscy-25165"
       },
       {
         "year": 1927,

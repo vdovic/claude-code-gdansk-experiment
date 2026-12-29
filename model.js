@@ -1,8 +1,12 @@
 import {churches} from './src/data/churches.js'
+import {lives} from './src/data/lives.js'
 export const START=1150,END=2026
+// Chapters run until the next one begins, the last one until today.
+const life=id=>lives[id].map((p,i,all)=>({...p,until:all[i+1]?.from??END,last:i===all.length-1,years:p.from+'–'+(all[i+1]?.from??'today')}))
 // An affiliation with no end date continues to the present.
-export const sites=churches.map(c=>({...c,denomBars:c.denomBars.map(b=>({...b,end:b.end??END,until:b.end??'today'})),regional:c.id==='pelplin',events:[...c.events].sort((a,b)=>a.year-b.year),first:Math.min(...c.denomBars.map(b=>b.start),c.cornerstoneYear||Infinity)})).sort((a,b)=>a.first-b.first)
+export const sites=churches.map(c=>({...c,denomBars:c.denomBars.map(b=>({...b,end:b.end??END,until:b.end??'today'})),regional:c.id==='pelplin',life:life(c.id),events:[...c.events].sort((a,b)=>a.year-b.year),first:Math.min(...c.denomBars.map(b=>b.start),c.cornerstoneYear||Infinity)})).sort((a,b)=>a.first-b.first)
 export const byId=new Map(sites.map(c=>[c.id,c]))
+export const chapterAt=(c,y)=>c.life.filter(p=>p.from<=y).at(-1)
 export function use(c,y){
  const spans=c.denomBars.filter(b=>b.start<=y&&y<=b.end)
  return spans.map(b=>b.type.replaceAll('_',' ')+(b.rite?' · '+b.rite:'')).join(' / ')||'unrecorded'
